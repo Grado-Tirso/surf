@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bitácora de surf</title>
+<meta name="description" content="Registro de sesiones de surf con las condiciones de Surfline.">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Surf">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
+[hidden]{display:none!important}img{max-width:100%}html{-webkit-text-size-adjust:100%}
+:root{color-scheme:light;--bg:#fff;--ink:#0f1d17;--mut:#566860;--line:#e2ebe6;--hot:#0a7f4b;--hotink:#fff;--gd:#064a2c;--gm:#93d1b0;--gl:#e2f4ea;--red:#b3261e;--pl:#d5e2db;--pm:var(--mut);--sun:var(--hot);
+--ed:inset 0 0 0 1px #ffffffc4,inset 1.5px 2px 2.5px -1px #fff,inset -2px -3px 5px -2px #0a7f4b4d,0 0 0 .75px #064a2c2b,0 5px 16px #064a2c1c;
+--rd:ui-rounded,"SF Pro Rounded","Nunito",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;background:#fff}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}h1,h2,.num{font-family:var(--rd);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(24px,5vw,32px);text-wrap:balance}h3{font-size:17px;font-weight:700}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin-inline:auto}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;min-height:44px;padding:0 16px;border-radius:99px;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+a{color:inherit;text-underline-offset:3px}
+.ro .ed{display:none!important}
+
+/* vidrio */
+.gh,.pri,.lk a,.ch button,.r5 button,.st button,.pick,.top button,.save,.glass{box-shadow:var(--ed);background:linear-gradient(155deg,#ffffffd9,#ffffff52 48%,#f1faf5a6)}
+.pri,.pick{background:linear-gradient(155deg,#d3f0dfcc,#8fd8b04d 50%,#c4ebd5b3);color:var(--gd)}
+.glass,.top button{-webkit-backdrop-filter:blur(14px) saturate(1.9);backdrop-filter:blur(14px) saturate(1.9)}
+.save,.pl,.ch [aria-pressed=true],.r5 [aria-pressed=true],.dial [aria-pressed=true]{background:linear-gradient(155deg,#0a7f4be0,#066038 55%,#0a7f4be8);color:#fff;box-shadow:inset 0 0 0 1px #ffffff47,inset 1.5px 2px 3px -1px #ffffffb8,inset -2px -3px 5px -2px #00200f80,0 5px 16px #064a2c38}
+button:active,.lk a:active,.pick:active{scale:.96}
+
+.hero{position:relative}
+.yr{display:flex;align-items:center;gap:14px;padding-top:12px}.yr h1{font-size:clamp(30px,7vw,42px);font-variant-numeric:tabular-nums}
+.top button,.cir{width:44px;height:44px;padding:0;display:grid;place-items:center}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:block}
+.tot{display:flex;align-items:flex-end;gap:14px;padding-top:18px}
+.tot .num{font-size:clamp(84px,22vw,172px);line-height:.8;color:var(--hot);letter-spacing:-.05em}
+.tot div{font-size:16px;line-height:1.35;color:var(--mut)}.tot strong{display:block;font-size:22px;line-height:1.2;color:var(--ink)}
+[data-tab=spots] :is(.yr,.tot,.sw,.mo),[data-tab=buscar] :is(.yr,.tot,.sw,.mo),[data-tab=recuento] :is(.tot,.mo){display:none}[data-tab=recuento] #sea{height:150px}
+.sw{position:relative;margin-top:4px}
+#sea{display:block;width:100%;height:clamp(180px,30vw,270px)}
+#drop{position:absolute;width:60px;height:60px;margin:-30px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--rd);color:var(--gd);background:radial-gradient(circle at 32% 24%,#fffffff2,#ffffff57 34%,#ffffff1f 62%,#ffffff80);-webkit-backdrop-filter:blur(3px) saturate(1.8);backdrop-filter:blur(3px) saturate(1.8);box-shadow:inset 0 0 0 1px #ffffffd9,inset 3px 4px 6px -2px #fff,inset -4px -6px 9px -3px #0a7f4b80,0 8px 20px #064a2c38}
+.mo>div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.mo button{padding:0;color:var(--mut);aspect-ratio:1;min-height:0;width:100%;max-width:44px;margin-inline:auto;display:grid;place-items:center}
+@media(max-width:560px){.mo button{height:44px;aspect-ratio:auto}}
+.mo button[aria-pressed=true]{color:var(--gd);background:var(--gl)}
+.cap{font-size:13px;color:var(--mut);padding-top:12px}
+
+main{padding-block:26px 20px}
+.two{display:grid;gap:34px}
+@media(min-width:820px){.two{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,72px);align-items:start}}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.arr{display:flex;gap:10px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px 2px;margin-top:14px;justify-items:center}
+.cal i{font-style:normal;text-align:center;font-size:13px;color:var(--mut)}
+.cal button{padding:0;width:46px;max-width:100%;height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.1}
+.cal .off{color:#7b8c84}
+.cal .now{box-shadow:inset 0 0 0 2px var(--hot);color:var(--hot);font-weight:700}
+.cal .has{background:var(--hot);color:#fff;font-weight:700}
+.cal .sel{background:var(--gl);box-shadow:inset 0 0 0 2px var(--gd);color:var(--gd);font-weight:700}.cal .has.sel{background:var(--gd);color:#fff}
+.cal b{display:flex;gap:3px;height:4px}.cal b:empty{display:none}.cal b u{width:4px;height:4px;border-radius:50%;background:currentColor}
+.ses{border-top:1px solid var(--line);padding-block:18px;display:grid;gap:8px}
+.ses header{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ses h3{font-size:20px;line-height:1.2;overflow-wrap:anywhere}.ses small,.mut{color:var(--mut);font-size:14px}
+.ses header button{margin:-10px -12px -10px 0;padding:0 12px;color:var(--hot);flex:none}
+.rt{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:10px;font-size:14px}
+.pip{display:flex;gap:4px;align-items:center;height:16px;margin-top:3px}.pip u{width:10px;height:10px;border-radius:50%;background:var(--line)}.pip .on{background:var(--hot)}
+.note{white-space:pre-wrap;overflow-wrap:anywhere}
+.sel{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;text-align:left;border-radius:26px;padding:8px 18px;color:var(--gd)}.sel svg{flex:none;color:var(--hot)}.sel small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+#dpk .top2{display:grid;gap:10px;padding:0 max(18px,env(safe-area-inset-right,0px)) 12px max(18px,env(safe-area-inset-left,0px));flex:none}#dpk .cols{gap:8px;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}#dpk select{padding-left:16px;padding-right:34px;background-position:right 11px center;text-overflow:ellipsis}#dpk input,#dpk select{border-radius:26px}
+#dpk .in{display:flex;flex-direction:column;height:100%;max-height:inherit}@media(min-width:700px){#dpk{height:92%}}
+.pk h3{padding:20px 0 6px;font-size:15px;color:var(--mut);font-weight:600}.pk h3:first-child{padding-top:6px}
+.pk button.o{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:left;border-radius:0;border-top:1px solid var(--line);padding:9px 2px;min-height:54px;line-height:1.25}.pk button.o span{overflow-wrap:anywhere}.pk .o small{display:block;font-weight:400;color:var(--mut);font-size:14px}.pk .o em{font-style:normal;font-size:14px;color:var(--hot);flex:none}
+.ph{display:flex;gap:8px;flex-wrap:wrap}.ph button{padding:0;border-radius:16px;overflow:hidden;width:78px;height:104px;background:var(--gl)}.ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ph .w{display:grid;gap:2px;justify-items:center}.ph .w .txt{width:auto;height:auto;min-height:44px;background:none;padding:0 8px;font-size:14px}
+.pan{display:grid;gap:20px;margin-top:20px}
+#dph{max-width:none;max-height:none;height:100%;border-radius:0;background:#050b08;color:#fff}#dph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#dph button{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:max(14px,env(safe-area-inset-top,0px));color:var(--gd);z-index:1}
+.empty{border-top:1px solid var(--line);padding-block:20px;max-width:58ch;color:var(--mut)}
+.sp{border-top:1px solid var(--line);padding-block:20px;display:grid;gap:12px;align-content:start}
+.lk{display:flex;gap:10px;flex-wrap:wrap}.lk a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;text-decoration:none;font-weight:600;color:var(--gd)}
+@media(min-width:820px){.sps{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}}
+.fig{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:24px 18px;margin-block:22px 38px;color:var(--mut)}
+.fig .num{font-size:clamp(40px,9vw,58px);color:var(--hot);line-height:1}
+.bars{display:grid;gap:9px;margin-top:14px}.bars div{display:grid;grid-template-columns:var(--l,7em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.bars span:first-child{overflow-wrap:anywhere;line-height:1.2}
+.bars s{height:12px;border-radius:9px;background:#f0f5f2;display:block;text-decoration:none}.bars s u{display:block;height:100%;border-radius:9px;background:var(--gm)}.bars .best u{background:var(--hot)}
+.bars em{font-style:normal;font-variant-numeric:tabular-nums;min-width:2.2em;text-align:right;font-weight:600}
+.sec{border-top:1px solid var(--line);padding-block:26px}
+#rose{width:100%;max-width:320px;display:block;margin:10px auto 0}
+
+nav{position:fixed;inset:auto 0 0;z-index:5;padding:26px 12px calc(14px + env(safe-area-inset-bottom,0px));pointer-events:none;background:linear-gradient(to top,#fff 12%,#ffffffc2 55%,#fff0)}
+nav>div{display:flex;align-items:center;justify-content:center;gap:10px;max-width:520px;margin:auto}
+nav .glass{pointer-events:auto;border-radius:99px}
+nav .tabs{display:flex;flex:1;padding:5px;background:linear-gradient(155deg,#ffffffc7,#ffffff7a 48%,#f1faf5ad)}
+nav .tabs button{flex:1 1 auto;padding:0 clamp(6px,2vw,16px);min-height:48px;font-size:15px}
+nav [aria-current=page]{color:var(--gd);background:#0a7f4b26;font-weight:700}
+nav .pl{flex:none;width:58px;height:58px;padding:0;display:grid;place-items:center;background:linear-gradient(155deg,#0a7f4bd1,#066038c7 55%,#0a7f4bd9)}nav .pl svg{width:26px;height:26px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));margin:auto;width:fit-content;max-width:min(460px,calc(100% - 32px));border-radius:26px;padding:13px 20px;font-weight:600;z-index:9;background:#ffffffd1}
+
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;height:calc(100% - 10px);max-height:none;background:#fff;color:var(--ink);border-radius:30px 30px 0 0}
+@media(min-width:700px){dialog{height:auto;max-height:92%;border-radius:30px;margin:auto}}
+dialog::backdrop{background:#0320134d;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog form{display:flex;flex-direction:column;height:100%;max-height:inherit}
+.dh,.df{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(18px,env(safe-area-inset-right,0px)) 12px max(18px,env(safe-area-inset-left,0px));flex:none}
+.dh{padding-top:16px}.dh h2{font-size:23px}.df{border-top:1px solid var(--line);padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
+.db{overflow-y:auto;overscroll-behavior:contain;padding:0 max(18px,env(safe-area-inset-right,0px)) 26px max(18px,env(safe-area-inset-left,0px));flex:1;min-height:0}
+.db section{padding-block:22px;display:grid;gap:22px}.db section+section{border-top:1px solid var(--line)}
+.f{display:grid;gap:9px}.f>label,.lb{font-weight:600}.f small{color:var(--mut);font-size:14px}
+input,select,textarea{width:100%;min-height:48px;border:1px solid var(--pl);border-radius:18px;background:#fff;padding:10px 16px;font-size:16px}select{appearance:none;-webkit-appearance:none;padding-right:42px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a7f4b' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px}textarea{min-height:104px;resize:vertical;display:block}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:20px 14px}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center}
+.st button{padding:0;font-size:22px;line-height:1;width:44px;height:44px}.st input{border:0;text-align:center;padding:0;font:700 22px/1 var(--rd);background:none}
+.ch{display:flex;flex-wrap:wrap;gap:10px 9px}.ch button{font-weight:500;padding:6px 17px}.ch [aria-pressed=true]{font-weight:600}
+.r5{display:flex;gap:10px}.r5 button{padding:0;width:52px;height:52px;font:700 19px/1 var(--rd)}
+.r5+p{min-height:1.5em;color:var(--mut)}
+.dial{position:relative;width:286px;height:286px;margin:4px auto 0}.dial button{position:absolute;width:44px;height:44px;padding:0;margin:-22px;font-size:13px;font-weight:500}.dial .m{font-size:17px;font-weight:700}
+.dial svg{position:absolute;inset:52px;width:182px;height:182px}.dial output{position:absolute;left:0;right:0;top:50%;translate:0 -50%;text-align:center;pointer-events:none;font:800 28px/1.1 var(--rd)}
+.save{min-height:52px;padding:0 24px;flex:1}.txt{color:var(--red)}
+.big{width:100%;justify-content:center;min-height:56px;font-size:17px}
+.dt{width:100%;border-collapse:collapse;font-size:14px;line-height:1.3;margin-top:12px}.dt th{text-align:left;font-weight:500;color:var(--mut);padding:4px 6px 6px 0}.dt td{border-top:1px solid var(--line);padding:8px 6px 8px 0;vertical-align:top}.dt td:first-child{white-space:nowrap}.dt small{display:block;color:var(--mut);font-size:13px}.dt button{padding:0 10px;margin:-7px 0 -7px -10px;color:var(--hot)}.dt .on td{background:var(--gl);font-weight:600}.dt .on td:first-child{border-radius:12px 0 0 12px;padding-left:10px}.dt .on td:last-child{border-radius:0 12px 12px 0}.dt .on button{margin-left:-10px;color:var(--gd)}.dt[data-pk] tbody tr{cursor:pointer}
+details summary{cursor:pointer;color:var(--hot);font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}details summary::-webkit-details-marker{display:none}details summary::after{content:"+";margin-left:8px;font-size:20px;line-height:1}details[open] summary::after{content:"\2212"}
+#lecm{color:var(--mut)}#lecm:empty{display:none}#shotr{width:100%;background:#f2faf5;border-radius:24px;padding:16px 18px}#shotr dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 14px;margin:10px 0 0}#shotr dt{color:var(--mut)}#shotr dd{margin:0;font-weight:600;overflow-wrap:anywhere}#shotr p{margin-top:12px}
+.got>label::after,.got>.lb::after{content:"de Surfline";margin-left:8px;color:var(--hot);font-size:13px;font-weight:500}
+.box{display:grid;gap:12px;justify-items:start}
+.pick{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:99px;font-weight:600;cursor:pointer;position:relative}.pick:focus-within{outline:3px solid var(--hot);outline-offset:3px}.pick input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.err{color:var(--red);font-weight:600}.err:empty,.mut:empty{display:none}
+@media(prefers-reduced-motion:no-preference){button,.lk a,.pick{transition:scale .18s,background .18s}}
+@media(prefers-reduced-transparency:reduce){.glass,nav .tabs,#drop,#toast{background:#fff}nav .pl{background:#066038}}
+.hd{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:600;padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
+.hd button{position:relative;color:var(--gd)}#bk.pend::after{content:"";position:absolute;right:1px;top:1px;width:11px;height:11px;border-radius:50%;background:#e2572b;border:2px solid #fff}
+#dbk ol{margin:0;padding-left:22px;display:grid;gap:10px}#dbk section>p{color:var(--mut)}#dbk section>p strong{color:var(--ink)}#dbk code{font:600 15px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}#dbk .lk{gap:10px}
+#nueva{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:20;margin:auto;max-width:460px;border-radius:28px;padding:9px 10px 9px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;background:#ffffffd9}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="g">
+    <div class="hd"><span>Bitácora de surf</span><button id="bk" class="glass cir" aria-label="Respaldo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.2 3.9 3.9 0 0 1 17.6 18M12 20v-7.5M9 15l3-3 3 3"/></svg></button></div>
+    <div class="yr top"><button id="yprev" aria-label="Año anterior"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="year">2027</h1><button id="ynext" aria-label="Año siguiente"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="tot"><span class="num" id="tn">0</span><div><strong id="tl">sesiones</strong><span id="ts">Cargando tu registro…</span></div></div>
+  </div>
+  <div class="sw"><svg id="sea" role="img" aria-label="Sesiones por semana a lo largo del año"></svg><div id="drop" hidden></div></div>
+  <div class="mo"><div class="g" id="months"></div></div>
+</div>
+
+<main class="g" id="view"></main>
+
+<nav aria-label="Secciones"><div><div class="tabs glass">
+  <button data-tab="ano">Año</button><button data-tab="spots">Spots</button><button data-tab="buscar">Buscar</button><button data-tab="recuento">Recuento</button></div><button class="pl glass ed" id="add" aria-label="Agregar sesión"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div></nav>
+<div id="toast" class="glass" role="status" hidden></div>
+
+<dialog id="dses" aria-labelledby="dst"><form id="fses" novalidate>
+  <div class="dh"><h2 id="dst">Nueva sesión</h2><button type="button" class="gh" data-close>Cerrar</button></div>
+  <div class="db">
+    <p class="mut" id="prefill" hidden style="padding-top:14px"></p>
+    <section>
+      <div class="cols">
+        <div class="f" style="grid-column:1/-1"><label for="s-date">Día</label><input type="date" id="s-date" required></div>
+        <div class="f"><label for="s-time">¿A qué hora entraste?</label><input type="time" id="s-time"></div>
+        <div class="f"><label for="s-out">¿A qué hora saliste?</label><input type="time" id="s-out"></div>
+      </div>
+      <p class="mut" id="durm" role="status" style="margin-top:-10px"></p>
+      <div class="f"><span class="lb" id="lsp">Spot</span><button type="button" class="gh sel" id="s-spot" aria-labelledby="lsp s-spott"><span id="s-spott">Elegir spot</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </section>
+    <section>
+      <div class="box" id="shot">
+        <h2>Datos de Surfline</h2>
+        <p id="lecm" role="status"></p>
+        <button type="button" class="pri" id="lecb" hidden>Usar esa lectura</button>
+        <div id="shotr" hidden></div>
+        <label class="pick big"><input type="file" id="shotf" accept="image/png,image/jpeg,image/webp" multiple><span id="shotl">Subir capturas de Surfline</span></label>
+        <p class="mut" id="shotm" role="status"></p>
+        <button type="button" class="gh" id="shotsp" hidden></button>
+        <div class="ph" id="shotp"></div>
+        <button type="button" class="gh" id="shotre" hidden></button>
+      </div>
+    </section>
+    <section>
+      <h2>Condiciones</h2>
+      <div class="cols">
+        <div class="f"><label for="s-swH">Swell, altura en ft</label><div class="st" data-st="swH,3,0.5,0,40"></div></div>
+        <div class="f"><label for="s-swP">Periodo en segundos</label><div class="st" data-st="swP,14,1,1,30"></div></div>
+      </div>
+      <div class="f"><span class="lb">¿De dónde venía el swell?</span><div class="dial" id="dial"></div></div>
+      <div class="f"><span class="lb">Marea</span><div class="ch" data-g="tide"></div><div class="ch" data-g="tideDir"></div></div>
+      <div class="cols"><div class="f"><label for="s-tideFt">Marea en ft</label><div class="st" data-st="tideFt,2,0.1,-10,40"></div></div></div>
+      <div class="f"><span class="lb">Viento</span><div class="ch" data-g="wind"></div></div>
+      <div class="cols"><div class="f"><label for="s-windH">Viento en km/h</label><div class="st" data-st="windH,10,1,0,150"></div></div><div class="f"><label for="s-windD">El viento venía del</label><select id="s-windD"></select></div></div>
+      <div class="f"><label for="s-sw2">Otros swells</label><input id="s-sw2" maxlength="160" autocomplete="off"></div>
+    </section>
+    <section>
+      <h2>Cómo estuvo</h2>
+      <div class="f"><span class="lb">Tamaño real de las olas</span><div class="ch" data-g="size"></div></div>
+      <div class="f"><span class="lb">¿Cómo estaban saliendo las olas?</span><div class="r5" data-r="waves"></div><p></p></div>
+      <div class="f"><span class="lb">¿Qué tal pegó este swell en este spot?</span><div class="r5" data-r="hit"></div><p></p></div>
+      <div class="f"><span class="lb">¿Qué tal te fue?</span><div class="r5" data-r="me"></div><p></p></div>
+      <div class="f"><span class="lb">Gente en el agua</span><div class="ch" data-g="crowd"></div></div>
+    </section>
+    <section id="fcs">
+      <h2>Forecast contra realidad</h2>
+      <p class="mut" id="fcno"></p>
+      <div id="fcyes" style="display:grid;gap:18px">
+        <div class="cols">
+          <div class="f"><label for="s-fLo">Surfline decía, de (ft)</label><div class="st" data-st="fLo,2,1,0,50"></div></div>
+          <div class="f"><label for="s-fHi">a (ft)</label><div class="st" data-st="fHi,3,1,0,50"></div></div>
+        </div>
+        <div class="f"><span class="lb">Calificación que daba Surfline</span><div class="ch" data-g="fRate"></div></div>
+        <div class="f"><span class="lb">¿Qué tan real estuvo el forecast?</span><div class="r5" data-r="acc"></div><p></p></div>
+        <div class="f"><span class="lb">Contra lo que decía, el mar estuvo</span><div class="ch" data-g="bias"></div></div>
+      </div>
+    </section>
+    <section>
+      <div class="f"><label for="s-board">Tabla</label><input id="s-board" list="boards" autocomplete="off" maxlength="80"><datalist id="boards"></datalist></div>
+      <div class="f"><label for="s-notes">Notas</label><textarea id="s-notes" maxlength="4000"></textarea></div>
+      <button type="button" class="txt" id="sdel" hidden style="justify-self:start">Borrar sesión</button>
+    </section>
+  </div>
+  <div class="df"><span class="err" id="serr" role="alert"></span><button class="save" id="ssave">Guardar sesión</button></div>
+</form></dialog>
+
+<dialog id="dsp" aria-labelledby="dpt"><form id="fsp" novalidate>
+  <div class="dh"><h2 id="dpt">Nuevo spot</h2><button type="button" class="gh" data-close>Cerrar</button></div>
+  <div class="db"><section>
+    <div class="f"><label for="p-name">Nombre del spot</label><input id="p-name" maxlength="80" autocomplete="off"></div>
+    <div class="f"><label for="p-zone">Zona o playa</label><input id="p-zone" maxlength="120" autocomplete="off"></div>
+    <div class="f"><span class="lb">Tipo de ola</span><div class="ch" data-g="type"></div></div>
+    <div class="f"><span class="lb">¿Tiene forecast en Surfline?</span><div class="ch" data-g="fc"></div></div>
+    <div class="f" id="p-slw"><span class="lb" id="lsl">En la lista de Surfline</span><button type="button" class="gh sel" id="p-sl" aria-labelledby="lsl p-slt"><span id="p-slt">Elegir de la lista</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="f"><label for="p-maps">Liga o coordenadas de Google Maps</label><input id="p-maps" autocomplete="off"><small>Opcional. En Maps, comparte el lugar y pega aquí la liga. Sin liga, se busca por nombre y zona.</small></div>
+    <button type="button" class="txt" id="pdel" hidden style="justify-self:start">Borrar spot</button>
+  </section></div>
+  <div class="df"><span class="err" id="perr" role="alert"></span><button class="save" id="psave">Guardar spot</button></div>
+</form></dialog>
+
+<dialog id="dpk" aria-labelledby="dkt"><div class="in">
+  <div class="dh"><h2 id="dkt">Elige un spot</h2><button type="button" class="gh" data-close>Cerrar</button></div>
+  <div class="top2"><input id="k-q" type="search" placeholder="Buscar spot, playa o ciudad" aria-label="Buscar spot, playa o ciudad" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><div class="cols" id="k-f"><select id="k-c" aria-label="País"></select><select id="k-z" aria-label="Zona"></select></div></div>
+  <div class="db pk" id="k-l" aria-live="polite"></div>
+</div></dialog>
+
+<dialog id="dbk" aria-labelledby="dbt"><form id="fbk" novalidate>
+  <div class="dh"><h2 id="dbt">Respaldo</h2><button type="button" class="gh" data-close>Cerrar</button></div>
+  <div class="db">
+    <section style="padding-top:8px"><p id="bk-est" role="status"></p></section>
+    <section><h2>Automático</h2>
+      <div id="bk-on" hidden style="display:grid;gap:14px;justify-items:start"><p>Cada vez que abres la app, y cada vez que guardas algo, sube lo que falte a <strong id="bk-repo"></strong>.</p><div class="lk"><button type="button" class="pri" id="bk-ya">Respaldar ahora</button><button type="button" class="txt" id="bk-off">Apagar</button></div></div>
+      <div id="bk-of" style="display:grid;gap:16px"><p>Al abrir la app, tus sesiones y capturas se copian a un repositorio privado de tu GitHub, sin que hagas nada. Se configura una vez.</p>
+        <ol><li><a href="https://github.com/new?name=surf-respaldo&amp;visibility=private&amp;description=Respaldo+de+mi+bit%C3%A1cora+de+surf" target="_blank" rel="noopener">Crea el repositorio privado</a> <code>surf-respaldo</code>.</li>
+        <li><a href="https://github.com/settings/personal-access-tokens/new?name=Surf+respaldo&amp;description=Respaldo+de+la+app+Surf&amp;expires_in=366&amp;contents=write" target="_blank" rel="noopener">Crea la llave</a>. En "Repository access" elige "Only select repositories" y marca <code>surf-respaldo</code>. Revisa que en Permissions, Contents diga "Read and write", y toca "Generate token".</li>
+        <li>Copia la llave y pégala aquí. Se queda solo en este teléfono.</li></ol>
+        <div class="f"><label for="bk-r">Repositorio</label><input id="bk-r" value="surf-respaldo" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+        <div class="f"><label for="bk-k">Llave</label><input id="bk-k" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+        <button type="button" class="pri big" id="bk-go">Activar respaldo automático</button></div>
+      <p class="err" id="bk-err" role="alert"></p>
+    </section>
+    <section><h2>Copia en Archivos</h2><p>Un archivo con todas tus sesiones y capturas. Guárdalo en iCloud Drive, no solo en el iPhone.</p><button type="button" class="pri big" id="bk-zip">Guardar una copia</button></section>
+    <section><h2>Restaurar</h2><p>Trae lo que hay en una copia y lo junta con lo que ya tienes. No borra nada.</p><label class="pick" style="justify-self:start"><input type="file" id="bk-in" accept=".zip,.json,application/zip,application/json"><span id="bk-inl">Elegir copia</span></label><p class="mut" id="bk-inm" role="status"></p></section>
+    <section><p id="bk-ver" class="mut"></p></section>
+  </div>
+</form></dialog>
+<div id="nueva" class="glass" role="status" hidden><span>Hay una versión nueva</span><button class="pri" id="nuevab">Actualizar</button></div>
+
+<dialog id="dph" aria-label="Captura"><button type="button" class="gh" data-close>Cerrar</button><img alt="Captura guardada de la sesión"></dialog>
+
+<script src="vendor/tesseract.min.js" defer></script>
+<script src="letra.js"></script>
+<script src="lector.js"></script>
+<script src="datos.js"></script>
+<script src="respaldo.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],DIA=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const DIR=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'];
+const DIRN={N:'norte',NE:'noreste',E:'este',SE:'sureste',S:'sur',SO:'suroeste',O:'oeste',NO:'noroeste'};
+const G={tide:[['baja','Baja'],['media','Media'],['alta','Alta']],tideDir:[['subiendo','Subiendo'],['bajando','Bajando']],
+ wind:[['glassy','Sin viento'],['offshore','Offshore'],['lateral','Lateral'],['onshore','Onshore']],
+ size:[['rodilla','Rodilla'],['cintura','Cintura'],['pecho','Pecho'],['cabeza','Cabeza'],['pasada','Pasada de cabeza'],['doble','Doble o más']],
+ crowd:[['solo','Solo'],['poca','Poca'],['media','Media'],['lleno','Lleno']],
+ fRate:['Very poor','Poor','Poor to fair','Fair','Fair to good','Good','Epic'].map(x=>[x,x]),
+ bias:[['chico','Más chico'],['igual','Igual'],['grande','Más grande']],
+ type:[['playa','Playa'],['punta','Punta'],['arrecife','Arrecife'],['boca','Boca de río']],fc:[['si','Sí'],['no','No']]};
+const R={waves:['Malas','Regulares','Buenas','Muy buenas','Épicas'],hit:['No entró','Entró poco','A medias','Entró bien','Perfecto para el spot'],me:['Mal','Regular','Bien','Muy bien','De mis mejores'],acc:['Nada que ver','Lejos','Más o menos','Cerca','Tal cual']};
+const lab=(g,v)=>(G[g].find(x=>x[0]===v)||[])[1]||'';
+const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),today=()=>iso(new Date());
+const dt=s=>{const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const doy=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,1))/864e5);
+const long=s=>{const d=dt(s);return DIA[d.getDay()]+' '+d.getDate()+' de '+MES[d.getMonth()]};
+/* sesiones viejas guardaban el viento en nudos (windK) */
+const up=s=>{if(isN(s.windK)){if(!isN(s.windH))s.windH=Math.round(s.windK*1.852);delete s.windK}return s};
+const dtx=m=>{const h=Math.floor(m/60),n=Math.round(m%60);return[h?h+' h':'',n?n+' min':''].filter(Boolean).join(' ')};
+const outOf=s=>{if(s.out)return s.out;if(!s.time||!isN(s.mins))return'';const[a,b]=s.time.split(':').map(Number),m=a*60+b+s.mins;return m<1440?p2(Math.floor(m/60))+':'+p2(Math.round(m%60)):''};
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const nf=(n,d=1)=>Number(n).toLocaleString('es-MX',{maximumFractionDigits:d});
+const pl=(n,a,b)=>nf(n)+' '+(n===1?a:b);
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const isN=v=>typeof v==='number'&&isFinite(v);
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’‘]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+let db=null,assets=null,Q={},saved=false,pend=[],prev={},dl=null,ses=[],spots=[],state='load',ready=false,tab='ano',F={},P={},editS=null,editP=null,fromSes=false,dirty=false;
+let Y=Math.max(new Date().getFullYear(),2027),M=0,D=null;
+if(Y===new Date().getFullYear())M=new Date().getMonth();
+
+const spot=id=>spots.find(s=>s.id===id),sname=s=>spot(s.spot)?.name||s.spotName||'Spot sin nombre';
+const inY=()=>ses.filter(s=>s.date.startsWith(Y+'-'));
+const order=(a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.time||'99')<(b.time||'99')?-1:(a.time||'99')>(b.time||'99')?1:(a.at||0)-(b.at||0);
+const score=s=>avg([s.waves,s.hit,s.me].filter(isN));
+
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4200)}
+
+/* mar */
+function sea(){
+ const el=$('#sea'),W=el.clientWidth,H=el.clientHeight;if(!W)return;
+ const n=53,c=Array(n).fill(0);inY().forEach(s=>c[Math.min(52,Math.floor(doy(dt(s.date))/7))]++);
+ const k=[1,2,3,2,1],v=c.map((_,i)=>k.reduce((a,w,j)=>a+w*(c[i+j-2]||0),0)/9),mx=Math.max(1.4,...v),base=H*.7,pts=[[-20,base]];
+ v.forEach((y,i)=>pts.push([(i+.5)/n*W,base-y/mx*H*.56+Math.sin(i*.9)*2]));pts.push([W+20,base]);
+ let d='M'+pts[0].join(' ');
+ for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],m=(a[0]+b[0])/2;d+=`C${m} ${a[1]} ${m} ${b[1]} ${b[0]} ${b[1]}`}
+ const roll=(y,am,l,ph)=>{let q=`M-10 ${H}L-10 ${y}`;for(let x=-10;x<=W+20;x+=12)q+=`L${x} ${(y+Math.sin(x/l+ph)*am+Math.sin(x/l*2.3+ph)*am*.35).toFixed(1)}`;return q+`L${W+20} ${H}Z`};
+ el.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const gr=(id,a,o)=>`<linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${a}" stop-opacity="${o}"/><stop offset=".92" stop-color="#fff"/></linearGradient>`;
+ el.innerHTML=`<defs>${gr('w1','#a9dfc1',.75)}${gr('w2','#4db584',.8)}${gr('w3','#0a7f4b',1)}</defs>
+ <path d="${roll(H*.46,9,W<600?50:88,1)}" fill="url(#w1)"/><path d="${roll(H*.57,7,W<600?40:70,3.4)}" fill="url(#w2)"/>
+ <path d="${d}L${W+20} ${H+4}L-20 ${H+4}Z" fill="url(#w3)"/><path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`;
+ const now=new Date(),dy=now.getFullYear(),dr=$('#drop'),f=Y>dy?0:doy(now)/365;dr.hidden=Y<dy;
+ if(Y>=dy){const x=Math.max(46,Math.min(W-46,f*W)),i=Math.min(52,Math.floor(x/W*53));dr.style.left=x+'px';dr.style.top=Math.max(32,pts[i+1][1]-26)+'px';dr.textContent=Y>dy?'1 ene':'hoy'}
+}
+function hero(){
+ const l=inY(),days=new Set(l.map(s=>s.date)).size,h=l.reduce((a,s)=>a+(s.mins||0),0)/60,ty=new Date().getFullYear();
+ $('#year').textContent=Y;$('#tn').textContent=l.length;$('#tl').textContent=l.length===1?'sesión':'sesiones';
+ let t;if(state==='load')t='Cargando tu registro…';else if(state!=='ok'&&!ses.length)t='Sin conexión con tus datos';
+ else if(l.length)t=pl(days,'día','días')+' en el agua'+(h?', '+pl(Math.round(h*10)/10,'hora','horas'):'');
+ else if(Y>ty){const k=Math.round((Date.UTC(Y,0,1)-Date.UTC(ty,new Date().getMonth(),new Date().getDate()))/864e5);t=k===1?'Arranca mañana, 1 de enero':'Arranca el 1 de enero, en '+k+' días'}
+ else t='Todavía no hay sesiones en '+Y;
+ $('#ts').textContent=t;
+ $('#months').innerHTML=MES.map((m,i)=>`<button data-m="${i}" aria-label="${cap(m)}" aria-pressed="${tab==='ano'&&i===M}">${m[0].toUpperCase()}</button>`).join('');
+ sea();
+}
+
+/* sesiones */
+const pip=(n,t)=>`<div>${t}<div class="pip" role="img" aria-label="${isN(n)?n+' de 5':'sin calificar'}">${[1,2,3,4,5].map(i=>`<u class="${i<=n?'on':''}" ></u>`).join('')}</div></div>`;
+const wtx=s=>[s.wind?lab('wind',s.wind).toLowerCase():'viento',isN(s.windH)?nf(s.windH)+' km/h':'',s.windD?'del '+s.windD:''].filter(Boolean).join(' ');
+function cond(s){
+ const a=[],sw=[isN(s.swH)?nf(s.swH)+' ft':'',isN(s.swP)?(isN(s.swH)?'a ':'')+nf(s.swP)+' s':'',s.swD?'del '+s.swD:''].filter(Boolean).join(' ');
+ if(sw)a.push('Swell '+sw);
+ if(s.tide||s.tideDir||isN(s.tideFt))a.push('marea '+[s.tide,s.tideDir,isN(s.tideFt)?nf(s.tideFt)+' ft':''].filter(Boolean).join(' ')+(isN(s.tideOut)&&s.tideOut!==s.tideFt?' al entrar y '+nf(s.tideOut)+' ft al salir':''));
+ if(s.sw2)a.push('otros swells: '+s.sw2);
+ if(s.wind||isN(s.windH)||s.windD)a.push(wtx(s));
+ if(s.size)a.push('olas: '+lab('size',s.size).toLowerCase());
+ if(s.crowd)a.push(s.crowd==='solo'?'solo en el agua':'gente: '+lab('crowd',s.crowd).toLowerCase());
+ return cap(a.join(', '));
+}
+function fctxt(s){
+ if(!isN(s.acc)&&!isN(s.fHi)&&!s.fRate&&!s.bias)return'';
+ const said=[isN(s.fLo)&&isN(s.fHi)?nf(s.fLo)+' a '+nf(s.fHi)+' ft':isN(s.fHi)?nf(s.fHi)+' ft':isN(s.fLo)?nf(s.fLo)+' ft':'',s.fRate||''].filter(Boolean).join(', ');
+ return (said?'Surfline decía '+said+'. ':'')+(isN(s.acc)?'Forecast: '+R.acc[s.acc-1].toLowerCase()+' ('+s.acc+' de 5)'+(s.bias?', ':'. '):'')+(s.bias?'el mar estuvo '+(s.bias==='igual'?'igual':lab('bias',s.bias).toLowerCase())+'.':'');
+}
+const pics=s=>Array.isArray(s?.pics)?s.pics.filter(i=>/^[0-9a-f]{32}$/.test(i)):[];
+function card(s,day=true){
+ const c=cond(s),f=fctxt(s),w=[day?cap(long(s.date)):'',s.time?s.time+(outOf(s)?' a '+outOf(s):''):'',s.mins?dtx(s.mins):'',s.board||''].filter(Boolean).join(', ');
+ return `<article class="ses"><header><h3>${esc(sname(s))}</h3><button class="ed" data-edit="${esc(s.id)}" aria-label="Editar sesión en ${esc(sname(s))}">Editar</button></header>
+ ${w?`<small>${esc(w)}</small>`:''}${c?`<p>${esc(c)}</p>`:''}
+ ${[s.waves,s.hit,s.me].some(isN)?`<div class="rt">${pip(s.waves,'Olas')}${pip(s.hit,'Swell en el spot')}${pip(s.me,'Tú')}</div>`:''}
+ ${f?`<p class="mut">${esc(f)}</p>`:''}${s.notes?`<p class="note">${esc(s.notes)}</p>`:''}${arr(s.fd?.rows).length?`<details><summary>Tabla de Surfline de ese día</summary>${dayTable(s.fd,s.fh)}</details>`:''}${pics(s).length?`<div class="ph">${pics(s).map((i,n)=>`<button data-pic="${i}" aria-label="Ver captura ${n+1}"><img data-b="${i}" alt=""></button>`).join('')}</div>`:''}</article>`;
+}
+function vAno(){
+ const T=today(),l=inY().sort(order),by={};l.forEach(s=>(by[s.date]??=[]).push(s));
+ const off=(new Date(Y,M,1).getDay()+6)%7,n=new Date(Y,M+1,0).getDate(),mk=Y+'-'+p2(M+1)+'-';
+ let c=['L','M','M','J','V','S','D'].map(x=>`<i>${x}</i>`).join('')+'<i></i>'.repeat(off);
+ for(let i=1;i<=n;i++){const k=mk+p2(i),q=(by[k]||[]).length;
+  c+=`<button data-d="${k}" class="${q?'has':''} ${k>T?'off':''} ${k===T?'now':''} ${k===D?'sel':''}" aria-pressed="${k===D}" aria-label="${i} de ${MES[M]}, ${pl(q,'sesión','sesiones')}">${i}<b>${'<u></u>'.repeat(Math.min(q,4))}</b></button>`}
+ const ml=l.filter(s=>s.date.startsWith(mk)),list=(D?by[D]||[]:ml.slice().reverse()),fut=D&&D>T;
+ let body;
+ if(list.length)body=list.map(s=>card(s,!D)).join('');
+ else if(state==='load')body='<div class="empty"><p>Cargando tus sesiones…</p></div>';
+ else if(state!=='ok')body=`<div class="empty"><p>${esc(ERR[state]||ERR.net)}</p></div>`;
+ else if(fut)body='<div class="empty"><p>Este día todavía no llega. Las sesiones se registran el mismo día o después.</p></div>';
+ else if(D)body='<div class="empty"><p>No surfeaste este día, o falta anotarlo.</p></div>';
+ else body=`<div class="empty"><p>No hay sesiones en ${MES[M]}. Toca un día para anotar una; caben todas las que hagas en el mismo día.</p>${ses.length?'':'<button class="gh" id="res0" style="margin-top:14px">Ya tengo un respaldo</button>'}</div>`;
+ return `<div class="two"><section aria-label="Calendario"><div class="row"><h2>${cap(MES[M])} ${Y}</h2><div class="arr"><button data-step="-1" aria-label="Mes anterior" class="gh cir"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button data-step="1" aria-label="Mes siguiente" class="gh cir"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="cal">${c}</div>
+ <p class="cap">Arriba, la ola sube en las semanas en que más surfeaste.</p></section>
+ <section aria-live="polite"><div class="row" style="padding-bottom:14px"><h2>${D?cap(long(D)):pl(ml.length,'sesión','sesiones')+' en '+MES[M]}</h2>${D?'<button class="gh" id="allm">Ver todo el mes</button>':''}</div>${body}
+ ${D&&!fut&&state==='ok'?`<button class="pri ed" id="addd">${list.length?'Agregar otra sesión este día':'Agregar sesión este día'}</button>`:''}</section></div>`;
+}
+
+/* spots */
+const okL=u=>/^https:\/\//i.test(u||'');
+const slug=n=>norm(n).replace(/ /g,'-')||'spot';
+const slink=s=>/^[0-9a-f]{24}$/.test(s.slid)?'https://www.surfline.com/surf-report/'+slug(s.slname||s.name)+'/'+s.slid:okL(s.sl)?s.sl:'https://www.surfline.com/search/'+encodeURIComponent(s.name);
+const mlink=s=>isN(s.lat)&&isN(s.lng)?`https://www.google.com/maps/search/?api=1&query=${s.lat}%2C${s.lng}`:okL(s.maps)?s.maps:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([s.name,s.zone].filter(Boolean).join(', '));
+const top=(l,k)=>{const c={};l.forEach(s=>s[k]&&(c[s[k]]=(c[s[k]]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0]};
+function best(l){
+ const r=l.filter(s=>isN(s.hit)||isN(s.waves));if(r.length<3)return`Con 3 sesiones calificadas aquí verás qué condiciones le van mejor. ${r.length?'Van '+r.length+'.':''}`;
+ const g=r.filter(s=>avg([s.hit,s.waves].filter(isN))>=4);if(!g.length)return'Ninguna sesión aquí ha llegado a 4 de 5 todavía.';
+ const per=g.map(s=>s.swP).filter(isN),t=top(g,'tide'),d=top(g,'swD'),w=top(g,'wind'),a=[];
+ if(t)a.push('marea '+t);if(d)a.push('swell del '+d);if(per.length){const x=Math.min(...per),y=Math.max(...per);a.push('periodo de '+(x===y?nf(x):nf(x)+' a '+nf(y))+' s')}if(w)a.push(lab('wind',w).toLowerCase());
+ return a.length?`Tus mejores sesiones aquí (${g.length} de ${r.length}): ${a.join(', ')}.`:'Anota marea y swell en tus sesiones para ver qué le va mejor.';
+}
+const has2=(a,b)=>[...new Set([a,b].filter(isN))].map(v=>nf(v)).join(' a ')+(isN(a)||isN(b)?' ft':'');
+function rel(l){const a=l.map(s=>s.acc).filter(isN);if(!a.length)return null;const b={chico:0,igual:0,grande:0};l.forEach(s=>s.bias&&b[s.bias]++);return{m:avg(a),n:a.length,b}}
+function vSpots(){
+ const L=spots.map(s=>({s,l:ses.filter(x=>x.spot===s.id)})).sort((a,b)=>b.l.length-a.l.length||a.s.name.localeCompare(b.s.name,'es'));
+ return `<div class="row" style="padding-bottom:18px"><h2>${L.length?'Tus '+pl(L.length,'spot','spots').replace(/^1 /,'1 '):'Tus spots'}</h2><button class="pri ed" id="addsp">Agregar spot</button></div>`+
+ (L.length?`<div class="sps">${L.map(({s,l})=>{const q=rel(l),sc=avg(l.map(score).filter(isN));
+  const fc=s.fc===false?'Sin forecast en Surfline.':q?`Forecast: ${nf(q.m)} de 5 en ${pl(q.n,'sesión','sesiones')}.`+(q.b.chico>q.b.grande?' Suele estar más chico de lo que dice.':q.b.grande>q.b.chico?' Suele estar más grande de lo que dice.':''):'Con forecast en Surfline, aún sin calificar.';
+  const u=s.slid&&lec.find(x=>x.slid===s.slid),ug=u&&gOf(u),ut=u?[has2(ug.fLo,ug.fHi)+(ug.fRate?', '+ug.fRate:''),cond({...ug})].filter(Boolean).join('. '):'';
+  return `<article class="sp"><div class="row"><div><h3 style="font-size:22px;line-height:1.2;overflow-wrap:anywhere">${esc(s.name)}</h3><p class="mut">${esc([s.zone,lab('type',s.type)].filter(Boolean).join(', '))}</p></div><button class="ed" data-esp="${esc(s.id)}" style="color:var(--hot);margin-right:-14px" aria-label="Editar ${esc(s.name)}">Editar</button></div>
+  <p><strong>${pl(l.length,'sesión','sesiones')}</strong>${isN(sc)?`, promedio ${nf(sc)} de 5`:''}. ${esc(fc)}</p>${ut?`<p><strong>Surfline, ${iso(new Date(u.at))===today()?'hoy':esc(long(iso(new Date(u.at))))} ${hm(u.at)}</strong><br>${esc(ut)}</p>`:''}<p class="mut">${esc(best(l))}</p>
+  <div class="lk">${s.fc===false?'':`<a href="${esc(slink(s))}" target="_blank" rel="noopener">Surfline</a>`}<a href="${esc(mlink(s))}" target="_blank" rel="noopener">Google Maps</a></div></article>`}).join('')}</div>`
+ :`<div class="empty"><p>${state==='load'?'Cargando tus spots…':'Elige tus spots de la lista de Surfline. Cada uno queda con su forecast y su ubicación en Google Maps. Los que no estén ahí se agregan a mano.'}</p></div>`);
+}
+
+/* buscar */
+const near=(a,b)=>{const d=Math.abs(DIR.indexOf(a)-DIR.indexOf(b));return Math.min(d,16-d)<=1};
+function vBus(){return`<h2>¿Cuándo se ha visto así?</h2><p class="mut" style="max-width:62ch;margin-top:8px">Pon el swell que viene y salen tus sesiones parecidas, con sus capturas.</p>
+ <div class="two"><div class="pan" id="qpan">
+ <div class="box" id="qshot"><p>¿Tienes la captura del forecast que viene? Leo la fila de las 9 am y busco por ti.</p><label class="pick"><input type="file" id="qf" accept="image/png,image/jpeg,image/webp"><span id="ql">Buscar con captura</span></label><p class="mut" id="qm" role="status"></p></div>
+ <div class="f"><label for="q-dir">Dirección del swell</label><select id="q-dir"><option value="">Cualquiera</option>${DIR.map(d=>`<option ${Q.swD===d?'selected':''}>${d}</option>`).join('')}</select></div>
+ <div class="cols">${[['swH','Altura en ft','3,0.5,0,40'],['swP','Periodo en segundos','14,1,1,30']].map(([k,l,c])=>`<div class="f"><label for="q-${k}">${l}</label><div class="st" data-qs="${k},${c}"><button type="button" data-q="-1" aria-label="Menos">−</button><input id="q-${k}" placeholder="–" inputmode="decimal" autocomplete="off" value="${isN(Q[k])?Q[k]:''}"><button type="button" data-q="1" aria-label="Más">+</button></div></div>`).join('')}</div>
+ <div class="f"><span class="lb">Marea</span><div class="ch" id="q-tide">${G.tide.map(([v,l])=>`<button type="button" data-qt="${v}" aria-pressed="${Q.tide===v}">${l}</button>`).join('')}</div></div>
+ <div class="f"><label for="q-spot">Spot</label><select id="q-spot"><option value="">Todos</option>${spots.slice().sort((a,b)=>a.name.localeCompare(b.name,'es')).map(s=>`<option value="${esc(s.id)}" ${Q.spot===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div>
+ <button type="button" class="gh" id="qclr" style="justify-self:start">Limpiar búsqueda</button></div><section id="qres" aria-live="polite" style="padding-top:16px"></section></div>`}
+function qres(){
+ const el=$('#qres');if(!el)return;const on=Object.values(Q).some(v=>v!==undefined&&v!=='');
+ const l=ses.filter(s=>(!Q.swD||(s.swD&&near(s.swD,Q.swD)))&&(!isN(Q.swH)||(isN(s.swH)&&Math.abs(s.swH-Q.swH)<=1.5))&&(!isN(Q.swP)||(isN(s.swP)&&Math.abs(s.swP-Q.swP)<=2))&&(!Q.tide||s.tide===Q.tide)&&(!Q.spot||s.spot===Q.spot)).sort((a,b)=>(score(b)??-1)-(score(a)??-1)||order(b,a));
+ const tol=[Q.swD?'dirección con un rumbo de margen':'',isN(Q.swH)?'altura con 1.5 ft de margen':'',isN(Q.swP)?'periodo con 2 s de margen':''].filter(Boolean).join(', ');
+ if(!l.length){el.innerHTML=`<div class="empty"><p>${!ses.length?'Cuando guardes sesiones, aquí las encuentras por swell, marea y spot.':'Ninguna sesión se parece a eso. Quita un filtro para abrir la búsqueda.'}</p></div>`;return}
+ const by={};l.forEach(s=>{const v=score(s);if(isN(v))(by[sname(s)]??=[]).push(v)});const rk=Object.entries(by).map(([k,v])=>[`${k} (${v.length})`,avg(v),nf(avg(v))]).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ el.innerHTML=`<h2>${on?pl(l.length,'sesión parecida','sesiones parecidas'):'Tus mejores sesiones'}</h2>${on&&tol?`<p class="mut">${cap(tol)}.</p>`:''}${on&&rk.length>1?`<p style="margin-top:14px"><strong>Dónde te ha funcionado, promedio de 5</strong></p>${bars(rk,'9em')}`:''}<div style="margin-top:20px">${l.slice(0,30).map(s=>card(s)).join('')}</div>${l.length>30?'<p class="mut">Se muestran las 30 mejores.</p>':''}`;
+}
+
+/* recuento */
+const bars=(rows,w='7em')=>{const mx=Math.max(1,...rows.map(r=>r[1])),mm=Math.max(...rows.map(r=>r[1]));return`<div class="bars" style="--l:${w}">${rows.map(r=>`<div class="${r[1]&&r[1]===mm?'best':''}"><span>${esc(r[0])}</span><s><u style="width:${r[1]/mx*100}%"></u></s><em>${r[2]??nf(r[1])}</em></div>`).join('')}</div>`};
+function rose(l){
+ const c=DIR.map(d=>l.filter(s=>s.swD===d).length),mx=Math.max(...c);if(!mx)return'';
+ const pt=(r,a)=>{const t=(a-90)*Math.PI/180;return(150+r*Math.cos(t)).toFixed(1)+' '+(150+r*Math.sin(t)).toFixed(1)};
+ return`<svg id="rose" viewBox="0 0 300 300" role="img" aria-label="Sesiones por dirección del swell">${[1,.5].map(k=>`<circle cx="150" cy="150" r="${20+100*k}" fill="none" stroke="var(--line)"/>`).join('')}${c.map((v,i)=>{if(!v)return'';const a=i*22.5,r=20+100*v/mx;return`<path d="M150 150L${pt(r,a-10)}A${r} ${r} 0 0 1 ${pt(r,a+10)}Z" fill="${v===mx?'var(--hot)':'var(--gm)'}"/>`}).join('')}${[['N',150,18],['E',287,155],['S',150,294],['O',13,155]].map(t=>`<text x="${t[1]}" y="${t[2]}" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="700">${t[0]}</text>`).join('')}</svg>`;
+}
+function vRec(){
+ const l=inY().sort(order);
+ if(!l.length)return`<h2>Recuento de ${Y}</h2><div class="empty" style="margin-top:18px"><p>${state==='load'?'Cargando…':'Aquí se arma tu año con cada sesión que guardes: total de sesiones, días y horas en el agua, tu mejor racha, spots más surfeados, de dónde vino el swell y qué tan real estuvo el forecast.'}</p></div>`;
+ const days=[...new Set(l.map(s=>s.date))],h=l.reduce((a,s)=>a+(s.mins||0),0)/60;
+ let run=0,mxr=0,pv=null;days.forEach(d=>{const x=doy(dt(d));run=pv!==null&&x===pv+1?run+1:1;mxr=Math.max(mxr,run);pv=x});
+ const sc=avg(l.map(score).filter(isN)),per=l.map(s=>s.swP).filter(isN),multi=days.filter(d=>l.filter(s=>s.date===d).length>1).length;
+ const figs=[[l.length,l.length===1?'sesión':'sesiones'],[days.length,days.length===1?'día en el agua':'días en el agua'],...(h?[[nf(h,0),'horas surfeando']]:[]),[new Set(l.map(s=>s.spot||s.spotName)).size,'spots distintos'],[mxr,mxr===1?'día de mejor racha':'días seguidos, tu mejor racha'],[multi,multi===1?'día con más de una sesión':'días con más de una sesión'],...(isN(sc)?[[nf(sc),'de 5, tu promedio']]:[]),...(per.length?[[nf(Math.max(...per))+' s','periodo más largo']]:[])];
+ const bm=MES.map((m,i)=>[cap(m),l.filter(s=>+s.date.slice(5,7)===i+1).length]);
+ const bs={};l.forEach(s=>{const k=sname(s);(bs[k]??=[]).push(s)});const sp=Object.entries(bs).sort((a,b)=>b[1].length-a[1].length).slice(0,10).map(([k,v])=>[k,v.length]);
+ const td=G.tide.map(([k,t])=>{const v=l.filter(s=>s.tide===k),a=avg(v.map(score).filter(isN));return[`${t} (${v.length})`,a||0,a?nf(a):'–']}).filter(r=>r[1]);
+ const q=rel(l),dirs=rose(l),td1=top(l,'swD');
+ const tb=l.filter(s=>isN(score(s))).sort((a,b)=>score(b)-score(a)||order(b,a)).slice(0,5);
+ const rs=q?spots.map(s=>({s,q:rel(l.filter(x=>x.spot===s.id))})).filter(x=>x.q).sort((a,b)=>b.q.m-a.q.m).map(x=>[x.s.name,x.q.m,nf(x.q.m)]):[];
+ const nofc=l.filter(s=>spot(s.spot)?.fc===false).length;
+ return`<h2>Recuento de ${Y}</h2><div class="fig">${figs.map(f=>`<div><div class="num">${f[0]}</div>${f[1]}</div>`).join('')}</div>
+ <div class="two"><section class="sec"><h2>Sesiones por mes</h2>${bars(bm,'6.2em')}</section><section class="sec"><h2>Spots más surfeados</h2>${bars(sp,'8.5em')}</section></div>
+ <div class="two">${dirs?`<section class="sec"><h2>El swell vino sobre todo del ${DIRN[td1]||td1}</h2><p class="mut">Sesiones por dirección.${per.length?' Periodo promedio: '+nf(avg(per))+' s.':''}</p>${dirs}</section>`:''}
+ ${td.length?`<section class="sec"><h2>Calificación por marea</h2><p class="mut">Promedio de olas, swell y tu surf, de 5. Entre paréntesis, sesiones.</p>${bars(td,'7em')}</section>`:''}</div>
+ ${q?`<section class="sec"><h2>El forecast acertó ${nf(q.m)} de 5</h2><p class="mut">En ${pl(q.n,'sesión calificada','sesiones calificadas')}.${nofc?' '+pl(nofc,'sesión fue','sesiones fueron')+' en spots sin forecast.':''}</p><div class="two" style="margin-top:4px"><div>${bars(G.bias.map(([k,t])=>[t,q.b[k]]),'7em')}</div><div>${rs.length?bars(rs,'8.5em'):''}</div></div></section>`:''}
+ ${tb.length?`<section class="sec" style="padding-bottom:0"><h2 style="padding-bottom:16px">Tus mejores sesiones</h2>${tb.map(s=>card(s)).join('')}</section>`:''}
+ ${dl?`<section class="sec"><button class="gh" id="csv">Descargar ${Y} en CSV</button></section>`:''}`;
+}
+function csv(todo){
+ const K=[['Fecha',s=>s.date],['Entrada',s=>s.time],['Salida',outOf],['Minutos',s=>s.mins],['Spot',sname],['Zona',s=>spot(s.spot)?.zone],['Swell ft',s=>s.swH],['Periodo s',s=>s.swP],['Dirección',s=>s.swD],['Marea',s=>s.tide],['Marea va',s=>s.tideDir],['Marea ft',s=>s.tideFt],['Marea ft al salir',s=>s.tideOut],['Viento',s=>s.wind&&lab('wind',s.wind)],['Viento km/h',s=>s.windH],['Viento viene del',s=>s.windD],['Otros swells',s=>s.sw2],['Tamaño real',s=>s.size&&lab('size',s.size)],['Olas (1 a 5)',s=>s.waves],['Swell en el spot (1 a 5)',s=>s.hit],['Cómo te fue (1 a 5)',s=>s.me],['Gente',s=>s.crowd&&lab('crowd',s.crowd)],['Spot con forecast',s=>spot(s.spot)?(spot(s.spot).fc===false?'No':'Sí'):''],['Forecast de ft',s=>s.fLo],['Forecast a ft',s=>s.fHi],['Calificación Surfline',s=>s.fRate],['Qué tan real (1 a 5)',s=>s.acc],['El mar estuvo',s=>s.bias&&lab('bias',s.bias)],['Tabla',s=>s.board],['Notas',s=>s.notes]];
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ return'\ufeff'+[K.map(k=>q(k[0])).join(','),...(todo?ses.slice():inY()).sort(order).map(s=>K.map(k=>q(k[1](s))).join(','))].join('\r\n');
+}
+
+const ERR={net:'Tus datos están tardando en abrir. Espera un momento.',none:'No se pudieron abrir tus datos en este teléfono.',dead:'No se pudieron abrir tus datos. Cierra la app por completo y vuelve a abrirla.'};
+function render(){
+ document.body.dataset.tab=tab;hero();if(tab==='buscar'){if(!$('#qpan'))$('#view').innerHTML=vBus();qres()}else $('#view').innerHTML=tab==='ano'?vAno():tab==='spots'?vSpots():vRec();
+ $$('nav [data-tab]').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ $('#add').disabled=state!=='ok';
+}
+
+/* formularios */
+$$('[data-g]').forEach(e=>e.innerHTML=G[e.dataset.g].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="false">${t}</button>`).join(''));
+$$('[data-r]').forEach(e=>e.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-v="${i}" aria-pressed="false" aria-label="${i}, ${R[e.dataset.r][i-1]}">${i}</button>`).join(''));
+$$('[data-st]').forEach(e=>{const k=e.dataset.st.split(',')[0];e.innerHTML=`<button type="button" data-q="-1" aria-label="Menos">−</button><input id="s-${k}" placeholder="–" inputmode="decimal" autocomplete="off"><button type="button" data-q="1" aria-label="Más">+</button>`});
+$('#dial').innerHTML=`<svg viewBox="-91 -91 182 182" aria-hidden="true"><circle r="89" fill="none" stroke="var(--line)" stroke-width="1.5"/><path id="arr" d="M0 -44L-15 -80Q0 -70 15 -80Z" fill="var(--sun)"/></svg><output id="dout"></output>`+DIR.map((d,i)=>{const a=(i*22.5-90)*Math.PI/180;return`<button type="button" class="${i%4?'':'m'}" data-dir="${d}" aria-pressed="false" style="left:${143+121*Math.cos(a)}px;top:${143+121*Math.sin(a)}px">${d}</button>`}).join('');
+$('#s-windD').innerHTML='<option value="">Sin dato</option>'+DIR.map(d=>`<option>${d}</option>`).join('');
+const NUM=['swH','swP','windH','tideFt','fLo','fHi'],TXT=['date','time','out','board','notes','windD','sw2'];
+function sync(root,O){
+ $$('[data-g]',root).forEach(e=>$$('button',e).forEach(b=>b.setAttribute('aria-pressed',O[e.dataset.g]===b.dataset.v)));
+ $$('[data-r]',root).forEach(e=>{const v=O[e.dataset.r];$$('button',e).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));e.nextElementSibling.textContent=v?R[e.dataset.r][v-1]:'1 es lo peor, 5 lo mejor'});
+ if(root.id==='dses'){
+  const i=DIR.indexOf(O.swD);$$('[data-dir]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dir===O.swD));
+  $('#dout').textContent=O.swD||'';$('#arr').style.display=i<0?'none':'';$('#arr').setAttribute('transform',`rotate(${i*22.5})`);
+  const s=spot(O.spot);$('#fcyes').style.display=s&&s.fc!==false?'grid':'none';
+  $('#fcno').textContent=!s?'Elige un spot para calificar su forecast.':s.fc===false?s.name+' está marcado sin forecast en Surfline, así que no hay nada que calificar. Lo puedes cambiar en Spots.':'';$('#fcno').hidden=!!s&&s.fc!==false;
+ }else {$('#p-slw').hidden=O.fc!=='si';$('#p-slt').innerHTML=O.slid?esc(O.slname||'Elegido')+'<small>Tocar para cambiar</small>':'Elegir de la lista'}
+}
+function opts(){const s=spot(F.spot),n=s?.name||(F.spot?F.spotName||'Spot borrado':'');$('#s-spott').innerHTML=n?esc(n)+(s?.zone?`<small>${esc(s.zone)}</small>`:''):'Elegir spot'}
+function fill(){
+ NUM.forEach(k=>$('#s-'+k).value=isN(F[k])?String(F[k]):'');TXT.forEach(k=>$('#s-'+k).value=F[k]||'');
+ $('#boards').innerHTML=[...new Set(ses.map(s=>s.board).filter(Boolean))].map(b=>`<option value="${esc(b)}">`).join('');opts();sync($('#dses'),F);
+}
+function show(d){d.showModal();$('.db',d).scrollTop=0;document.documentElement.style.overflow='hidden'}
+$$('dialog').forEach(d=>{d.addEventListener('close',()=>{if(!$('dialog[open]'))document.documentElement.style.overflow=''});$('[data-close]',d).onclick=()=>d.close()});
+const conf=(b,t)=>{b.textContent=t;delete b.dataset.sure};
+function openS(s,date){
+ editS=s||null;dirty=false;$('#serr').textContent='';$('#shotm').textContent='';$('#ssave').disabled=false;$('#ssave').textContent='Guardar sesión';conf($('#sdel'),'Borrar sesión');
+ $('#dst').textContent=s?'Editar sesión':'Nueva sesión';$('#sdel').hidden=!s;$('#s-date').max=today();
+ const pf=$('#prefill');pf.hidden=true;
+ if(s){F={...s};const o=outOf(s);if(o)F.out=o}else{
+  const dr=LS.get('borrador');
+  if(dr&&!date){F=up(dr);pf.innerHTML='Recuperé la sesión que dejaste a medias. <button type="button" class="txt" id="fresh" style="padding:0 6px">Empezar de cero</button>';pf.hidden=false}
+  else{F={date:date||today()};const pr=ses.filter(x=>x.date===F.date).sort(order).pop();
+   if(pr&&arr(pr.fd?.rows).length){['spot','spotName','board'].forEach(k=>pr[k]!=null&&(F[k]=pr[k]));pf.textContent='Ya tengo la tabla de Surfline de ese día. Pon tu hora de entrada y se llena sola.';pf.hidden=false}
+   else if(pr){['spot','spotName','swH','swP','swD','wind','windH','windD','sw2','board','fLo','fHi','fRate'].forEach(k=>pr[k]!=null&&(F[k]=pr[k]));pf.textContent='Copié spot, swell, viento y tabla de tu sesión anterior de ese día. Cambia lo que haya cambiado.';pf.hidden=false}}
+ }
+ saved=false;pend=[];$('#shotsp').hidden=true;$('#shotl').textContent='Subir capturas de Surfline';$('#shotr').hidden=true;$$('.got').forEach(e=>e.classList.remove('got'));
+ if(!s&&F.time&&!F.out){const o=outOf(F);if(o)F.out=o}
+ own=!!F.fd;af=null;if(own){if(F.fh!==undefined||arr(F.fd.tides).length){af={v:gRow(arr(F.fd.rows).find(x=>x.h===F.fh),F.fd.u,F.fd.tides,F.time?mn(F.time):isN(F.fh)?F.fh*60:undefined)};put1(af.v,'tideOut',F.tideOut)}}
+ fill();dur();
+ if(own&&isN(F.fh)){$('#lecm').textContent='';$('#lecb').hidden=true;$('#shotr').innerHTML=`<strong>Tabla de Surfline, fila de las ${hh(F.fh)}</strong><p>Toca otra hora si quieres usarla.</p>${dayTable(F.fd,F.fh,true)}`;$('#shotr').hidden=false}else autoLec();
+ thumbs();show($('#dses'));
+}
+function read(){
+ NUM.forEach(k=>{const v=parseFloat($('#s-'+k).value.replace(',','.'));if(isFinite(v)&&(v>=0||k==='tideFt'))F[k]=v;else delete F[k]});
+ TXT.forEach(k=>{const v=$('#s-'+k).value.trim();if(v)F[k]=v;else delete F[k]});
+ const a=F.time&&F.out?mn(F.out)-mn(F.time):0;if(a>0)F.mins=a;else delete F.mins;dur();
+}
+const dur=()=>{$('#durm').textContent=!F.time||!F.out?'':isN(F.mins)?dtx(F.mins)+' en el agua':'La salida tiene que ser después de la entrada.'};
+const touch=()=>{dirty=true;if(!editS){read();LS.set('borrador',F)}};
+$('#fses').addEventListener('input',e=>{e.target.closest('.f')?.classList.remove('got');if(e.target.id!=='shotf')touch()});
+$('#fses').addEventListener('focusout',e=>{const k=e.target.id?.slice(2);if(NUM.includes(k)){read();e.target.value=isN(F[k])?String(F[k]):''}});
+
+/* lista de Surfline: [id, nombre, lat, lng, país, estado, municipio, localidad] */
+let CAT=null,cp=null,pk={mode:'add',n:150,q:''},qt;
+const cat=()=>cp??=fetch('surfline.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{j.forEach(x=>{x.k=' '+norm(x[1])+(x[0]==='5842041f4e65fad6a7708b43'?' zicatela ':' ');x.r=' '+norm(x.slice(4).join(' '))+' '});CAT=j}).catch(e=>{cp=null;throw e});
+const zoneOf=x=>(x[4]==='México'?[x[6]!==x[1]?x[6]:'',x[5]]:[x[5]||x[6],x[4]]).filter(Boolean).join(', ');
+const mine=x=>spots.find(s=>s.slid===x[0]);
+function find(q,c,z){
+ if(!q)return CAT.filter(x=>x[4]===c&&(!z||x[5]===z));
+ const w=q.split(' '),o=[];
+ for(const x of CAT){let v=x.k===` ${q} `?100:x.k.startsWith(' '+q)?90:x.k.includes(' '+q)?80:w.every(i=>x.k.includes(' '+i))?70:x.k.includes(q)?60:w.every(i=>x.k.includes(i)||x.r.includes(' '+i))?40:0;if(v){if(x[4]===c)v+=25;o.push([v,x])}}
+ return o.sort((a,b)=>b[0]-a[0]||a[1][1].length-b[1][1].length||(a[1][1]<b[1][1]?-1:1)).map(i=>i[1]);
+}
+async function addSp(x){const s={id:'sl-'+x[0],name:x[1],zone:zoneOf(x),fc:true,slid:x[0],slname:x[1],lat:x[2],lng:x[3]},{id,...o}=s;await db.doc('spots/'+id).set(o);if(!spot(id))spots=[...spots,s];return s}
+async function auto(nm){
+ try{await cat()}catch{return null}const n=norm(nm),ex=CAT.filter(x=>norm(x[1])===n),c=ex.filter(x=>x[4]===(LS.get('pais')||'México')),x=c.length===1?c[0]:ex.length===1?ex[0]:null;
+ if(!x)return null;try{return mine(x)||await addSp(x)}catch{return null}
+}
+function klist(){
+ const el=$('#k-l'),q=norm(pk.q),row=(d,n,s,e)=>`<button type="button" class="o" ${d}><span>${esc(n)}${s?`<small>${esc(s)}</small>`:''}</span>${e?`<em>${e}</em>`:''}</button>`;
+ let h='';$('#k-f').hidden=!!q;
+ if(pk.mode==='ses'){const l=spots.map(s=>({s,n:ses.filter(x=>x.spot===s.id).length})).filter(o=>!q||norm(o.s.name+' '+(o.s.zone||'')).includes(q)).sort((a,b)=>b.n-a.n||a.s.name.localeCompare(b.s.name,'es'));
+  if(l.length)h+='<h3>Tus spots</h3>'+l.map(o=>row(`data-my="${esc(o.s.id)}"`,o.s.name,o.s.zone,o.n?pl(o.n,'sesión','sesiones'):'')).join('')}
+ if(!CAT)h+=`<p class="mut" style="padding:18px 0">${pk.err?'No se pudo cargar la lista de Surfline. Cierra la app y vuelve a abrirla.':'Cargando la lista de Surfline…'}</p>`;
+ else{
+  let l=find(q,pk.c,pk.z);if(pk.mode==='ses')l=l.filter(x=>!mine(x));const cut=l.slice(0,q?Math.min(60,pk.n):pk.n);let g=null;
+  if(q)h+=cut.length?'<h3>En Surfline</h3>':'';
+  cut.forEach(x=>{if(!q&&!pk.z&&x[5]!==g){g=x[5];h+=`<h3>${esc(g||x[4])}</h3>`}h+=row(`data-sl="${esc(x[0])}"`,x[1],q?zoneOf(x):[x[6],x[7]].filter((v,i,a)=>v&&v!==x[1]&&a.indexOf(v)===i).join(', '),pk.mode==='add'&&mine(x)?'En tus spots':'')});
+  if(!l.length&&q)h+=`<p class="mut" style="padding:14px 0">Surfline no tiene “${esc(pk.q.trim())}” en su lista.</p>`;
+  if(!q&&l.length>cut.length)h+=`<button type="button" class="gh" id="k-more" style="margin-top:16px">Mostrar más</button>`;
+ }
+ if(pk.mode!=='link')h+=`<div style="padding-top:22px;display:grid;gap:10px;justify-items:start"><p class="mut">¿Es un spot que no está en Surfline?</p><button type="button" class="pri" id="k-man">Agregarlo a mano</button></div>`;
+ el.innerHTML=h;
+}
+function kfilt(){
+ const cs=[...new Set(CAT.map(x=>x[4]))].sort((a,b)=>a.localeCompare(b,'es')),zs=[...new Set(CAT.filter(x=>x[4]===pk.c).map(x=>x[5]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+ $('#k-c').innerHTML=cs.map(c=>`<option ${c===pk.c?'selected':''}>${esc(c)}</option>`).join('');$('#k-z').innerHTML='<option value="">Todas</option>'+zs.map(z=>`<option ${z===pk.z?'selected':''}>${esc(z)}</option>`).join('');
+}
+function openK(mode,q=''){
+ pk={mode,q,n:250,c:LS.get('pais')||'México',z:'',done:pk.done};$('#k-q').value=q;$('#dkt').textContent=mode==='link'?'Lista de Surfline':mode==='add'?'Agregar spot':'Elige un spot';
+ klist();show($('#dpk'));$('#k-l').scrollTop=0;
+ cat().then(()=>{if(!CAT.some(x=>x[4]===pk.c))pk.c='México';kfilt();klist()},()=>{pk.err=true;klist()});
+}
+$('#k-q').oninput=e=>{pk.q=e.target.value;clearTimeout(qt);qt=setTimeout(()=>{klist();$('#k-l').scrollTop=0},90)};
+$('#k-q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}};
+$('#k-c').onchange=e=>{pk.c=e.target.value;pk.z='';pk.n=250;LS.set('pais',pk.c);kfilt();klist();$('#k-l').scrollTop=0};
+$('#k-z').onchange=e=>{pk.z=e.target.value;pk.n=150;klist();$('#k-l').scrollTop=0};
+const setSp=s=>{F.spot=s.id;F.spotName=s.name;$('#shotsp').hidden=true;opts();sync($('#dses'),F);read();autoLec();touch()};
+$('#k-l').onclick=async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='k-more'){pk.n+=150;klist();return}
+ if(b.id==='k-man'){const m=pk.mode,q=pk.q.trim();$('#dpk').close();openP(null,q);P.fc='no';sync($('#dsp'),P);fromSes=m==='ses';return}
+ if(b.dataset.my){setSp(spot(b.dataset.my));$('#dpk').close();return}
+ const x=CAT.find(i=>i[0]===b.dataset.sl);if(!x)return;
+ if(pk.mode==='link'){P.slid=x[0];P.slname=x[1];P.fc='si';P.g={lat:x[2],lng:x[3]};if(!$('#p-name').value.trim())$('#p-name').value=x[1];if(!$('#p-zone').value.trim())$('#p-zone').value=zoneOf(x);sync($('#dsp'),P);$('#dpk').close();return}
+ let s=mine(x);const was=!!s;
+ if(!s){b.disabled=true;try{s=await addSp(x)}catch(er){b.disabled=false;toast(emsg(er));return}}
+ if(pk.mode==='ses'){setSp(s);$('#dpk').close()}else{klist();render();toast(was?s.name+' ya está en tus spots':s.name+' agregado a tus spots')}
+};
+$('#s-spot').onclick=()=>openK('ses');$('#p-sl').onclick=()=>openK('link',$('#p-name').value.trim());
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{
+ const O=d.id==='dses'?F:P,b=e.target.closest('button');if(!b)return;
+ if(b.id==='fresh'){pics(F).forEach(drop);LS.set('borrador',null);d.close();openS(null);return}
+ const g=b.closest('[data-g]'),r=b.closest('[data-r]'),st=b.closest('[data-st]');
+ if(g){const k=g.dataset.g;O[k]===b.dataset.v&&k!=='fc'?delete O[k]:O[k]=b.dataset.v}
+ else if(r){const k=r.dataset.r,v=+b.dataset.v;O[k]===v?delete O[k]:O[k]=v}
+ else if(b.dataset.dir){O.swD===b.dataset.dir?delete O.swD:O.swD=b.dataset.dir}
+ else if(st&&b.dataset.q){const[k,s0,step,lo,hi]=st.dataset.st.split(','),i=$('input',st),v=parseFloat(i.value.replace(',','.'));i.value=String(isFinite(v)?Math.round(Math.max(+lo,Math.min(+hi,v+step*b.dataset.q))*100)/100:+s0)}
+ else return;
+ if(d.id==='dses'){b.closest('.f')?.classList.remove('got');read();touch()}sync(d,O);
+}));
+const emsg=e=>e?.code==='quota_exceeded'?'El iPhone no tiene espacio para guardar. Libera espacio e intenta de nuevo.':e?.code==='invalid_argument'?'No tienes permiso para guardar aquí.':'No se guardó. Intenta de nuevo.';
+async function put(btn,err,fn){
+ const t=btn.textContent;btn.disabled=true;btn.textContent='Guardando…';err.textContent='';const w=setTimeout(()=>err.textContent='Sigue guardando, no cierres.',12000);
+ try{await fn();return true}catch(e){err.textContent=emsg(e);return false}finally{clearTimeout(w);btn.disabled=false;btn.textContent=t}
+}
+$('#fses').onsubmit=async e=>{
+ e.preventDefault();read();const er=$('#serr');
+ if(pend.length){$('#ssave').disabled=true;er.textContent='Terminando de subir capturas…';await Promise.allSettled(pend);$('#ssave').disabled=false;er.textContent=''}
+ if(!F.date){er.textContent='Falta el día.';$('#s-date').focus();return}
+ if(F.date>today()){er.textContent='Ese día todavía no llega.';$('#s-date').focus();return}
+ if(F.time&&F.out&&!isN(F.mins)){er.textContent='La salida tiene que ser después de la entrada.';$('#s-out').focus();return}
+ if(!F.spot){er.textContent='Falta el spot.';$('#s-spot').focus();return}
+ if(isN(F.fLo)&&isN(F.fHi)&&F.fLo>F.fHi)[F.fLo,F.fHi]=[F.fHi,F.fLo];
+ const o={...F},id=editS?.id||F.date+'-'+Math.random().toString(36).slice(2,10);delete o.id;const sp=spot(F.spot);if(sp){o.spotName=sp.name;if(sp.fc===false)['fLo','fHi','fRate','acc','bias'].forEach(k=>delete o[k])}
+ for(const k in o)if(o[k]===undefined)delete o[k];o.at=editS?.at||Date.now();
+ if(await put($('#ssave'),er,()=>db.doc('sessions/'+id).set(o))){
+  saved=true;pics(editS).filter(i=>!pics(o).includes(i)).forEach(drop);if(!editS)LS.set('borrador',null);const d=dt(o.date);Y=d.getFullYear();M=d.getMonth();D=o.date;if(!editS)tab='ano';$('#dses').close();render();toast(editS?'Sesión actualizada':'Sesión guardada en '+(sp?.name||o.spotName));
+ }
+};
+$('#sdel').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro? Toca otra vez para borrarla';return}
+ if(await put($('#ssave'),$('#serr'),()=>db.doc('sessions/'+editS.id).delete())){saved=true;[...new Set([...pics(editS),...pics(F)])].forEach(drop);$('#dses').close();toast('Sesión borrada')}};
+
+function openP(s,nm){
+ const fromCap=!!nm;
+ editP=s;$('#perr').textContent='';$('#dpt').textContent=s?'Editar spot':'Nuevo spot';$('#pdel').hidden=!s;conf($('#pdel'),'Borrar spot');$('#psave').disabled=false;
+ P={type:s?.type,fc:s?(s.fc===false?'no':'si'):fromCap?'si':undefined};$('#p-name').value=s?.name||nm||'';$('#p-zone').value=s?.zone||'';if(s?.slid){P.slid=s.slid;P.slname=s.slname||s.name}$('#p-maps').value=s?.maps||(isN(s?.lat)?s.lat+', '+s.lng:'');
+ sync($('#dsp'),P);show($('#dsp'));
+}
+function geo(t){
+ let u=t;try{u=decodeURIComponent(t)}catch{}
+ const m=u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||u.match(/[?&](?:q|query|ll|destination)=(-?\d+\.\d+),\s*\+?(-?\d+\.\d+)/)||u.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||u.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
+ if(!m)return null;const a=+m[1],b=+m[2];return Math.abs(a)<=90&&Math.abs(b)<=180?{lat:a,lng:b}:null;
+}
+$('#fsp').onsubmit=async e=>{
+ e.preventDefault();const er=$('#perr'),name=$('#p-name').value.trim(),zone=$('#p-zone').value.trim(),mp=$('#p-maps').value.trim();
+ if(!name){er.textContent='Falta el nombre.';$('#p-name').focus();return}
+ if(!P.fc){er.textContent='Marca si tiene forecast.';return}
+ const o={name,fc:P.fc==='si'};if(zone)o.zone=zone;if(P.type)o.type=P.type;if(o.fc&&P.slid){o.slid=P.slid;o.slname=P.slname}else if(o.fc&&editP?.sl)o.sl=editP.sl;
+ if(mp){const g=geo(mp),u=mp.match(/https:\/\/\S+/)?.[0];if(g)Object.assign(o,g);if(u)o.maps=u;if(!g&&!u){er.textContent='No reconozco esa ubicación de Maps.';$('#p-maps').focus();return}}else if(P.g)Object.assign(o,P.g);
+ const id=editP?.id||'sp-'+Math.random().toString(36).slice(2,10);
+ if(await put($('#psave'),er,()=>db.doc('spots/'+id).set(o))){
+  if(!spot(id))spots=[...spots,{id,...o}];$('#dsp').close();
+  if(fromSes)setSp(spot(id));else render();fromSes=false;$('#shotsp').hidden=true;toast('Spot guardado');
+ }
+};
+$('#dsp').addEventListener('close',()=>{fromSes=false});
+$('#pdel').onclick=async e=>{const b=e.currentTarget,n=ses.filter(s=>s.spot===editP.id).length;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=n?`Tus ${n} sesiones aquí se conservan. Toca otra vez para borrar`:'¿Seguro? Toca otra vez para borrarlo';return}
+ if(await put($('#psave'),$('#perr'),()=>db.doc('spots/'+editP.id).delete())){$('#dsp').close();toast('Spot borrado')}};
+
+/* captura */
+const pickN=(v,lo,hi)=>{v=typeof v==='string'?parseFloat(v):v;return isN(v)&&v>=lo&&v<=hi?Math.round(v*10)/10:undefined};
+const drop=id=>{assets?.delete(id).catch(()=>{})};
+const serr=x=>x?.code==='no_tabla'?'No reconocí la tabla de Forecast en esa imagen. Tiene que ser una captura completa de la pantalla, sin recortar.':'No se pudo leer la captura. Intenta otra vez o llena los datos a mano.';
+/* la lectura ocurre en el teléfono (lector.js); parse() la convierte en la tabla del día */
+async function ask(fs,av){
+ const o=[];let no=0,fa=0;for(let i=0;i<fs.length;i++){av?.(i+1,fs.length);try{const j=await Lector.leer(fs[i],today());fa+=j.faltan;o.push(j)}catch(e){if(!e?.code)console.error(e);no++}}
+ if(!o.length)throw{code:'no_tabla'};const R=parse(o);R.no=no;R.fa=fa;return R;
+}
+const toDir=(v,g)=>{const d=typeof v==='string'?v.toUpperCase().replace(/[^NSEWO]/g,'').replace(/W/g,'O'):'';if(DIR.includes(d))return d;const n=typeof g==='string'?parseFloat(g):g;return isN(n)&&n>=0&&n<=360?DIR[Math.round(n/22.5)%16]:undefined};
+function clean(j){
+ if(!j||typeof j!=='object')return{};const low=v=>typeof v==='string'?v.trim().toLowerCase():v,inn=(g,v)=>G[g].find(x=>low(x[0])===low(v))?.[0];
+ const ot=(Array.isArray(j.otros_swells)?j.otros_swells:[]).slice(0,4).map(o=>[pickN(o?.ft,0,60),pickN(o?.s,1,30),toDir(o?.dir)]).filter(o=>o[0]!==undefined||o[1]!==undefined).map(o=>[o[0]!==undefined?nf(o[0])+' ft':'',o[1]!==undefined?'a '+nf(o[1])+' s':'',o[2]?'del '+o[2]:''].filter(Boolean).join(' ')).join(', ');
+ return{date:/^\d{4}-\d\d-\d\d$/.test(j.fecha)&&iso(dt(j.fecha))===j.fecha&&j.fecha<=today()?j.fecha:undefined,name:typeof j.spot==='string'?j.spot.trim().slice(0,80):'',
+ swH:pickN(j.swell_ft,0,60),swP:pickN(j.periodo_s,1,30),swD:toDir(j.direccion,j.direccion_grados),sw2:ot.slice(0,160)||undefined,tide:inn('tide',j.marea),tideDir:inn('tideDir',j.marea_va),tideFt:pickN(j.marea_ft,0,60),wind:inn('wind',j.viento),windH:isN(parseFloat(j.viento_nudos))?pickN(Math.round(j.viento_nudos*1.852),0,250):undefined,windD:toDir(j.viento_dir,j.viento_grados),fLo:pickN(j.surf_min_ft,0,60),fHi:pickN(j.surf_max_ft,0,60),fRate:inn('fRate',j.calificacion)};
+}
+/* tabla del día: {u, rows:[{h,lo,hi,rt,sw:[{ft,s,d,g}],w,wg,wd,wt,e,eo,c,t,p,pb}], tides:[{m,ft}]} */
+const WU={kph:1.852,mph:1.15078,kts:1,'m/s':.514444},arr=v=>Array.isArray(v)?v:[],r1=v=>Math.round(v*10)/10,put1=(o,k,v)=>{if(v!==undefined&&v!=='')o[k]=v};
+const hh=h=>(h%12||12)+(h<12?' am':' pm'),mn=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
+function comb(a,b){ /* suma b a a sin perder nada; b manda donde trae dato */
+ if(!a)return b;const R=new Map(a.rows.map(x=>[x.h,{...x}])),k=(WU[a.u]||1)/(WU[b.u]||1);
+ b.rows.forEach(x=>{const o={...R.get(x.h)},n={...x};if(a.u&&b.u&&a.u!==b.u)['w','wg'].forEach(q=>{if(isN(n[q]))n[q]=r1(n[q]*k)});if((o.sw||[]).length>(n.sw||[]).length)delete n.sw;R.set(x.h,{...o,...n})});
+ const T=new Map([...a.tides,...b.tides].map(x=>[x.m,x]));
+ return{u:a.u||b.u,rows:[...R.values()].sort((x,y)=>x.h-y.h),tides:[...T.values()].sort((x,y)=>x.m-y.m)};
+}
+function parse(js){
+ let fd=null,date,name='',now=null,nt;const low=v=>typeof v==='string'?v.trim().toLowerCase():'';
+ for(const j of js){
+  if(!j||typeof j!=='object')continue;const inn=(g,v)=>G[g].find(x=>low(x[0])===low(v))?.[0];
+  if(!date&&/^\d{4}-\d\d-\d\d$/.test(j.fecha)&&iso(dt(j.fecha))===j.fecha&&j.fecha<=today())date=j.fecha;
+  if(!name&&typeof j.spot==='string')name=j.spot.trim().slice(0,80);
+  const wu=low(j.unidad_viento),u={kph:'kph','km/h':'kph',kmh:'kph',mph:'mph',kts:'kts',kt:'kts',knots:'kts',nudos:'kts','m/s':'m/s'}[wu]||'',ft=low(j.unidad_altura)==='m'?3.28084:1,len=(v,lo=0)=>{v=typeof v==='string'?parseFloat(v):v;return isN(v)?pickN(v*ft,lo,60):undefined},rows=[];
+  arr(j.horas).slice(0,30).forEach(x=>{
+   if(!x||typeof x!=='object')return;const o={},h=typeof x.h==='string'?parseFloat(x.h):x.h;
+   put1(o,'lo',len(x.surf_min));put1(o,'hi',len(x.surf_max));put1(o,'rt',inn('fRate',x.calificacion));
+   const sw=arr(x.swells).slice(0,6).map(s=>{const q={};put1(q,'ft',len(s?.alt));put1(q,'s',pickN(s?.per,1,30));put1(q,'d',toDir(s?.dir,s?.grados));put1(q,'g',pickN(s?.grados,0,360));return q}).filter(q=>isN(q.ft)||isN(q.s));if(sw.length)o.sw=sw;
+   put1(o,'w',pickN(x.viento,0,250));put1(o,'wg',pickN(x.rafaga,0,300));put1(o,'wd',toDir(x.viento_dir));put1(o,'wt',inn('wind',x.viento_tipo));
+   put1(o,'e',pickN(x.energia,0,99999));put1(o,'eo',pickN(x.energia_mar,0,99999));put1(o,'c',pickN(x.constancia,0,100));put1(o,'t',pickN(x.temp,-30,130));put1(o,'p',pickN(x.presion,800,1100));put1(o,'pb',pickN(x.probabilidad,0,100));
+   if(!Object.keys(o).length)return;
+   if(isN(h)&&h>=0&&h<24){o.h=Math.round(h);rows.push(o)}else now={...o,u};
+  });
+  const tides=arr(j.mareas).slice(0,8).map(x=>({m:/^\d{1,2}:\d\d$/.test(x?.hora)?mn(x.hora):-1,ft:len(x?.alt,-15)})).filter(x=>x.m>=0&&x.m<1440&&x.ft!==undefined);
+  if(isN(j.marea_ahora))nt=len(j.marea_ahora,-15);
+  if(rows.length||tides.length)fd=comb(fd,comb({u,rows:[],tides:[]},{u,rows,tides}));
+ }
+ return{date,name,fd,now,nt};
+}
+function tideAt(t,m){
+ if(!arr(t).length||!isN(m))return{};const i=t.findIndex(x=>x.m>=m),b=i<0?null:t[i],a=i>0?t[i-1]:i<0?t[t.length-1]:null,o={};
+ if(a&&b){const h=(a.ft+b.ft)/2+(a.ft-b.ft)/2*Math.cos(Math.PI*(m-a.m)/(b.m-a.m)),f=t.map(x=>x.ft),lo=Math.min(...f),hi=Math.max(...f);o.tideFt=r1(h);o.tideDir=b.ft>a.ft?'subiendo':'bajando';if(hi>lo){const q=(h-lo)/(hi-lo);o.tide=q<1/3?'baja':q>2/3?'alta':'media'}}
+ else if(t.length>1){if(b)o.tideDir=b.ft>t[1].ft?'subiendo':'bajando';else o.tideDir=a.ft>t[t.length-2].ft?'bajando':'subiendo'}
+ return o;
+}
+const swt=q=>[isN(q.ft)?nf(q.ft)+' ft':'',isN(q.s)?'a '+nf(q.s)+' s':'',q.d?'del '+q.d:''].filter(Boolean).join(' ');
+function gRow(x,u,tides,m){
+ const s=arr(x?.sw),f=s[0]||{},g={...tideAt(tides,m)};
+ put1(g,'swH',f.ft);put1(g,'swP',f.s);put1(g,'swD',f.d);put1(g,'sw2',s.slice(1).map(swt).join(', ').slice(0,160));
+ if(x){if(isN(x.w))g.windH=kmh(x.w,u);put1(g,'windD',x.wd);put1(g,'wind',x.wt);put1(g,'fLo',x.lo);put1(g,'fHi',x.hi);put1(g,'fRate',x.rt)}
+ return g;
+}
+const nearRow=(fd,m)=>arr(fd?.rows).reduce((a,b)=>!a||Math.abs(b.h*60-m)<Math.abs(a.h*60-m)?b:a,null);
+const kmh=(v,u)=>Math.round(v*1.852/(WU[u]||1.852));
+const wrow=(x,u)=>[isN(x.w)?kmh(x.w,u)+' km/h':'',x.wd||''].filter(Boolean).join(' ');
+function dayTable(fd,h,pk){
+ return `<table class="dt" ${pk?'data-pk':''}><thead><tr><th>Hora</th><th>Ola</th><th>Swell</th><th>Viento</th></tr></thead><tbody>${arr(fd.rows).filter(x=>isN(x?.h)).map(x=>{const s=arr(x.sw);return `<tr data-h="${x.h}" class="${x.h===h?'on':''}"><td>${pk?`<button type="button" aria-pressed="${x.h===h}">${hh(x.h)}</button>`:hh(x.h)}</td><td>${esc(has2(x.lo,x.hi))}${isN(x.e)?`<small>${nf(x.e)} kJ</small>`:''}</td><td>${esc(s[0]?swt(s[0]):'')}${s.slice(1).map(q=>`<small>${esc(swt(q))}</small>`).join('')}</td><td>${esc(wrow(x,fd.u))}${isN(x.wg)?`<small>ráfaga ${kmh(x.wg,fd.u)}</small>`:''}</td></tr>`}).join('')}</tbody></table>${arr(fd.tides).length?`<p class="mut">Marea: ${fd.tides.map(x=>`${nf(x.ft)} ft a las ${Math.floor(x.m/60)}:${p2(x.m%60)}`).join(', ')}.</p>`:''}`;
+}
+const match=n=>{n=norm(n);return n.length<3?null:spots.find(s=>norm(s.name)===n)||spots.find(s=>{const q=norm(s.name);return q.length>3&&(n.includes(q)||q.includes(n))})};
+const paint=()=>{NUM.forEach(k=>$('#s-'+k).value=isN(F[k])?String(F[k]):'');TXT.forEach(k=>$('#s-'+k).value=F[k]||'');opts();sync($('#dses'),F)};
+const mark=(K,sp)=>{K.forEach(k=>($('#s-'+k)||$(`#dses [data-g="${k}"]`)||(k==='swD'?$('#dial'):null))?.closest('.f')?.classList.add('got'));if(sp)$('#s-spot').closest('.f').classList.add('got')};
+const cov=fd=>{const w=arr(fd.rows),f=k=>w.some(x=>isN(x[k])),mis=[!(f('lo')||f('hi')||f('w'))&&'ola y viento (página 1)',!w.some(x=>arr(x.sw).length>1)&&'otros swells (página 2)',!(f('e')||f('c'))&&'energía (página 3)',!(f('t')||f('p'))&&'clima (página 4)'].filter(Boolean),ti=arr(fd.tides).length;
+ return`<p class="mut">${mis.length||!ti?(mis.length+!ti>1?'Faltan ':'Falta ')+esc([...mis,!ti&&'la marea (baja un poco para que se vean sus horas)'].filter(Boolean).join(', '))+'. Sube esas capturas y se suman a esta tabla.':'Tabla completa: las 4 páginas y la marea.'}</p>`};
+const listG=(g,x,q)=>{const has=k=>g[k]!==undefined,L=[['Tamaño de ola',[has2(g.fLo,g.fHi),g.fRate||''].filter(Boolean).join(', ')],['Swell',[has('swH')?nf(g.swH)+' ft':'',has('swP')?nf(g.swP)+' s':'',has('swD')?'del '+g.swD:''].filter(Boolean).join(', ')],['Otros swells',g.sw2||''],['Viento',has('wind')||has('windH')||has('windD')?cap(wtx(g).replace(/^viento /,'')):''],['Marea',cap([g.tide,g.tideDir,has('tideFt')?nf(g.tideFt)+' ft'+(has('tideOut')?' al entrar':''):'',has('tideOut')?nf(g.tideOut)+' ft al salir':''].filter(Boolean).join(', '))],['Energía',x?[isN(x.e)?nf(x.e)+' kJ':'',isN(x.eo)?nf(x.eo)+' kJ mar adentro':'',isN(x.c)?'constancia '+nf(x.c)+'%':''].filter(Boolean).join(', '):''],['Clima',x?[isN(x.t)?nf(x.t)+'°':'',isN(x.p)?Math.round(x.p)+' mb':'',isN(x.pb)?'probabilidad '+nf(x.pb)+'%':''].filter(Boolean).join(', '):'']];
+ const no=L.slice(0,5).filter(l=>!l[1]&&l[0]!=='Otros swells').map(l=>l[0].toLowerCase());
+ return`<dl>${L.filter(l=>l[1]).map(l=>`<dt>${l[0]}</dt><dd>${esc(l[1])}</dd>`).join('')}</dl>${no.length&&!q?`<p class="mut">No encontré ${no.join(', ')}. Súbelo en otra captura o llénalo abajo.</p>`:''}`};
+function pour(g,head,x){
+ const K=Object.keys(g).filter(k=>g[k]!==undefined);if(!K.length)return false;K.forEach(k=>F[k]=g[k]);paint();touch();mark(K);
+ $('#shotr').innerHTML=`<strong>${esc(head)}</strong>${listG(g,x)}<p class="mut">Revísalo antes de guardar.</p>`;$('#shotr').hidden=false;return true;
+}
+let own=false;
+function pickDay(h,force){
+ const fd=F.fd;if(!fd)return;const m=F.time?mn(F.time):null,b=$('#shotr');$('#lecm').textContent='';$('#lecb').hidden=true;
+ const auto=h===undefined,x=auto?(m===null?null:nearRow(fd,m)):arr(fd.rows).find(q=>q.h===h);
+ if(auto&&m===null){b.innerHTML=`<strong>Ya tengo la tabla del ${esc(dt(F.date).getDate()+' de '+MES[dt(F.date).getMonth()])}</strong><p>Pon tu hora de entrada y uso la fila más cercana, o toca una hora.</p>${cov(fd)}${dayTable(fd,F.fh,true)}`;b.hidden=false;return}
+ const g=gRow(x,fd.u,fd.tides,m??h*60);put1(g,'tideOut',F.out?tideAt(fd.tides,mn(F.out)).tideFt:undefined);if(spot(F.spot)?.fc===false)['fLo','fHi','fRate'].forEach(k=>delete g[k]);
+ if(af)for(const k in af.v)if(F[k]===af.v[k])delete F[k];$$('.got').forEach(e=>e.classList.remove('got'));
+ const K=Object.keys(g).filter(k=>force||F[k]===undefined);K.forEach(k=>F[k]=g[k]);af={v:{...g}};if(x)F.fh=x.h;else delete F.fh;
+ paint();mark(K);touch();
+ b.innerHTML=`<strong>${x?(auto?`Fila de las ${hh(x.h)}, la más cercana a las ${esc(F.time)}`:`Fila de las ${hh(x.h)}`):'Marea del día'}</strong>${listG(g,x,true)}${cov(fd)}${arr(fd.rows).length?`<p>Toca otra hora si quieres usarla.</p>${dayTable(fd,F.fh,true)}`:''}`;b.hidden=false;
+}
+$('#shotr').onclick=e=>{const q=e.target.closest('.dt[data-pk] tr[data-h]');if(q){read();pickDay(+q.dataset.h)}};
+/* lecturas de Surfline guardadas en la base: {slid, at, surfMin, surfMax, rate, swells, windK (nudos), windDir, wind, tideFt} */
+let lec=[],af=null;
+const LK=['swH','swP','swD','sw2','windH','windD','wind','tideFt','fLo','fHi','fRate'],hm=at=>{const d=new Date(at);return d.getHours()+':'+p2(d.getMinutes())};
+function lecOf(slid,date,time){
+ const l=lec.filter(x=>x.slid===slid&&iso(new Date(x.at))===date);if(!l.length)return null;if(!time)return l.reduce((a,b)=>b.at<a.at?b:a);
+ const[h,m]=time.split(':').map(Number),df=x=>{const d=new Date(x.at);return Math.abs(d.getHours()*60+d.getMinutes()-h*60-m)},x=l.reduce((a,b)=>df(b)<df(a)?b:a);return df(x)<=240?x:null;
+}
+function gOf(l){
+ const sw=Array.isArray(l.swells)?l.swells:[],f=sw[0]||{},c=clean({swell_ft:f.ft,periodo_s:f.s,direccion:f.dir,direccion_grados:f.deg,otros_swells:sw.slice(1),viento_nudos:l.windK,viento_dir:l.windDir,viento:l.wind,marea_ft:l.tideFt,surf_min_ft:l.surfMin,surf_max_ft:l.surfMax,calificacion:l.rate});delete c.name;delete c.date;return c;
+}
+function useLec(l){LK.forEach(k=>delete F[k]);const g=gOf(l);af={v:{...g}};$('#lecb').hidden=true;$('#lecm').textContent='';pour(g,'Surfline a las '+hm(l.at)+', ya lo llené')}
+const HOW='En Surfline abre Forecast y toca el día. Captura las 4 páginas de la tabla, deslizando a la derecha, y que en una se vea la marea abajo. Súbelas juntas, una vez por día.';
+const unfill=()=>{if(af){for(const k in af.v)if(F[k]===af.v[k])delete F[k];af=null}$('#shotr').hidden=true;$$('.got').forEach(e=>e.classList.remove('got'));paint()};
+function autoLec(){
+ const m=$('#lecm'),b=$('#lecb'),s=spot(F.spot);b.hidden=true;
+ if(!own&&!editS){const o=F.spot&&ses.find(x=>x.spot===F.spot&&x.date===F.date&&arr(x.fd?.rows).length);if(o)F.fd=o.fd;else if(F.fd){unfill();delete F.fd;delete F.fh}}
+ if(F.fd){pickDay();return}
+ if(editS){m.textContent=HOW;return}
+ if(af)unfill();m.textContent=HOW;
+ const l=s&&s.fc!==false&&s.slid?lecOf(s.slid,F.date,F.time):null;if(!l)return;
+ if(LK.some(k=>F[k]!==undefined)){m.textContent='Hay una lectura de Surfline de las '+hm(l.at)+'. '+HOW;b.hidden=false;b.onclick=()=>{read();useLec(l)};return}
+ useLec(l);m.textContent=HOW;
+}
+['#s-date','#s-time','#s-out'].forEach(q=>$(q).addEventListener('change',()=>{read();autoLec()}));
+async function shrink(f){
+ try{const b=await createImageBitmap(f),k=Math.min(1,2000/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+  return await new Promise((y,n)=>c.toBlob(x=>x?y(x):n(),'image/jpeg',.86))}catch{return f}
+}
+function thumbs(){
+ $('#shotp').innerHTML=pics(F).map((i,n)=>`<div class="w"><button type="button" data-pic="${i}" aria-label="Ver captura ${n+1}"><img ${prev[i]?`src="${prev[i]}"`:`data-b="${i}"`} alt=""></button><button type="button" class="txt" data-rm="${i}" aria-label="Quitar captura ${n+1}">Quitar</button></div>`).join('')+(pend.length?`<p class="mut">Subiendo ${pl(pend.length,'captura','capturas')}…</p>`:'');
+ const n=pics(F).length,b=$('#shotre');b.hidden=!n||!!F.fd||!!pend.length;b.textContent=n===1?'Leer la captura guardada':'Leer las '+n+' capturas guardadas';
+}
+$('#shotp').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pic)pic(b.dataset.pic,prev[b.dataset.pic]);
+ else{const i=b.dataset.rm;F.pics=pics(F).filter(x=>x!==i);if(!pics(editS).includes(i))drop(i);thumbs();touch()}};
+$('#dses').addEventListener('close',()=>{if(editS&&!saved)pics(F).filter(i=>!pics(editS).includes(i)).forEach(drop)});
+$('#shotf').onchange=async e=>{
+ const fs=[...e.target.files].slice(0,Math.max(0,8-pics(F).length));e.target.value='';const m=$('#shotm'),me=F;if(!fs.length){m.textContent='Caben hasta 8 capturas por sesión.';return}read();
+ let bad=0;
+ if(assets)fs.forEach(f=>{const p=(async()=>{const b=await shrink(f),a=await assets.upload(b);if(F!==me){drop(a.id);return}prev[a.id]=URL.createObjectURL(b);F.pics=[...pics(F),a.id];touch()})();
+  pend.push(p);p.catch(()=>{bad++}).finally(()=>{if(F!==me)return;pend=pend.filter(x=>x!==p);thumbs();if(bad)$('#serr').textContent=pl(bad,'captura no se pudo','capturas no se pudieron')+' guardar.'})});
+ thumbs();await leer(fs,me);
+};
+async function leer(fs,me){
+ const m=$('#shotm');
+ 
+ const l=$('#shotl');l.textContent='Leyendo…';$('#shotf').disabled=true;$('#shotre').disabled=true;$('#shotsp').hidden=true;m.textContent='Leyendo la tabla del día…';
+ try{
+  const R=await ask(fs,(i,n)=>{if(F===me)m.textContent=n>1?`Leyendo captura ${i} de ${n}…`:'Leyendo la tabla del día…'});if(F!==me)return;read();const nm=R.name,od=F.date;let msg='';
+  if(R.date&&R.date!==F.date){if(editS)msg='Ojo: la captura es del '+long(R.date)+' y esta sesión es del '+long(F.date)+', así que no usé sus datos.';else F.date=R.date}
+  let sp=nm&&!F.spot?match(nm):null;if(nm&&!F.spot&&!sp){sp=await auto(nm);if(F!==me)return;read();if(R.date&&!editS)F.date=R.date}if(sp){F.spot=sp.id;F.spotName=sp.name}
+  else if(nm&&!F.spot){const b=$('#shotsp');b.hidden=false;b.textContent='Buscar “'+nm+'” en Surfline';b.onclick=()=>openK('ses',nm)}
+  if(editS&&msg);
+  else if(R.fd){F.fd=comb(own&&F.fd&&od===F.date?F.fd:null,R.fd);own=true;af=null;paint();pickDay(undefined,true)}
+  else if(R.now){const g=gRow(R.now,R.now.u,[]);put1(g,'tideFt',R.nt);af=null;pour(g,'Esto leí en tu captura',R.now);$('#lecm').textContent=''}
+  else{paint();msg='No pude leer datos en esa imagen'+(assets?', pero la captura se guarda con la sesión.':'.')+' Prueba con la tabla de Forecast.'}
+  if(R.no)msg+=(msg?' ':'')+(R.no===1?'Una captura no la reconocí.':R.no+' capturas no las reconocí.');if(R.fa&&R.fd)msg+=(msg?' ':'')+(R.fa===1?'Un dato no se alcanzó a leer y quedó en blanco.':R.fa+' datos no se alcanzaron a leer y quedaron en blanco.');
+  if(sp)mark([],sp);touch();m.textContent=msg;
+ }catch(x){if(F===me)m.textContent=serr(x)+(assets?' La captura sí se guarda con la sesión.':'')}
+ finally{l.textContent='Subir otra captura';$('#shotf').disabled=false;$('#shotre').disabled=false;if(F===me)thumbs()}
+}
+const unblob=i=>new Promise((y,n)=>{const g=new Image();g.onload=()=>{const c=document.createElement('canvas');c.width=g.naturalWidth;c.height=g.naturalHeight;c.getContext('2d').drawImage(g,0,0);try{c.toBlob(b=>b?y(b):n(),'image/jpeg',.92)}catch(e){n(e)}};g.onerror=n;if(prev[i])g.src=prev[i];else Local.url(i).then(u=>u?g.src=u:n(),n)});
+$('#shotre').onclick=async e=>{const me=F,b=e.currentTarget;b.disabled=true;$('#shotm').textContent='Abriendo tus capturas…';read();let fs;try{fs=await Promise.all(pics(F).map(unblob))}catch{$('#shotm').textContent='No pude abrir las capturas guardadas. Súbelas otra vez.';b.disabled=false;return}if(F===me)await leer(fs,me);b.disabled=false};
+
+/* navegación */
+function go(y,m){Y=y;M=m;D=null;render()}
+$('#yprev').onclick=()=>go(Y-1,Y-1===new Date().getFullYear()?new Date().getMonth():11);
+$('#ynext').onclick=()=>go(Y+1,Y+1===new Date().getFullYear()?new Date().getMonth():0);
+$('#months').onclick=e=>{const b=e.target.closest('[data-m]');if(b){tab='ano';go(Y,+b.dataset.m)}};
+$('#add').onclick=()=>openS(null);
+$('nav').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;render();scrollTo(0,0)}};
+$('#view').onclick=async e=>{
+ const b=e.target.closest('button');if(!b)return;if(b.id==='res0'){abreBk();return}const x=b.dataset;
+ if(x.d){D=D===x.d?null:x.d;render();$(`[data-d="${x.d}"]`)?.focus({preventScroll:true})}
+ else if(x.step){const m=new Date(Y,M+ +x.step,1);go(m.getFullYear(),m.getMonth())}
+ else if(x.pic)pic(x.pic);
+ else if(x.qt){Q.tide=Q.tide===x.qt?undefined:x.qt;$$('[data-qt]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.qt===Q.tide));qres()}
+ else if(x.q){const st=b.closest('[data-qs]'),[k,s0,step,lo,hi]=st.dataset.qs.split(',');Q[k]=isN(Q[k])?Math.max(+lo,Math.min(+hi,Q[k]+step*x.q)):+s0;$('input',st).value=Q[k];qres()}
+ else if(b.id==='qclr'){Q={};$('#view').innerHTML='';render()}
+ else if(x.edit)openS(ses.find(s=>s.id===x.edit));
+ else if(x.esp){fromSes=false;openP(spot(x.esp))}
+ else if(b.id==='allm'){D=null;render()}
+ else if(b.id==='addd')openS(null,D);
+ else if(b.id==='addsp')openK('add')
+ else if(b.id==='csv'){try{await dl.save({filename:'Surf '+Y+'.csv',data:csv()})}catch(er){if(er?.code!=='declined')toast('No se pudo guardar. Intenta otra vez.')}}
+};
+$('#view').addEventListener('input',e=>{const k=e.target.id;
+ if(k==='q-dir')Q.swD=e.target.value||undefined;else if(k==='q-spot')Q.spot=e.target.value||undefined;else if(k==='q-swH'||k==='q-swP'){const v=parseFloat(e.target.value.replace(',','.'));Q[k.slice(2)]=isFinite(v)?v:undefined}else return;qres()});
+$('#view').addEventListener('change',async e=>{if(e.target.id!=='qf')return;const f=e.target.files[0];if(!f)return;const m=$('#qm'),l=$('#ql');l.textContent='Leyendo la captura…';e.target.disabled=true;m.textContent='';let t='';
+ try{const D=await ask([f]),x=nearRow(D.fd,540)||D.now,g=gRow(x,'kts',[]);Q={swD:g.swD,swH:g.swH,swP:g.swP,spot:undefined,tide:undefined};t=g.swD||isN(g.swH)||isN(g.swP)?'Busqué'+(isN(x?.h)?' con la fila de las '+hh(x.h):'')+': '+[g.swD&&'del '+g.swD,isN(g.swH)&&nf(g.swH)+' ft',isN(g.swP)&&nf(g.swP)+' s'].filter(Boolean).join(', ')+'.':'No pude leer el swell en esa imagen.'}catch(x){t=serr(x)}
+ if(tab==='buscar'){$('#view').innerHTML='';render();$('#qm').textContent=t}});
+const pic=async(id,src)=>{const g=$('#dph img');g.removeAttribute('src');$('#dph').showModal();g.src=src||await Local.url(id)};
+const ro=new ResizeObserver(sea);ro.observe($('#sea'));
+render();setTimeout(()=>cat().catch(()=>{}),1500);
+
+/* datos */
+
+(async()=>{
+ dl=Local.downloads;assets=Local.assets;db=Local.db;
+ const got={s:false,p:false};const tm=setTimeout(()=>{if(state==='load'){state='net';render()}},8000);
+ const bad=()=>{clearTimeout(tm);state='dead';render()};
+ const on=k=>q=>{
+  const L=q.docs.map(d=>({...d.data(),id:d.id}));
+  if(k==='s')ses=L.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.date)).map(up);else spots=L.filter(x=>typeof x.name==='string');
+  if(!q.metadata.fromCache)got[k]=true;
+  if(got.s&&got.p){clearTimeout(tm);if(state!=='dead')state='ok';
+   if(!ready){ready=true;const n=new Date();if(n.getFullYear()<Y&&!D&&ses.some(x=>x.date.startsWith(n.getFullYear()+'-'))&&!inY().length){Y=n.getFullYear();M=n.getMonth()}}}
+  render();if($('#dses').open)opts();if($('#dpk').open&&!$('#dpk').contains(document.activeElement))klist();
+ };
+ db.collection('sessions').onSnapshot(on('s'),bad);db.collection('spots').onSnapshot(on('p'),bad);
+ try{db.collection('lecturas').orderBy('at','desc').limit(400).onSnapshot(q=>{lec=q.docs.map(d=>d.data()).filter(x=>x&&isN(x.at)&&/^[0-9a-f]{24}$/.test(x.slid));if(tab==='spots')render();if($('#dses').open&&!editS&&!af&&!F.fd){read();autoLec()}},()=>{});}catch{}
+})();
+
+/* respaldo */
+const VERSION='1.0.0',cuando=a=>{const d=iso(new Date(a));return(d===today()?'hoy':'el '+long(d))+' a las '+hm(a)};let listoZip=null,sw='';
+function pintaBk(txt){
+ const q=Respaldo.activo(),p=Respaldo.pendiente(),b=Local.K.bk,e=Local.K.err;$('#bk').classList.toggle('pend',(p&&ses.length>0&&!q)||(!!q&&!!e&&e!=='red'));
+ $('#bk-est').innerHTML=esc(txt||(!ses.length&&!b?'Todavía no hay nada que respaldar.':!p&&b?'Todo está respaldado. Última copia '+cuando(b.at)+'.':b?'Hay cambios sin respaldar. Última copia '+cuando(b.at)+'.':'Tus sesiones solo están en este teléfono. Si borras la app, se pierden.'));
+ $('#bk-on').hidden=!q;$('#bk-of').hidden=!!q;$('#bk-of').style.display=q?'none':'grid';$('#bk-on').style.display=q?'grid':'none';if(q)$('#bk-repo').textContent=q.repo;
+ if(!txt)$('#bk-err').textContent=q&&e?Respaldo.msg(e):'';$('#bk-ver').textContent='Versión '+VERSION+'. '+sw;
+}
+const salta=()=>{if(inY().length||!ses.length)return;const u=ses.map(s=>s.date).sort().pop();Y=+u.slice(0,4);M=+u.slice(5,7)-1;D=null;render()};
+const abreBk=()=>{listoZip=null;$('#bk-zip').textContent='Guardar una copia';$('#bk-inm').textContent='';$('#bk-k').value='';pintaBk();show($('#dbk'))};
+$('#bk').onclick=abreBk;$('#fbk').onsubmit=e=>e.preventDefault();Respaldo.alEstado(pintaBk);
+const solo=(m,f)=>Respaldo.auto(m,f).catch(()=>{});let esp;
+Local.alCambiar(()=>{pintaBk();clearTimeout(esp);esp=setTimeout(()=>solo('al guardar'),2500)});
+$('#bk-go').onclick=async e=>{const b=e.currentTarget,k=$('#bk-k').value.trim(),er=$('#bk-err');er.textContent='';if(!k){er.textContent='Falta pegar la llave.';$('#bk-k').focus();return}
+ b.disabled=true;b.textContent='Activando…';try{await Respaldo.activa($('#bk-r').value||'surf-respaldo',k);$('#bk-k').value='';salta();toast('Respaldo automático activado')}catch(x){pintaBk();er.textContent=Respaldo.msg(x)}finally{b.disabled=false;b.textContent='Activar respaldo automático';if(Respaldo.activo())pintaBk()}};
+$('#bk-ya').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await Respaldo.auto('a mano',true);toast('Respaldo listo')}catch(x){$('#bk-err').textContent=Respaldo.msg(x)}finally{b.disabled=false}};
+$('#bk-off').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='¿Seguro? Toca otra vez';return}conf(b,'Apagar');Respaldo.apaga();toast('Respaldo automático apagado')};
+$('#bk-zip').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{
+ if(!listoZip)listoZip=await Respaldo.copia(ses.length?csv(true):'',(i,n)=>{b.textContent=`Preparando captura ${i} de ${n}…`});
+ const r=await Local.entrega(listoZip.file);if(r==='toca'){b.textContent='Lista. Toca para guardarla'}else{if(r==='ok'){await Local.pon('bk',{rev:listoZip.rev,at:Date.now(),tipo:'zip'});toast('Copia guardada')}listoZip=null;b.textContent='Guardar una copia'}
+ }catch(x){listoZip=null;b.textContent='Guardar una copia';toast('No se pudo hacer la copia. Intenta otra vez.')}b.disabled=false;pintaBk()};
+$('#bk-in').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const m=$('#bk-inm');m.textContent='Abriendo la copia…';try{const r=await Respaldo.restaura(f,(i,n)=>{m.textContent=`Trayendo captura ${i} de ${n}…`});m.textContent=(r.sesiones?pl(r.sesiones,'sesión restaurada','sesiones restauradas')+'.':'No había nada nuevo en esa copia.')+(r.sinFoto?' '+pl(r.sinFoto,'captura no venía','capturas no venían')+' en el archivo.':'');
+ salta()}catch(x){m.textContent=Respaldo.msg(x?.code?x:{code:'archivo'})}pintaBk()};
+Local.listo.then(()=>{pintaBk();solo('al abrir')});
+let oculto=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){oculto=Date.now();if(Respaldo.pendiente())solo('al cerrar')}else solo('al abrir')});addEventListener('online',()=>{if(Respaldo.pendiente())solo('al volver la señal')});
+/* sin internet y versiones */
+if('serviceWorker' in navigator){
+ let pedi=false,ya=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(pedi&&!ya){ya=true;location.reload()}});
+ navigator.serviceWorker.register('sw.js').then(r=>{
+  const of=w=>{if(!w||!navigator.serviceWorker.controller)return;$('#nueva').hidden=false;$('#nuevab').onclick=()=>{$('#nuevab').disabled=true;pedi=true;w.postMessage('skip')}};
+  if(r.waiting)of(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')of(w)})});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})});
+  sw='Preparando para usarse sin internet…';pintaBk();navigator.serviceWorker.ready.then(()=>{sw='Lista para usarse sin internet.';pintaBk()});
+ }).catch(()=>{sw='No se pudo preparar para usarse sin internet.';pintaBk()});
+}
+}
+</script>
+</body>
+</html>

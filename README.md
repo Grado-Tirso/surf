@@ -1,0 +1,10 @@
+# Bitácora de surf
+
+App para registrar sesiones de surf en el iPhone. Funciona sin internet y se instala desde Safari con "Agregar a inicio".
+
+- Las sesiones y capturas viven solo en el teléfono. Este repositorio tiene el código, no datos.
+- `lector.js` lee las capturas de la tabla Forecast de Surfline en el teléfono, con Tesseract (Apache 2.0) y la forma de los dígitos de `letra.js`.
+- `respaldo.js` hace la copia en un ZIP y la copia automática en un repositorio privado.
+- `surfline.json` es la lista de spots: id, nombre, latitud, longitud, país y zona.
+
+En cada versión hay que subir el número en `sw.js` (CACHE) y en `index.html` (VERSION).
