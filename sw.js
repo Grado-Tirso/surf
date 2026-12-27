@@ -1,5 +1,5 @@
 // Bitácora de surf: deja la app lista para usarse sin internet. Sube el número en cada versión (aquí y VERSION en index.html).
-const CACHE = 'surf-v1.0.0';
+const CACHE = 'surf-v1.1.0';
 const ASSETS = ['./', './index.html', './datos.js', './respaldo.js', './lector.js', './letra.js', './surfline.json', './manifest.webmanifest', './apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png',
  './fonts/nunito-latin-700-normal.woff2', './fonts/nunito-latin-800-normal.woff2',
  './vendor/tesseract.min.js', './vendor/worker.min.js', './vendor/tesseract-core-simd-lstm.wasm.js', './vendor/eng.traineddata.gz'];

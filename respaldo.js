@@ -2,7 +2,7 @@
 const Respaldo = (() => {
  const { K, M, pon, foto, ponFoto, escribe } = Local, enc = new TextEncoder, DUENO = 'Grado-Tirso';
  const paquete = () => ({ app: 'bitacora-surf', v: 1, at: Date.now(), dev: K.dev, docs: Object.fromEntries(Object.entries(M).map(([c, m]) => [c, Object.fromEntries(m)])) });
- const fotosDe = docs => [...new Set(Object.values(docs.sessions || {}).flatMap(s => Array.isArray(s.pics) ? s.pics : []))].filter(i => /^[0-9a-f]{32}$/.test(i));
+ const fotosDe = docs => [...new Set([...Object.values(docs.sessions || {}).flatMap(s => Array.isArray(s?.pics) ? s.pics : []), ...Object.values(docs.tablas || {}).map(x => x?.foto)])].filter(i => /^[0-9a-f]{32}$/.test(i));
  const pendiente = () => (K.rev || 0) > (K.bk?.rev || 0);
  /* ZIP sin compresión */
  const TB = new Uint32Array(256).map((_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ n >>> 1 : n >>> 1; return n });
@@ -33,7 +33,7 @@ const Respaldo = (() => {
   if (d?.app !== 'bitacora-surf' || !d.docs) throw { code: 'archivo' }; await Local.listo;
   const ids = fotosDe(d.docs); let ya = new Set, n = 0; for (let i = 0; i < ids.length; i++) { av(i + 1, ids.length); if (await foto(ids[i])) continue; const b = await traeFoto(ids[i]).catch(() => null); if (b) await ponFoto(ids[i], b.type ? b : new Blob([b], { type: 'image/jpeg' })); else ya.add(ids[i]) }
   const C = []; for (const c of Object.keys(M)) for (const [id, v] of Object.entries(d.docs[c] || {})) { if (!v || typeof v !== 'object' || !/^[\w.:+@~-]{1,120}$/.test(id)) continue; const x = M[c].get(id); if (!x || (v.mod || v.at || 0) > (x.mod || x.at || 0)) { C.push([c, id, v]); if (c === 'sessions') n++ } }
-  if (C.length) await escribe(C); return { sesiones: n, sinFoto: ya.size };
+  if (C.length) await escribe(C); return { sesiones: n, cambios: C.length, sinFoto: ya.size };
  }
  async function restaura(file, av) {
   if (/\.json$/i.test(file.name)) return junta(JSON.parse(await file.text()), async () => null, av);
@@ -62,7 +62,7 @@ const Respaldo = (() => {
    await Local.listo; if (!forzar && !pendiente() && K.gh?.ok) return 'al día'; alEstado('Respaldando…');
    const r = await remoto(q); if (r && (r.dev !== K.dev || !K.gh?.ok)) await junta(r, async id => new Blob([await (await gh(q, `/contents/fotos/${id}.jpg`, { crudo: true })).arrayBuffer()], { type: 'image/jpeg' }));
    const rev = K.rev || 0, d = paquete(), arriba = new Set(K.fotosArriba || []); if (r) fotosDe(r.docs || {}).forEach(i => arriba.add(i));
-   for (const id of fotosDe(d.docs)) if (!arriba.has(id)) { const b = await foto(id); if (!b) continue; await sube(q, `fotos/${id}.jpg`, b, 'Captura'); arriba.add(id); await pon('fotosArriba', [...arriba]) }
+   for (const id of fotosDe(d.docs)) if (!arriba.has(id)) { const b = await foto(id); if (!b) continue; await sube(q, `fotos/${id}.jpg`, b, 'Foto'); arriba.add(id); await pon('fotosArriba', [...arriba]) }
    const n = Object.keys(d.docs.sessions).length, sha = await sube(q, 'datos.json', new Blob([JSON.stringify(d)]), `${n} ${n === 1 ? 'sesión' : 'sesiones'} (${motivo})`, K.gh?.sha);
    await pon('gh', { ok: true, sha, at: Date.now() }); await pon('bk', { rev, at: Date.now(), tipo: 'auto' }); return 'listo';
   })().then(v => { K.err = null; return v }, e => { K.err = e?.code || 'otro'; throw e }).finally(() => { curso = null; alEstado() });

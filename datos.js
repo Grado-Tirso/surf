@@ -1,6 +1,6 @@
 /* Guardado en el teléfono (IndexedDB). Nada sale del iPhone salvo los respaldos que tú actives. */
 const Local = (() => {
- const M = { sessions: new Map, spots: new Map, lecturas: new Map }, K = {}, oy = [], urls = new Map; let D = null;
+ const M = { sessions: new Map, spots: new Map, tablas: new Map, lecturas: new Map }, K = {}, oy = [], urls = new Map; let D = null;
  const pide = r => new Promise((y, n) => { r.onsuccess = () => y(r.result); r.onerror = () => n(r.error) });
  const abre = () => new Promise((y, n) => { const r = indexedDB.open('bitacora-surf', 1); r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('docs'); d.createObjectStore('fotos'); d.createObjectStore('kv') }; r.onsuccess = () => { r.result.onclose = () => { D = null }; y(r.result) }; r.onerror = () => n(r.error) });
  const base = async () => D ??= await abre();
