@@ -164,7 +164,7 @@ dialog:focus{outline:none}
 <main class="g" id="view"></main>
 
 <nav aria-label="Secciones"><div><div class="tabs glass">
-  <button data-tab="ano">Año</button><button data-tab="spots">Spots</button><button data-tab="quiver">Quiver</button><button data-tab="buscar">Buscar</button><button data-tab="recuento">Recuento</button></div><button class="pl glass ed" id="add" aria-label="Agregar sesión"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button data-tab="ano">Año</button><button data-tab="spots">Spots</button><button data-tab="quiver">Quiver</button><button data-tab="buscar">Buscar</button><button data-tab="recuento">Log</button></div><button class="pl glass ed" id="add" aria-label="Agregar sesión"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 </div></nav>
 <div id="toast" class="glass" role="status" hidden></div>
 
@@ -554,11 +554,11 @@ function rose(l){
 }
 function vRec(){
  const l=inY().sort(order);
- if(!l.length)return`<h2>Recuento de ${Y}</h2><div class="empty" style="margin-top:18px"><p>${state==='load'?'Cargando…':'Aquí se arma tu año con cada sesión que guardes: total de sesiones, días y horas en el agua, tu mejor racha, spots más surfeados, de dónde vino el swell y qué tan real estuvo el forecast.'}</p></div>`;
+ if(!l.length)return`<h2>Log de ${Y}</h2><div class="empty" style="margin-top:18px"><p>${state==='load'?'Cargando…':'Aquí se arma tu año con cada sesión que guardes: total de sesiones, días y horas en el agua, tu mejor racha, spots más surfeados, de dónde vino el swell y qué tan real estuvo el forecast.'}</p></div>`;
  const days=[...new Set(l.map(s=>s.date))],h=l.reduce((a,s)=>a+(s.mins||0),0)/60;
  let run=0,mxr=0,pv=null;days.forEach(d=>{const x=doy(dt(d));run=pv!==null&&x===pv+1?run+1:1;mxr=Math.max(mxr,run);pv=x});
  const sc=avg(l.map(score).filter(isN)),per=l.map(s=>s.swP).filter(isN),multi=days.filter(d=>l.filter(s=>s.date===d).length>1).length;
- const figs=[[l.length,l.length===1?'sesión':'sesiones'],[days.length,days.length===1?'día en el agua':'días en el agua'],...(h?[[nf(h,0),'horas surfeando']]:[]),[new Set(l.map(s=>s.spot||s.spotName)).size,'spots distintos'],[mxr,mxr===1?'día de mejor racha':'días seguidos, tu mejor racha'],[multi,multi===1?'día con más de una sesión':'días con más de una sesión'],...(isN(sc)?[[nf(sc),'de 5, tu promedio']]:[]),...(per.length?[[nf(Math.max(...per))+' s','periodo más largo']]:[])];
+ const figs=[[l.length,l.length===1?'sesión':'sesiones'],[days.length,days.length===1?'día en el agua':'días en el agua'],...(h?[[nf(h,0),nf(h,0)==='1'?'hora surfeando':'horas surfeando']]:[]),(n=>[n,n===1?'spot':'spots distintos'])(new Set(l.map(s=>s.spot||s.spotName)).size),[mxr,mxr===1?'día de mejor racha':'días seguidos, tu mejor racha'],[multi,multi===1?'día con más de una sesión':'días con más de una sesión'],...(isN(sc)?[[nf(sc),'de 5, tu promedio']]:[]),...(per.length?[[nf(Math.max(...per))+' s','periodo más largo']]:[])];
  const bm=MES.map((m,i)=>[cap(m),l.filter(s=>+s.date.slice(5,7)===i+1).length]);
  const bs={};l.forEach(s=>{const k=sname(s);(bs[k]??=[]).push(s)});const sp=Object.entries(bs).sort((a,b)=>b[1].length-a[1].length).slice(0,10).map(([k,v])=>[k,v.length]);
  const td=G.tide.map(([k,t])=>{const v=l.filter(s=>s.tide===k),a=avg(v.map(score).filter(isN));return[`${t} (${v.length})`,a||0,a?nf(a):'–']}).filter(r=>r[1]);
@@ -567,7 +567,7 @@ function vRec(){
  const rs=q?spots.map(s=>({s,q:rel(l.filter(x=>x.spot===s.id))})).filter(x=>x.q).sort((a,b)=>b.q.m-a.q.m).map(x=>[x.s.name,x.q.m,nf(x.q.m)]):[];
  const tu={};l.forEach(s=>{const n=bname(s);if(n)(tu[n]??=[]).push(s)});const te=Object.entries(tu).sort((a,b)=>b[1].length-a[1].length).slice(0,10),tq=te.map(([k,v])=>[k,avg(v.map(score).filter(isN))]).filter(x=>isN(x[1])).sort((a,b)=>b[1]-a[1]).map(x=>[...x,nf(x[1])]);
  const nofc=l.filter(s=>spot(s.spot)?.fc===false).length;
- return`<h2>Recuento de ${Y}</h2><div class="fig">${figs.map(f=>`<div><div class="num">${f[0]}</div>${f[1]}</div>`).join('')}</div>
+ return`<h2>Log de ${Y}</h2><div class="fig">${figs.map(f=>`<div><div class="num">${f[0]}</div>${f[1]}</div>`).join('')}</div>
  <div class="two"><section class="sec"><h2>Sesiones por mes</h2>${bars(bm,'6.2em')}</section><section class="sec"><h2>Spots más surfeados</h2>${bars(sp,'8.5em')}</section></div>
  ${te.length?`<div class="two"><section class="sec"><h2>Tablas más usadas</h2>${bars(te.map(([k,v])=>[k,v.length]),'8.5em')}</section>${tq.length>1?`<section class="sec"><h2>Calificación por tabla</h2><p class="mut">Promedio de olas, swell y tu surf, de 5.</p>${bars(tq,'8.5em')}</section>`:''}</div>`:''}
  <div class="two">${dirs?`<section class="sec"><h2>El swell vino sobre todo del ${DIRN[td1]||td1}</h2><p class="mut">Sesiones por dirección.${per.length?' Periodo promedio: '+nf(avg(per))+' s.':''}</p>${dirs}</section>`:''}
@@ -967,7 +967,7 @@ render();setTimeout(()=>cat().catch(()=>{}),1500);
 })();
 
 /* respaldo */
-const VERSION='1.1.0',cuando=a=>{const d=iso(new Date(a));return(d===today()?'hoy':'el '+long(d))+' a las '+hm(a)};let listoZip=null,sw='';
+const VERSION='1.1.1',cuando=a=>{const d=iso(new Date(a));return(d===today()?'hoy':'el '+long(d))+' a las '+hm(a)};let listoZip=null,sw='';
 function pintaBk(txt){
  const q=Respaldo.activo(),p=Respaldo.pendiente(),b=Local.K.bk,e=Local.K.err;$('#bk').classList.toggle('pend',(p&&ses.length>0&&!q)||(!!q&&!!e&&e!=='red'));
  $('#bk-est').innerHTML=esc(txt||(!ses.length&&!b?'Todavía no hay nada que respaldar.':!p&&b?'Todo está respaldado. Última copia '+cuando(b.at)+'.':b?'Hay cambios sin respaldar. Última copia '+cuando(b.at)+'.':'Tus sesiones solo están en este teléfono. Si borras la app, se pierden.'));
