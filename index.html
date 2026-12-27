@@ -296,7 +296,7 @@ dialog:focus{outline:none}
     </section>
     <section><h2>Copia en Archivos</h2><p>Un archivo con todas tus sesiones y capturas. Guárdalo en iCloud Drive, no solo en el iPhone.</p><button type="button" class="pri big" id="bk-zip">Guardar una copia</button></section>
     <section><h2>Restaurar</h2><p>Trae lo que hay en una copia y lo junta con lo que ya tienes. No borra nada.</p><label class="pick" style="justify-self:start"><input type="file" id="bk-in" accept=".zip,.json,application/zip,application/json"><span id="bk-inl">Elegir copia</span></label><p class="mut" id="bk-inm" role="status"></p></section>
-    <section><p id="bk-ver" class="mut"></p></section>
+    <section><p id="bk-ver" class="mut"></p><button type="button" class="txt" id="bk-act" hidden style="justify-self:start;padding-inline:0;color:var(--hot)">Buscar versión nueva</button><p id="bk-actm" class="mut" role="status"></p></section>
   </div>
 </form></dialog>
 <div id="nueva" class="glass" role="status" hidden><span>Hay una versión nueva</span><button class="pri" id="nuevab">Actualizar</button></div>
@@ -967,7 +967,7 @@ render();setTimeout(()=>cat().catch(()=>{}),1500);
 })();
 
 /* respaldo */
-const VERSION='1.1.1',cuando=a=>{const d=iso(new Date(a));return(d===today()?'hoy':'el '+long(d))+' a las '+hm(a)};let listoZip=null,sw='';
+const VERSION='1.2.0',cuando=a=>{const d=iso(new Date(a));return(d===today()?'hoy':'el '+long(d))+' a las '+hm(a)};let listoZip=null,sw='';
 function pintaBk(txt){
  const q=Respaldo.activo(),p=Respaldo.pendiente(),b=Local.K.bk,e=Local.K.err;$('#bk').classList.toggle('pend',(p&&ses.length>0&&!q)||(!!q&&!!e&&e!=='red'));
  $('#bk-est').innerHTML=esc(txt||(!ses.length&&!b?'Todavía no hay nada que respaldar.':!p&&b?'Todo está respaldado. Última copia '+cuando(b.at)+'.':b?'Hay cambios sin respaldar. Última copia '+cuando(b.at)+'.':'Tus sesiones solo están en este teléfono. Si borras la app, se pierden.'));
@@ -992,14 +992,19 @@ $('#bk-in').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
 Local.listo.then(()=>{pintaBk();solo('al abrir')});
 let oculto=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){oculto=Date.now();if(Respaldo.pendiente())solo('al cerrar')}else solo('al abrir')});addEventListener('online',()=>{if(Respaldo.pendiente())solo('al volver la señal')});
 /* sin internet y versiones */
+/* La versión nueva se instala sola. Si no estás usando la app se abre de una vez; si estás en algo, sale el aviso para no interrumpirte. */
 if('serviceWorker' in navigator){
- let pedi=false,ya=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(pedi&&!ya){ya=true;location.reload()}});
- navigator.serviceWorker.register('sw.js').then(r=>{
-  const of=w=>{if(!w||!navigator.serviceWorker.controller)return;$('#nueva').hidden=false;$('#nuevab').onclick=()=>{$('#nuevab').disabled=true;pedi=true;w.postMessage('skip')}};
-  if(r.waiting)of(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')of(w)})});
+ const S=navigator.serviceWorker;let antes=!!S.controller,uso=false,listo=false,reg;
+ const abre=()=>{try{sessionStorage.setItem('actualizada',1)}catch{}location.reload()};
+ document.addEventListener('pointerdown',()=>{uso=true},true);
+ S.addEventListener('controllerchange',()=>{if(!antes){antes=true;return}if(listo)return;listo=true;if(!uso&&!$('dialog[open]'))abre();else{$('#nueva').hidden=false;$('#nuevab').onclick=abre;$('#bk-act').textContent='Abrir la versión nueva'}});
+ $('#bk-act').onclick=async e=>{if(listo)return abre();const b=e.currentTarget;b.disabled=true;b.textContent='Buscando…';$('#bk-actm').textContent='';let m;try{await reg.update();m=reg.installing||reg.waiting||listo?'':'Ya tienes la versión más nueva.'}catch{m='No se pudo buscar. Revisa tu internet.'}b.disabled=false;if(listo)return;b.textContent=m?'Buscar versión nueva':'Descargando la versión nueva…';$('#bk-actm').textContent=m};
+ S.register('sw.js').then(r=>{
+  reg=r;$('#bk-act').hidden=false;r.update().catch(()=>{});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})});
-  sw='Preparando para usarse sin internet…';pintaBk();navigator.serviceWorker.ready.then(()=>{sw='Lista para usarse sin internet.';pintaBk()});
+  sw='Preparando para usarse sin internet…';pintaBk();S.ready.then(()=>{sw='Lista para usarse sin internet.';pintaBk()});
  }).catch(()=>{sw='No se pudo preparar para usarse sin internet.';pintaBk()});
+ try{if(sessionStorage.getItem('actualizada')){sessionStorage.removeItem('actualizada');toast('App actualizada a la versión '+VERSION)}}catch{}
 }
 }
 </script>
