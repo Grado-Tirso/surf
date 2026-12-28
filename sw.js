@@ -1,6 +1,6 @@
 // Bitácora de surf: deja la app lista para usarse sin internet.
 // En cada versión sube VERSION aquí y en index.html. BASE son archivos pesados que casi no cambian: solo sube su número si cambia alguno.
-const VERSION = '1.3.0', CACHE = 'surf-v' + VERSION, BASE = 'surf-base-1';
+const VERSION = '1.3.1', CACHE = 'surf-v' + VERSION, BASE = 'surf-base-1';
 const LIGEROS = ['./', './index.html', './datos.js', './respaldo.js', './lector.js', './letra.js', './recorte.js', './coach.js', './manifest.webmanifest'];
 const PESADOS = ['./surfline.json', './apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png',
  './fonts/nunito-latin-700-normal.woff2', './fonts/nunito-latin-800-normal.woff2',

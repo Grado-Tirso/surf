@@ -150,7 +150,6 @@ dialog:focus{outline:none}
 .fo{display:block;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 8px #064a2c33)}.fo.en{object-fit:cover;border-radius:16px;filter:none}
 .rack .mas span{color:var(--hot);font-weight:700}.tbl .cor,.tft .cor{background:none}.tbl .cor img,.tft .cor img{object-fit:contain}
 .vis{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.vis button{width:64px;height:92px;padding:5px;border-radius:16px;background:var(--gl)}.vis button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--hot)}.vis img{width:100%;height:100%;object-fit:contain;display:block}
-.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px}.res button{padding:0;border-radius:18px;display:grid;gap:6px;text-align:left;font-size:13px;font-weight:500;line-height:1.3;align-content:start}.res img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#fff;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}.res button:disabled{opacity:.5}
 .rec{display:flex;gap:20px;align-items:center;margin-top:6px}.rec>button{flex:none;padding:0;border-radius:18px;min-width:64px;display:grid;justify-items:center}.rec>div{flex:1;display:grid;gap:8px}.rec svg{overflow:visible;filter:drop-shadow(0 7px 9px #064a2c2e)}
 .ver{color:var(--hot);font-weight:700}.raz{margin:18px 0 0;padding:0 0 0 1.1em;display:grid;gap:8px;max-width:62ch}.raz li::marker{color:var(--hot)}
 .otr{border-top:1px solid var(--line);margin-top:22px}.otr details{border-bottom:1px solid var(--line)}.otr summary{display:grid;grid-template-columns:1fr auto auto;gap:2px 12px;padding:13px 0;cursor:pointer;list-style:none;min-height:48px;align-items:center}.otr summary::-webkit-details-marker{display:none}.otr summary b{font-weight:700}.otr summary small{color:var(--mut);font-size:15px}.otr .raz{margin:0 0 16px}
@@ -276,25 +275,12 @@ dialog:focus{outline:none}
     <p class="mut">Las que sepas. Las fracciones van como 20 1/2.</p>
     <div class="f"><span class="lb">Quillas</span><div class="ch" data-g="fin"></div></div>
   </section><section>
-    <div class="f"><span class="lb">Foto</span><div id="t-foto"></div><div class="lk"><button type="button" class="pri" id="t-bus">Buscar foto</button><button type="button" class="gh" id="t-peg">Pegar foto</button><label class="pick"><input type="file" id="t-f" accept="image/*"><span id="t-fl">Subir foto</span></label></div><p class="mut" id="t-fm" role="status"></p><small>Si el fondo es liso, se lo quito. Si es una foto tuya, ábrela en Fotos, mantén presionada la tabla, toca Copiar y pégala aquí: así el iPhone la recorta.</small></div>
+    <div class="f" id="t-sec"><span class="lb">Foto</span><div id="t-foto"></div><div class="lk"><a class="pri" id="t-goo" href="https://www.google.com/search?udm=2" target="_blank" rel="noopener">Buscar en Google</a><label class="pick"><input type="file" id="t-f" accept="image/*"><span>Elegir de mi galería</span></label></div><p class="mut" id="t-fm" role="status"></p><small id="t-fh">En Google abre la foto, mantenla presionada y toca Guardar en Fotos. Regresa aquí y elígela de tu galería. Si el fondo es liso, se lo quito.</small></div>
     <div class="f"><label for="t-notes">Notas</label><textarea id="t-notes" maxlength="2000"></textarea></div>
     <div class="f"><span class="lb">¿La sigues teniendo?</span><div class="ch" data-g="have"></div><small>Si ya no, deja de salir al registrar, pero tus sesiones con ella se quedan.</small></div>
     <button type="button" class="txt" id="tdel" hidden style="justify-self:start">Borrar tabla</button>
   </section></div>
   <div class="df"><span class="err" id="terr" role="alert"></span><button class="save" id="tsave">Guardar tabla</button></div>
-</form></dialog>
-
-<dialog id="dfo" aria-labelledby="dft"><form id="ffo" novalidate>
-  <div class="dh"><h2 id="dft">Buscar foto</h2><button type="button" class="gh" data-close>Cerrar</button></div>
-  <div class="db"><section>
-    <div class="f"><label for="f-q">Marca y modelo</label><input id="f-q" type="search" autocomplete="off" autocorrect="off" enterkeyhint="search"></div>
-    <button class="pri" id="f-go" style="justify-self:start">Buscar en tiendas de surf</button>
-    <p class="mut" id="f-m" role="status"></p><div class="res" id="f-r"></div>
-  </section><section>
-    <h2>¿No está la tuya?</h2>
-    <ol><li><a id="f-g" href="https://www.google.com/" target="_blank" rel="noopener">Búscala en Google Imágenes</a>.</li><li>Abre la foto, mantenla presionada y toca Copiar.</li><li>Regresa aquí y pégala.</li></ol>
-    <button type="button" class="gh" id="f-p" style="justify-self:start">Pegar foto</button>
-  </section></div>
 </form></dialog>
 
 <dialog id="dpk" aria-labelledby="dkt"><div class="in">
@@ -513,7 +499,7 @@ function bestT(l){
 }
 const fichaT=x=>{const l=deT(x),h=l.reduce((a,s)=>a+(s.mins||0),0)/60,v=avg(l.map(score).filter(isN)),u=l.map(s=>s.date).sort().pop(),b=bestT(l);
  return`<article class="sp"><div class="tbl">${fid(x)?`<button class="${x.corte?'cor':''}" data-pic="${x.foto}" aria-label="Ver foto de ${esc(x.name)}"><img data-b="${x.foto}" alt=""></button>`:''}<div><div class="row" style="flex-wrap:nowrap"><h3 style="font-size:22px;line-height:1.2;overflow-wrap:anywhere">${esc(x.name)}</h3><button data-et="${esc(x.id)}" style="color:var(--hot);margin-right:-14px;flex:none" aria-label="Editar ${esc(x.name)}">Editar</button></div>
- <p class="mut">${esc([x.brand,lab('bt',x.bt),lab('fin',x.fin)].filter(Boolean).join(', '))}</p>${dims(x)?`<p>${esc(dims(x))}</p>`:''}<p><strong>${pl(l.length,'sesión','sesiones')}</strong>${h?`, ${pl(Math.round(h*10)/10,'hora','horas')}`:''}${isN(v)?`, promedio ${nf(v)} de 5`:''}.${u?` La última, el ${dt(u).getDate()} de ${MES[dt(u).getMonth()]}${+u.slice(0,4)!==new Date().getFullYear()?' de '+u.slice(0,4):''}.`:''}</p>${b?`<p class="mut">${esc(b)}</p>`:''}${x.notes?`<p class="note mut">${esc(x.notes)}</p>`:''}${fid(x)||x.baja?'':`<div><button class="gh" data-ff="${esc(x.id)}">Buscar su foto</button></div>`}</div></div></article>`};
+ <p class="mut">${esc([x.brand,lab('bt',x.bt),lab('fin',x.fin)].filter(Boolean).join(', '))}</p>${dims(x)?`<p>${esc(dims(x))}</p>`:''}<p><strong>${pl(l.length,'sesión','sesiones')}</strong>${h?`, ${pl(Math.round(h*10)/10,'hora','horas')}`:''}${isN(v)?`, promedio ${nf(v)} de 5`:''}.${u?` La última, el ${dt(u).getDate()} de ${MES[dt(u).getMonth()]}${+u.slice(0,4)!==new Date().getFullYear()?' de '+u.slice(0,4):''}.`:''}</p>${b?`<p class="mut">${esc(b)}</p>`:''}${x.notes?`<p class="note mut">${esc(x.notes)}</p>`:''}${fid(x)||x.baja?'':`<div><button class="gh" data-ff="${esc(x.id)}">Ponerle foto</button></div>`}</div></div></article>`};
 /* tablas escritas en sesiones que todavía no están en el quiver */
 const sueltas=()=>{const o=new Map;ses.forEach(s=>{if(s.board&&!s.tabla&&!tOf(s)&&!o.has(norm(s.board)))o.set(norm(s.board),s.board)});return[...o.values()].slice(0,8)};
 function vQui(){
@@ -534,49 +520,20 @@ $('#s-tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;read();
  tchips();if(otra)$('#s-board').focus();touch()};
 const TX=['name','brand','ft','in','an','gr','notes'];
 function pintaF(){
- const i=T.foto,V=T.vis||[];$('#t-foto').innerHTML=i?`<div class="tft"><button type="button" class="${T.corte?'cor':''}" data-pic="${i}" aria-label="Ver foto"><img data-b="${i}" alt=""></button><div style="display:grid;justify-items:start"><button type="button" class="txt" id="t-gi" style="color:var(--hot)">Girar</button><button type="button" class="txt" id="t-fx">Quitar foto</button></div></div>${V.length>1?`<p style="margin-top:14px">Elige cómo se ve mejor.</p><div class="vis">${V.map((v,n)=>`<button type="button" data-vis="${n}" aria-pressed="${n===T.nv}" aria-label="${v.corte?'Recorte '+(n+1):'Foto completa'}"><img src="${v.u}" alt=""></button>`).join('')}</div>`:''}`:'';$('#t-fl').textContent=i?'Subir otra':'Subir foto';
+ const i=T.foto,V=T.vis||[];$('#t-foto').innerHTML=i?`<div class="tft"><button type="button" class="${T.corte?'cor':''}" data-pic="${i}" aria-label="Ver foto"><img data-b="${i}" alt=""></button><div style="display:grid;justify-items:start"><button type="button" class="txt" id="t-gi" style="color:var(--hot)">Girar</button><button type="button" class="txt" id="t-fx">Quitar foto</button></div></div>${V.length>1?`<p style="margin-top:14px">Elige cómo se ve mejor.</p><div class="vis">${V.map((v,n)=>`<button type="button" data-vis="${n}" aria-pressed="${n===T.nv}" aria-label="${v.corte?'Recorte '+(n+1):'Foto completa'}"><img src="${v.u}" alt=""></button>`).join('')}</div>`:''}`:'';
 }
 const quitaF=()=>{if(T.foto&&T.foto!==editT?.foto)drop(T.foto);delete T.foto;delete T.corte},sueltaV=()=>{(T.vis||[]).forEach(v=>URL.revokeObjectURL(v.u));delete T.vis};
 async function ponF(v,n){const me=T,a=await assets.upload(v.blob);if(T!==me||!$('#dtb').open){drop(a.id);return}quitaF();T.foto=a.id;T.corte=v.corte;T.nv=n;pintaF()}
 /* recibe cualquier foto, ofrece la tabla recortada y la completa */
 async function usaF(blob){
  const me=T,m=$('#t-fm');m.textContent='Preparando la foto…';$('#terr').textContent='';
- try{const V=await Recorte.vistas(blob);if(T!==me)return;sueltaV();T.vis=V.map(v=>({...v,u:URL.createObjectURL(v.blob)}));await ponF(T.vis[0],0);m.textContent=V.length>1?'':'No le pude quitar el fondo, así que queda la foto completa.';$('#t-foto').scrollIntoView({block:'nearest'})}
+ try{const V=await Recorte.vistas(blob);if(T!==me)return;sueltaV();T.vis=V.map(v=>({...v,u:URL.createObjectURL(v.blob)}));await ponF(T.vis[0],0);m.textContent=V.length>1?'':'No le pude quitar el fondo, así que queda la foto completa. Si la quieres recortada: en Fotos mantén presionada la tabla, toca Compartir y Guardar imagen, y elige esa aquí.';$('#t-foto').scrollIntoView({block:'nearest'})}
  catch(x){console.error(x);if(T===me)m.textContent='No se pudo usar esa foto. Prueba con otra.'}
 }
-async function pegaF(m){
- if(!navigator.clipboard?.read){m.textContent='Aquí no se puede pegar. Guarda la foto en Fotos y usa Subir foto.';return null}
- try{for(const it of await navigator.clipboard.read()){const ty=it.types.find(q=>q.startsWith('image/'));if(ty)return await it.getType(ty)}m.textContent='No hay una foto copiada. Mantén presionada la foto, toca Copiar y regresa.'}
- catch{m.textContent='No se pudo pegar. Guarda la foto en Fotos y usa Subir foto.'}return null;
-}
-/* fotos de modelos ya encontradas; el resto se busca en el catálogo público de estas tiendas */
-const HG='https://heartofglassbyronbay.com.au/cdn/shop/files/Screenshot2024-11-05at11.',FT=[{k:'panda rocket fish',n:'The Board Source',f:['https://cdn.shopify.com/s/files/1/0670/8772/8857/files/panda-rocket-fish_d92d0bfa-b146-487b-b6fc-75a1b9c682d7.jpg?v=1785605961']},{k:'panda rocket fish',n:'Heart of Glass',f:['55.40AM.png?v=1730768190','55.55AM.png?v=1730768193','56.03AM.png?v=1730768196'].map(x=>HG+x)}];
-const TI=[['theboardsource.com','The Board Source'],['www.iconsofsurf.com','Icons of Surf'],['heartofglassbyronbay.com.au','Heart of Glass'],['ridershack.com','Rider Shack'],['mollusksurfshop.com','Mollusk']];
-const QG='query($q:String!){search(query:$q,first:10,types:PRODUCT){nodes{...on Product{title vendor images(first:4){nodes{url}}}}}}';
-async function tienda([h,n],q){
- const c=new AbortController,x=setTimeout(()=>c.abort(),8000);
- try{const r=await fetch(`https://${h}/api/2026-10/graphql.json`,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:QG,variables:{q}}),signal:c.signal});if(!r.ok)throw 0;return arr((await r.json())?.data?.search?.nodes).flatMap(p=>arr(p?.images?.nodes).map(i=>({n,t:String(p.title||''),v:String(p.vendor||''),u:String(i?.url||'')}))).filter(i=>i.u.startsWith('https://'))}finally{clearTimeout(x)}
-}
-let fotos=[],fnum=0;
-const palabras=q=>[...new Set(norm(q).split(' '))].filter(w=>w.length>1&&!['surfboard','surfboards','surf','tabla','de','la'].includes(w));
-async function buscaF(){
- const q=$('#f-q').value.trim(),W=palabras(q),m=$('#f-m'),k=++fnum;$('#f-g').href='https://www.google.com/search?udm=2&q='+encodeURIComponent(q+' surfboard');$('#f-r').innerHTML='';fotos=[];if(!W.length){m.textContent='Escribe la marca y el modelo.';return}
- const pinta=()=>{$('#f-r').innerHTML=fotos.map((f,i)=>`<button type="button" data-fo="${i}"><img src="${esc(f.u)}" alt="${esc(f.t||q)}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(f.t?f.t+', '+f.n:f.n)}</span></button>`).join('')};
- fotos=FT.filter(f=>f.k.split(' ').filter(w=>W.includes(w)).length>1).flatMap(f=>f.f.map(u=>({n:f.n,t:'',u})));pinta();m.textContent='Buscando en 5 tiendas…';$('#f-go').disabled=true;let mal=0;
- const L=(await Promise.all(TI.map(x=>tienda(x,W.join(' ')).catch(()=>{mal++;return[]})))).flat();$('#f-go').disabled=false;if(k!==fnum)return;
- const ya=new Set(fotos.map(f=>f.u.split('?')[0])),pt=f=>{const n=norm(f.v+' '+f.t).split(' ');return W.filter(w=>n.includes(w)).length};
- fotos=[...fotos,...L.map(f=>({...f,p:pt(f)})).filter(f=>f.p>=Math.max(1,Math.ceil(W.length*.6))&&!ya.has(f.u.split('?')[0])).sort((a,b)=>b.p-a.p)].slice(0,24);pinta();
- m.textContent=fotos.length?'Toca la que sea igual a la tuya.':mal===TI.length?'No pude consultar las tiendas. Búscala en Google y pégala aquí.':'No encontré ese modelo en las tiendas. Búscala en Google y pégala aquí.';
-}
-$('#f-r').addEventListener('error',e=>{if(e.target.tagName==='IMG'){e.target.closest('button').remove();if(!$('#f-r button')&&!$('#f-go').disabled)$('#f-m').textContent='Esas fotos ya no están disponibles. Búscala en Google y pégala aquí.'}},true);
-function openF(){$('#f-q').value=[...new Set(($('#t-brand').value+' '+$('#t-name').value).trim().split(/\s+/).map(w=>w.toLowerCase()))].join(' ');$('#f-r').innerHTML='';$('#f-m').textContent='';show($('#dfo'));buscaF()}
-$('#ffo').onsubmit=e=>{e.preventDefault();$('#f-q').blur();buscaF()};
-$('#f-r').onclick=async e=>{const b=e.target.closest('[data-fo]');if(!b)return;const m=$('#f-m'),me=T;$$('#f-r button').forEach(x=>x.disabled=true);m.textContent='Trayendo la foto…';
- try{const r=await fetch(fotos[b.dataset.fo].u,{credentials:'omit',referrerPolicy:'no-referrer',cache:'reload'});if(!r.ok)throw 0;const f=await r.blob();if(T!==me)return;$('#dfo').close();await usaF(f)}
- catch{m.textContent='Esa tienda no deja traer la foto directo. Mantenla presionada, toca Copiar y luego Pegar foto, aquí abajo.'}finally{$$('#f-r button').forEach(x=>x.disabled=false)}};
-$('#t-bus').onclick=openF;
-$('#t-peg').onclick=async()=>{const f=await pegaF($('#t-fm'));if(f)usaF(f)};
-$('#f-p').onclick=async()=>{const f=await pegaF($('#f-m'));if(f){$('#dfo').close();usaF(f)}};
+$('#t-goo').onclick=e=>{
+ const q=[...new Set(($('#t-brand').value+' '+$('#t-name').value).trim().split(/\s+/).map(w=>w.toLowerCase()))].join(' ');
+ if(!q){e.preventDefault();$('#t-fm').textContent='Escribe primero la marca o el modelo, arriba.';return}$('#t-fm').textContent='';e.currentTarget.href='https://www.google.com/search?udm=2&q='+encodeURIComponent(q+(/surf|tabla/.test(q)?'':' surfboard'));
+};
 function openT(x,nm=''){
  editT=x;T=x?{...x,have:x.baja?'no':'si'}:{have:'si',...(/fish/i.test(nm)?{bt:'fish'}:/long/i.test(nm)?{bt:'long'}:{})};$('#terr').textContent='';$('#dtt').textContent=x?'Editar tabla':'Nueva tabla';$('#tdel').hidden=!x;conf($('#tdel'),'Borrar tabla');$('#tsave').disabled=false;
  TX.forEach(k=>$('#t-'+k).value=x?.[k]??(k==='name'?nm:''));$('#t-li').value=isN(x?.li)?String(x.li):'';T.ok=false;$('#t-fm').textContent='';pintaF();sync($('#dtb'),T);show($('#dtb'));
@@ -1119,7 +1076,7 @@ $('#view').onclick=async e=>{
  else if(b.id==='addtb'){deSes=false;openT(null)}
  else if(x.et){deSes=false;openT(tb(x.et))}
  else if(x.sug){deSes=false;openT(null,x.sug)}
- else if(x.ff){deSes=false;openT(tb(x.ff));openF()}
+ else if(x.ff){deSes=false;openT(tb(x.ff));$('#t-sec').scrollIntoView({block:'start'})}
  else if(b.id==='addsp')openK('add')
  else if(b.id==='csv'){try{await dl.save({filename:'Surf '+Y+'.csv',data:csv()})}catch(er){if(er?.code!=='declined')toast('No se pudo guardar. Intenta otra vez.')}}
 };
@@ -1153,7 +1110,7 @@ render();setTimeout(()=>cat().catch(()=>{}),1500);
 })();
 
 /* respaldo */
-const VERSION='1.3.0',cuando=a=>{const d=iso(new Date(a));return(d===today()?'hoy':'el '+long(d))+' a las '+hm(a)};let listoZip=null,sw='';
+const VERSION='1.3.1',cuando=a=>{const d=iso(new Date(a));return(d===today()?'hoy':'el '+long(d))+' a las '+hm(a)};let listoZip=null,sw='';
 function pintaBk(txt){
  const q=Respaldo.activo(),p=Respaldo.pendiente(),b=Local.K.bk,e=Local.K.err;$('#bk').classList.toggle('pend',(p&&ses.length>0&&!q)||(!!q&&!!e&&e!=='red'));
  $('#bk-est').innerHTML=esc(txt||(!ses.length&&!b?'Todavía no hay nada que respaldar.':!p&&b?'Todo está respaldado. Última copia '+cuando(b.at)+'.':b?'Hay cambios sin respaldar. Última copia '+cuando(b.at)+'.':'Tus sesiones solo están en este teléfono. Si borras la app, se pierden.'));
