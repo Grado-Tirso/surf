@@ -8,3 +8,5 @@ App para registrar sesiones de surf en el iPhone. Funciona sin internet y se ins
 - `surfline.json` es la lista de spots: id, nombre, latitud, longitud, país y zona.
 
 En cada versión hay que subir VERSION en `sw.js` y en `index.html`; si no coinciden, el teléfono no la instala. Los archivos pesados (`PESADOS` en `sw.js`) no se vuelven a descargar en cada versión: si cambia alguno, hay que subir el número de `BASE`.
+
+`coach.js` tiene el criterio para recomendar tabla: un punto de partida por tipo, medidas, ola, periodo y viento, que se corrige con las sesiones parecidas del usuario. `recorte.js` quita el fondo liso a las fotos de las tablas. Todo corre en el teléfono; las fotos de tiendas se piden desde ahí y no se guardan en este repositorio.

@@ -2,7 +2,7 @@
 const Respaldo = (() => {
  const { K, M, pon, foto, ponFoto, escribe } = Local, enc = new TextEncoder, DUENO = 'Grado-Tirso';
  const paquete = () => ({ app: 'bitacora-surf', v: 1, at: Date.now(), dev: K.dev, docs: Object.fromEntries(Object.entries(M).map(([c, m]) => [c, Object.fromEntries(m)])) });
- const fotosDe = docs => [...new Set([...Object.values(docs.sessions || {}).flatMap(s => Array.isArray(s?.pics) ? s.pics : []), ...Object.values(docs.tablas || {}).map(x => x?.foto)])].filter(i => /^[0-9a-f]{32}$/.test(i));
+ const fotosDe = docs => [...new Set([...[docs.sessions, docs.planes].flatMap(d => Object.values(d || {})).flatMap(s => Array.isArray(s?.pics) ? s.pics : []), ...Object.values(docs.tablas || {}).map(x => x?.foto)])].filter(i => /^[0-9a-f]{32}$/.test(i));
  const pendiente = () => (K.rev || 0) > (K.bk?.rev || 0);
  /* ZIP sin compresión */
  const TB = new Uint32Array(256).map((_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ n >>> 1 : n >>> 1; return n });

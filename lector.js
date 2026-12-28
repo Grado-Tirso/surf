@@ -83,7 +83,7 @@ const Lector = (() => {
   const n = {}; for (let q = -48; q < 50; q += 3) for (const x of [97, 101, 105]) { const [r, g, b] = px(x, y + q); if (Math.max(r, g, b) - Math.min(r, g, b) < 60) continue; const c = COL.find(c => Math.hypot(r - c[1], g - c[2], b - c[3]) < 62)?.[0] || ''; n[c] = (n[c] || 0) + 1 }
   const m = Object.entries(n).sort((a, b) => b[1] - a[1])[0]; return m && m[1] > 8 ? m[0] || undefined : undefined;
  }
- async function leer(archivo, hoy) {
+ async function leer(archivo, hoy, futuro) {
   const im = await createImageBitmap(archivo), S = { im, k: im.width / W }, H = im.height / S.k;
   if (H < W * 1.4) throw { code: 'no_tabla' };
   const n = lienzo(W, H), g = n.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, n.width, n.height); const D = g.getImageData(0, 0, n.width, n.height).data, px = (x, y) => { const i = (Math.round(y) * n.width + Math.round(x)) * 4; return [D[i] || 0, D[i + 1] || 0, D[i + 2] || 0] };
@@ -106,7 +106,7 @@ const Lector = (() => {
   if (he > 600) { const t = (await ocr(corte(S, 120, he - 20, 905, he + 20, 2.4).cv(), '', '11')).text; uv = /kph|km/i.test(t) ? 'kph' : /mph/i.test(t) ? 'mph' : /kts|knot/i.test(t) ? 'kts' : /m\/s/i.test(t) ? 'm/s' : null; if (/\(m\)/i.test(t)) ua = 'm'; pag ||= /secondary/i.test(t) ? 2 : /energy|consist/i.test(t) ? 3 : /weather|pressure|probab/i.test(t) ? 4 : /surf|wind/i.test(t) ? 1 : 0 }
   if (!pag) throw { code: 'no_tabla' };
   const tf = (await ocr(corte(S, 40, 590, 480, Math.min(860, Math.max(664, filas[0] - 60)), 2.2).cv(), '', '11')).text, mf = tf.match(/(\d{1,2})\s*\/\s*(\d{1,2})/); let fecha = null;
-  if (mf) { let d = +mf[1], m = +mf[2]; if (m > 12) [d, m] = [m, d]; if (d > 0 && d < 32 && m > 0 && m < 13) { const p = v => String(v).padStart(2, '0'); let y = +hoy.slice(0, 4), f = `${y}-${p(m)}-${p(d)}`; if (f > hoy) { const dif = (new Date(f) - new Date(hoy)) / 864e5; if (dif > 20) f = `${y - 1}-${p(m)}-${p(d)}` } fecha = f } }
+  if (mf) { let d = +mf[1], m = +mf[2]; if (m > 12) [d, m] = [m, d]; if (d > 0 && d < 32 && m > 0 && m < 13) { const p = v => String(v).padStart(2, '0'); let y = +hoy.slice(0, 4), f = `${y}-${p(m)}-${p(d)}`; if (f > hoy) { const dif = (new Date(f) - new Date(hoy)) / 864e5; if (dif > (futuro ? 200 : 20)) f = `${y - 1}-${p(m)}-${p(d)}` } else if (futuro && (new Date(hoy) - new Date(f)) / 864e5 > 200) f = `${y + 1}-${p(m)}-${p(d)}`; fecha = f } }
   const spot = (await ocr(corte(S, 156, 140, 770, 212, 2).cv())).text.replace(/[|_~]/g, ' ').replace(/\s+/g, ' ').trim();
   /* celdas */
   const horas = []; let faltan = 0; const f = v => { if (v === undefined || v === null || v === '') faltan++; return v ?? null };

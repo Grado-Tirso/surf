@@ -1,6 +1,6 @@
 /* Guardado en el teléfono (IndexedDB). Nada sale del iPhone salvo los respaldos que tú actives. */
 const Local = (() => {
- const M = { sessions: new Map, spots: new Map, tablas: new Map, lecturas: new Map }, K = {}, oy = [], urls = new Map; let D = null;
+ const M = { sessions: new Map, spots: new Map, tablas: new Map, planes: new Map, lecturas: new Map }, K = {}, oy = [], urls = new Map; let D = null;
  const pide = r => new Promise((y, n) => { r.onsuccess = () => y(r.result); r.onerror = () => n(r.error) });
  const abre = () => new Promise((y, n) => { const r = indexedDB.open('bitacora-surf', 1); r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('docs'); d.createObjectStore('fotos'); d.createObjectStore('kv') }; r.onsuccess = () => { r.result.onclose = () => { D = null }; y(r.result) }; r.onerror = () => n(r.error) });
  const base = async () => D ??= await abre();
@@ -23,7 +23,7 @@ const Local = (() => {
  const db = { collection: c => coleccion(c), doc: p => { const [c, id] = p.split('/'); return { set: v => escribe([[c, id, { ...v, mod: Date.now() }]]), delete: () => escribe([[c, id, null]]) } } };
  /* fotos: se guardan como bytes, que Safari conserva mejor que los Blob */
  async function foto(id) { await listo; const d = await base(), v = await pide(d.transaction('fotos').objectStore('fotos').get(id)); return v ? new Blob([v.b], { type: v.t }) : null }
- async function ponFoto(id, blob) { const b = await blob.arrayBuffer(); await tx(['fotos'], 'readwrite', s => s('fotos').put({ b, t: blob.type || 'image/jpeg' }, id)) }
+ async function ponFoto(id, blob) { const b = await blob.arrayBuffer(); await tx(['fotos'], 'readwrite', s => s('fotos').put({ b, t: new Uint8Array(b, 0, 1)[0] === 0x89 ? 'image/png' : blob.type || 'image/jpeg' }, id)) }
  const idFoto = () => [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
  async function url(id) { if (urls.has(id)) return urls.get(id); const b = await foto(id); if (!b) return ''; const u = URL.createObjectURL(b); urls.set(id, u); return u }
  const assets = { async upload(b) { const id = idFoto(); await ponFoto(id, b); return { id } }, async delete(id) { await tx(['fotos'], 'readwrite', s => s('fotos').delete(id)); if (urls.has(id)) { URL.revokeObjectURL(urls.get(id)); urls.delete(id) } } };

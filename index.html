@@ -46,7 +46,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stro
 .tot{display:flex;align-items:flex-end;gap:14px;padding-top:18px}
 .tot .num{font-size:clamp(84px,22vw,172px);line-height:.8;color:var(--hot);letter-spacing:-.05em}
 .tot div{font-size:16px;line-height:1.35;color:var(--mut)}.tot strong{display:block;font-size:22px;line-height:1.2;color:var(--ink)}
-[data-tab=spots] :is(.yr,.tot,.sw,.mo),[data-tab=buscar] :is(.yr,.tot,.sw,.mo),[data-tab=recuento] :is(.tot,.mo),[data-tab=quiver] :is(.yr,.tot,.sw,.mo){display:none}[data-tab=recuento] #sea{height:150px}
+[data-tab=spots] :is(.yr,.tot,.sw,.mo),[data-tab=buscar] :is(.yr,.tot,.sw,.mo),[data-tab=recuento] :is(.tot,.mo),:is([data-tab=quiver],[data-tab=coach]) :is(.yr,.tot,.sw,.mo){display:none}[data-tab=recuento] #sea{height:150px}
 .sw{position:relative;margin-top:4px}
 #sea{display:block;width:100%;height:clamp(180px,30vw,270px)}
 #drop{position:absolute;width:60px;height:60px;margin:-30px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--rd);color:var(--gd);background:radial-gradient(circle at 32% 24%,#fffffff2,#ffffff57 34%,#ffffff1f 62%,#ffffff80);-webkit-backdrop-filter:blur(3px) saturate(1.8);backdrop-filter:blur(3px) saturate(1.8);box-shadow:inset 0 0 0 1px #ffffffd9,inset 3px 4px 6px -2px #fff,inset -4px -6px 9px -3px #0a7f4b80,0 8px 20px #064a2c38}
@@ -140,13 +140,24 @@ details summary{cursor:pointer;color:var(--hot);font-weight:600;min-height:44px;
 .hd button{position:relative;color:var(--gd)}#bk.pend::after{content:"";position:absolute;right:1px;top:1px;width:11px;height:11px;border-radius:50%;background:#e2572b;border:2px solid #fff}
 #dbk ol{margin:0;padding-left:22px;display:grid;gap:10px}#dbk section>p{color:var(--mut)}#dbk section>p strong{color:var(--ink)}#dbk code{font:600 15px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}#dbk .lk{gap:10px}
 #nueva{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:20;margin:auto;max-width:460px;border-radius:28px;padding:9px 10px 9px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;background:#ffffffd9}
-@media(max-width:480px){nav{padding-inline:8px!important}nav>div{gap:7px!important}nav .tabs{padding:4px!important}nav .tabs button{font-size:14px;padding:0 2px}}
+@media(max-width:480px){nav{padding-inline:8px!important}nav>div{gap:7px!important}nav .tabs{padding:4px!important}nav .tabs button{font-size:13.5px;padding:0 1px;letter-spacing:-.01em}}
 dialog:focus{outline:none}
 .rack{display:flex;align-items:flex-end;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;margin:22px calc(-1*max(5vw,16px)) 0;padding:6px max(5vw,16px) 10px}
 .rack button{flex:1 0 88px;max-width:132px;scroll-snap-align:center;display:grid;justify-items:center;gap:10px;padding:0 2px;border-radius:18px;font-size:14px;line-height:1.2;min-height:0}.rack span{overflow-wrap:anywhere;height:2.4em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .rack svg{display:block;overflow:visible;filter:drop-shadow(0 7px 9px #064a2c2e)}
 .tbl{display:flex;gap:14px;align-items:flex-start}.tbl>button{flex:none;padding:0;width:76px;height:104px;border-radius:18px;overflow:hidden;background:var(--gl)}.tbl img{width:100%;height:100%;object-fit:cover;display:block}.tbl>div{flex:1;display:grid;gap:8px}
 .tft{display:flex;gap:14px;align-items:center}.tft>button:first-child{padding:0;width:96px;height:128px;border-radius:20px;overflow:hidden;background:var(--gl)}.tft img{width:100%;height:100%;object-fit:cover;display:block}
+.fo{display:block;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 8px #064a2c33)}.fo.en{object-fit:cover;border-radius:16px;filter:none}
+.rack .mas span{color:var(--hot);font-weight:700}.tbl .cor,.tft .cor{background:none}.tbl .cor img,.tft .cor img{object-fit:contain}
+.vis{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.vis button{width:64px;height:92px;padding:5px;border-radius:16px;background:var(--gl)}.vis button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--hot)}.vis img{width:100%;height:100%;object-fit:contain;display:block}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px}.res button{padding:0;border-radius:18px;display:grid;gap:6px;text-align:left;font-size:13px;font-weight:500;line-height:1.3;align-content:start}.res img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#fff;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}.res button:disabled{opacity:.5}
+.rec{display:flex;gap:20px;align-items:center;margin-top:6px}.rec>button{flex:none;padding:0;border-radius:18px;min-width:64px;display:grid;justify-items:center}.rec>div{flex:1;display:grid;gap:8px}.rec svg{overflow:visible;filter:drop-shadow(0 7px 9px #064a2c2e)}
+.ver{color:var(--hot);font-weight:700}.raz{margin:18px 0 0;padding:0 0 0 1.1em;display:grid;gap:8px;max-width:62ch}.raz li::marker{color:var(--hot)}
+.otr{border-top:1px solid var(--line);margin-top:22px}.otr details{border-bottom:1px solid var(--line)}.otr summary{display:grid;grid-template-columns:1fr auto auto;gap:2px 12px;padding:13px 0;cursor:pointer;list-style:none;min-height:48px;align-items:center}.otr summary::-webkit-details-marker{display:none}.otr summary b{font-weight:700}.otr summary small{color:var(--mut);font-size:15px}.otr .raz{margin:0 0 16px}
+@media(max-width:819px){.two.fd>#cres{order:-1}}
+#cres .box dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}#cres .box dt{color:var(--mut)}#cres .box dd{margin:0}
+.avi{margin-top:16px;padding:12px 16px;border-radius:18px;background:var(--gl)}
+.mz{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;margin:14px -4px 0;font-size:14px}.mz th{font-weight:600;color:var(--mut);font-size:13px;line-height:1.2;padding:2px 2px 6px;vertical-align:bottom}.mz tbody th{text-align:left;color:var(--ink);font-size:14px;vertical-align:middle;overflow-wrap:anywhere}.mz th:first-child{width:28%}.mz td{height:54px;text-align:center;border-radius:14px;background:#f4f8f6;line-height:1.15;color:var(--mut)}.mz td b{display:block;font-size:17px;color:var(--ink)}.mz td small{color:var(--ink);font-size:12.5px}
 </style>
 </head>
 <body>
@@ -164,7 +175,7 @@ dialog:focus{outline:none}
 <main class="g" id="view"></main>
 
 <nav aria-label="Secciones"><div><div class="tabs glass">
-  <button data-tab="ano">Año</button><button data-tab="spots">Spots</button><button data-tab="quiver">Quiver</button><button data-tab="buscar">Buscar</button><button data-tab="recuento">Log</button></div><button class="pl glass ed" id="add" aria-label="Agregar sesión"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button data-tab="ano">Año</button><button data-tab="spots">Spots</button><button data-tab="quiver">Quiver</button><button data-tab="coach">Coach</button><button data-tab="buscar">Buscar</button><button data-tab="recuento">Log</button></div><button class="pl glass ed" id="add" aria-label="Agregar sesión"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 </div></nav>
 <div id="toast" class="glass" role="status" hidden></div>
 
@@ -265,12 +276,25 @@ dialog:focus{outline:none}
     <p class="mut">Las que sepas. Las fracciones van como 20 1/2.</p>
     <div class="f"><span class="lb">Quillas</span><div class="ch" data-g="fin"></div></div>
   </section><section>
-    <div class="f"><span class="lb">Foto</span><div id="t-foto"></div><label class="pick" style="justify-self:start"><input type="file" id="t-f" accept="image/*"><span id="t-fl">Subir foto</span></label></div>
+    <div class="f"><span class="lb">Foto</span><div id="t-foto"></div><div class="lk"><button type="button" class="pri" id="t-bus">Buscar foto</button><button type="button" class="gh" id="t-peg">Pegar foto</button><label class="pick"><input type="file" id="t-f" accept="image/*"><span id="t-fl">Subir foto</span></label></div><p class="mut" id="t-fm" role="status"></p><small>Si el fondo es liso, se lo quito. Si es una foto tuya, ábrela en Fotos, mantén presionada la tabla, toca Copiar y pégala aquí: así el iPhone la recorta.</small></div>
     <div class="f"><label for="t-notes">Notas</label><textarea id="t-notes" maxlength="2000"></textarea></div>
     <div class="f"><span class="lb">¿La sigues teniendo?</span><div class="ch" data-g="have"></div><small>Si ya no, deja de salir al registrar, pero tus sesiones con ella se quedan.</small></div>
     <button type="button" class="txt" id="tdel" hidden style="justify-self:start">Borrar tabla</button>
   </section></div>
   <div class="df"><span class="err" id="terr" role="alert"></span><button class="save" id="tsave">Guardar tabla</button></div>
+</form></dialog>
+
+<dialog id="dfo" aria-labelledby="dft"><form id="ffo" novalidate>
+  <div class="dh"><h2 id="dft">Buscar foto</h2><button type="button" class="gh" data-close>Cerrar</button></div>
+  <div class="db"><section>
+    <div class="f"><label for="f-q">Marca y modelo</label><input id="f-q" type="search" autocomplete="off" autocorrect="off" enterkeyhint="search"></div>
+    <button class="pri" id="f-go" style="justify-self:start">Buscar en tiendas de surf</button>
+    <p class="mut" id="f-m" role="status"></p><div class="res" id="f-r"></div>
+  </section><section>
+    <h2>¿No está la tuya?</h2>
+    <ol><li><a id="f-g" href="https://www.google.com/" target="_blank" rel="noopener">Búscala en Google Imágenes</a>.</li><li>Abre la foto, mantenla presionada y toca Copiar.</li><li>Regresa aquí y pégala.</li></ol>
+    <button type="button" class="gh" id="f-p" style="justify-self:start">Pegar foto</button>
+  </section></div>
 </form></dialog>
 
 <dialog id="dpk" aria-labelledby="dkt"><div class="in">
@@ -308,6 +332,8 @@ dialog:focus{outline:none}
 <script src="lector.js"></script>
 <script src="datos.js"></script>
 <script src="respaldo.js"></script>
+<script src="recorte.js"></script>
+<script src="coach.js"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -383,7 +409,7 @@ function hero(){
 
 /* sesiones */
 const pip=(n,t)=>`<div>${t}<div class="pip" role="img" aria-label="${isN(n)?n+' de 5':'sin calificar'}">${[1,2,3,4,5].map(i=>`<u class="${i<=n?'on':''}" ></u>`).join('')}</div></div>`;
-const wtx=s=>[s.wind?lab('wind',s.wind).toLowerCase():'viento',isN(s.windH)?nf(s.windH)+' km/h':'',s.windD?'del '+s.windD:''].filter(Boolean).join(' ');
+const wtx=s=>[s.wind?lab('wind',s.wind).toLowerCase()+(s.wind==='glassy'&&(isN(s.windH)||s.windD)?',':''):'viento',isN(s.windH)?nf(s.windH)+' km/h':'',s.windD?'del '+s.windD:''].filter(Boolean).join(' ');
 function cond(s){
  const a=[],sw=[isN(s.swH)?nf(s.swH)+' ft':'',isN(s.swP)?(isN(s.swH)?'a ':'')+nf(s.swP)+' s':'',s.swD?'del '+s.swD:''].filter(Boolean).join(' ');
  if(sw)a.push('Swell '+sw);
@@ -418,7 +444,7 @@ function vAno(){
  if(list.length)body=list.map(s=>card(s,!D)).join('');
  else if(state==='load')body='<div class="empty"><p>Cargando tus sesiones…</p></div>';
  else if(state!=='ok')body=`<div class="empty"><p>${esc(ERR[state]||ERR.net)}</p></div>`;
- else if(fut)body='<div class="empty"><p>Este día todavía no llega. Las sesiones se registran el mismo día o después.</p></div>';
+ else if(fut)body=`<div class="empty"><p>${plans.some(p=>p.date===D)?'Ya tienes el forecast de este día.':'Este día todavía no llega. Si ya tienes el forecast, el Coach te dice qué tabla llevar.'}</p><button class="gh" data-coach="${D}" style="margin-top:12px">Ver en Coach</button></div>`;
  else if(D)body='<div class="empty"><p>No surfeaste este día, o falta anotarlo.</p></div>';
  else body=`<div class="empty"><p>No hay sesiones en ${MES[M]}. Toca un día para anotar una; caben todas las que hagas en el mismo día.</p>${ses.length?'':'<button class="gh" id="res0" style="margin-top:14px">Ya tengo un respaldo</button>'}</div>`;
  return `<div class="two"><section aria-label="Calendario"><div class="row"><h2>${cap(MES[M])} ${Y}</h2><div class="arr"><button data-step="-1" aria-label="Mes anterior" class="gh cir"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button data-step="1" aria-label="Mes siguiente" class="gh cir"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="cal">${c}</div>
@@ -469,9 +495,16 @@ function contorno(x,k){
  const P=[[0,0],...C.map(p=>[p[4],p[5]])];for(let i=C.length-1;i>=0;i--){const p=C[i];d+='C'+[-p[2],p[3],-p[0],p[1],-P[i][0]||0,P[i][1]].map(f).join(' ')}
  return{d:d+'Z',w,L};
 }
+const TQ='<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="tq1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#a9dfc1"/></linearGradient><linearGradient id="tq2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2aa671"/><stop offset="1" stop-color="#05603a"/></linearGradient></svg>',fid=x=>/^[0-9a-f]{32}$/.test(x.foto);
+/* la tabla de pie: su foto si tiene, y si no el dibujo por tipo y medidas */
+function fig(x,k,m){
+ const c=contorno(x,k),W=Math.ceil(c.w)+3,H=Math.round(c.L);
+ if(fid(x))return x.corte?`<img class="fo" data-b="${x.foto}" style="height:${H}px;min-width:${Math.round(c.w)}px" alt="">`:`<img class="fo en" data-b="${x.foto}" style="height:${H}px;width:${Math.round(H*.4)}px" alt="">`;
+ return`<svg width="${W*2}" height="${H+4}" viewBox="${-W} -2 ${W*2} ${H+4}" aria-hidden="true"><path d="${c.d}" fill="url(#${m?'tq2':'tq1'})" stroke="${m?'#04432a':'#0a7f4b'}" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 ${(c.L*.03).toFixed(1)}V${(c.L*.92).toFixed(1)}" stroke="${m?'#ffffff8c':'#0a7f4b59'}" stroke-width="1.1"/></svg>`;
+}
 function rack(A){
  const n=A.map(x=>deT(x).length),mx=Math.max(...n),k=196/Math.max(80,...A.map(largo));
- return`<div class="rack">${A.map((x,i)=>{const c=contorno(x,k),m=n[i]&&n[i]===mx,W=Math.ceil(c.w)+3;return`<button data-et="${esc(x.id)}" aria-label="Editar ${esc(x.name)}"><svg width="${W*2}" height="${Math.ceil(c.L)+4}" viewBox="${-W} -2 ${W*2} ${Math.ceil(c.L)+4}" aria-hidden="true"><path d="${c.d}" fill="url(#${m?'tq2':'tq1'})" stroke="${m?'#04432a':'#0a7f4b'}" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 ${(c.L*.03).toFixed(1)}V${(c.L*.92).toFixed(1)}" stroke="${m?'#ffffff8c':'#0a7f4b59'}" stroke-width="1.1"/></svg><span>${esc(x.name)}</span></button>`}).join('')}</div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="tq1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#a9dfc1"/></linearGradient><linearGradient id="tq2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2aa671"/><stop offset="1" stop-color="#05603a"/></linearGradient></svg>`;
+ return`<div class="rack">${A.map((x,i)=>{const m=n[i]&&n[i]===mx;return`<button class="${m&&A.length>1?'mas':''}" data-et="${esc(x.id)}" aria-label="Editar ${esc(x.name)}">${fig(x,k,m)}<span>${esc(x.name)}</span></button>`}).join('')}</div>${TQ}`;
 }
 function bestT(l){
  const g=l.filter(s=>score(s)>=4);if(l.filter(s=>isN(score(s))).length<3||!g.length)return'';
@@ -479,13 +512,13 @@ function bestT(l){
  return a.length?`Tus mejores sesiones con ella (${g.length}): ${a.join(', ')}.`:'';
 }
 const fichaT=x=>{const l=deT(x),h=l.reduce((a,s)=>a+(s.mins||0),0)/60,v=avg(l.map(score).filter(isN)),u=l.map(s=>s.date).sort().pop(),b=bestT(l);
- return`<article class="sp"><div class="tbl">${/^[0-9a-f]{32}$/.test(x.foto)?`<button data-pic="${x.foto}" aria-label="Ver foto de ${esc(x.name)}"><img data-b="${x.foto}" alt=""></button>`:''}<div><div class="row" style="flex-wrap:nowrap"><h3 style="font-size:22px;line-height:1.2;overflow-wrap:anywhere">${esc(x.name)}</h3><button data-et="${esc(x.id)}" style="color:var(--hot);margin-right:-14px;flex:none" aria-label="Editar ${esc(x.name)}">Editar</button></div>
- <p class="mut">${esc([x.brand,lab('bt',x.bt),lab('fin',x.fin)].filter(Boolean).join(', '))}</p>${dims(x)?`<p>${esc(dims(x))}</p>`:''}<p><strong>${pl(l.length,'sesión','sesiones')}</strong>${h?`, ${pl(Math.round(h*10)/10,'hora','horas')}`:''}${isN(v)?`, promedio ${nf(v)} de 5`:''}.${u?` La última, el ${dt(u).getDate()} de ${MES[dt(u).getMonth()]}${+u.slice(0,4)!==new Date().getFullYear()?' de '+u.slice(0,4):''}.`:''}</p>${b?`<p class="mut">${esc(b)}</p>`:''}${x.notes?`<p class="note mut">${esc(x.notes)}</p>`:''}</div></div></article>`};
+ return`<article class="sp"><div class="tbl">${fid(x)?`<button class="${x.corte?'cor':''}" data-pic="${x.foto}" aria-label="Ver foto de ${esc(x.name)}"><img data-b="${x.foto}" alt=""></button>`:''}<div><div class="row" style="flex-wrap:nowrap"><h3 style="font-size:22px;line-height:1.2;overflow-wrap:anywhere">${esc(x.name)}</h3><button data-et="${esc(x.id)}" style="color:var(--hot);margin-right:-14px;flex:none" aria-label="Editar ${esc(x.name)}">Editar</button></div>
+ <p class="mut">${esc([x.brand,lab('bt',x.bt),lab('fin',x.fin)].filter(Boolean).join(', '))}</p>${dims(x)?`<p>${esc(dims(x))}</p>`:''}<p><strong>${pl(l.length,'sesión','sesiones')}</strong>${h?`, ${pl(Math.round(h*10)/10,'hora','horas')}`:''}${isN(v)?`, promedio ${nf(v)} de 5`:''}.${u?` La última, el ${dt(u).getDate()} de ${MES[dt(u).getMonth()]}${+u.slice(0,4)!==new Date().getFullYear()?' de '+u.slice(0,4):''}.`:''}</p>${b?`<p class="mut">${esc(b)}</p>`:''}${x.notes?`<p class="note mut">${esc(x.notes)}</p>`:''}${fid(x)||x.baja?'':`<div><button class="gh" data-ff="${esc(x.id)}">Buscar su foto</button></div>`}</div></div></article>`};
 /* tablas escritas en sesiones que todavía no están en el quiver */
 const sueltas=()=>{const o=new Map;ses.forEach(s=>{if(s.board&&!s.tabla&&!tOf(s)&&!o.has(norm(s.board)))o.set(norm(s.board),s.board)});return[...o.values()].slice(0,8)};
 function vQui(){
  const A=qv.filter(x=>!x.baja).sort((a,b)=>largo(a)-largo(b)||a.name.localeCompare(b.name,'es')),B=qv.filter(x=>x.baja),S=sueltas(),U=A.slice().sort((a,b)=>deT(b).length-deT(a).length);
- return`<div class="row" style="padding-bottom:4px"><h2>${A.length?`Tu quiver, ${pl(A.length,'tabla','tablas')}`:'Tu quiver'}</h2><button class="pri" id="addtb">Agregar tabla</button></div>${A.length?rack(A)+(A.length>1&&deT(U[0]).length?`<p class="cap">A escala. En verde oscuro, ${deT(U[1]).length===deT(U[0]).length?'las':'la'} que más has usado.</p>`:''):''}
+ return`<div class="row" style="padding-bottom:4px"><h2>${A.length?`Tu quiver, ${pl(A.length,'tabla','tablas')}`:'Tu quiver'}</h2><button class="pri" id="addtb">Agregar tabla</button></div>${A.length?rack(A)+(A.length>1&&deT(U[0]).length?`<p class="cap">A escala. En verde, ${deT(U[1]).length===deT(U[0]).length?'las':'la'} que más has usado.</p>`:''):''}
  ${S.length?`<div style="padding-block:18px;display:grid;gap:12px"><p>${S.length===1?'Esta tabla ya sale en tus sesiones. Tócala para agregarla':'Estas tablas ya salen en tus sesiones. Tócalas para agregarlas'}, y sus sesiones quedan ligadas.</p><div class="ch">${S.map(n=>`<button data-sug="${esc(n)}">+ ${esc(n)}</button>`).join('')}</div></div>`:''}
  ${A.length?`<div class="sps">${U.map(fichaT).join('')}</div>`:`<div class="empty"><p>${state==='load'?'Cargando…':'Agrega tus tablas con sus medidas. Al registrar una sesión eliges cuál usaste, y aquí ves con cuál te va mejor.'}</p></div>`}
  ${B.length?`<h2 style="padding-top:26px;font-size:22px">Ya no las tienes</h2><div class="sps">${B.map(fichaT).join('')}</div>`:''}`;
@@ -500,21 +533,65 @@ $('#s-tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;read();
  else{const on=!F.tabla&&(otra||F.board);delete F.tabla;delete F.board;$('#s-board').value='';otra=!on}
  tchips();if(otra)$('#s-board').focus();touch()};
 const TX=['name','brand','ft','in','an','gr','notes'];
-function pintaF(){const i=T.foto;$('#t-foto').innerHTML=i?`<div class="tft"><button type="button" data-pic="${i}" aria-label="Ver foto"><img data-b="${i}" alt=""></button><button type="button" class="txt" id="t-fx">Quitar foto</button></div>`:'';$('#t-fl').textContent=i?'Cambiar foto':'Subir foto'}
+function pintaF(){
+ const i=T.foto,V=T.vis||[];$('#t-foto').innerHTML=i?`<div class="tft"><button type="button" class="${T.corte?'cor':''}" data-pic="${i}" aria-label="Ver foto"><img data-b="${i}" alt=""></button><div style="display:grid;justify-items:start"><button type="button" class="txt" id="t-gi" style="color:var(--hot)">Girar</button><button type="button" class="txt" id="t-fx">Quitar foto</button></div></div>${V.length>1?`<p style="margin-top:14px">Elige cómo se ve mejor.</p><div class="vis">${V.map((v,n)=>`<button type="button" data-vis="${n}" aria-pressed="${n===T.nv}" aria-label="${v.corte?'Recorte '+(n+1):'Foto completa'}"><img src="${v.u}" alt=""></button>`).join('')}</div>`:''}`:'';$('#t-fl').textContent=i?'Subir otra':'Subir foto';
+}
+const quitaF=()=>{if(T.foto&&T.foto!==editT?.foto)drop(T.foto);delete T.foto;delete T.corte},sueltaV=()=>{(T.vis||[]).forEach(v=>URL.revokeObjectURL(v.u));delete T.vis};
+async function ponF(v,n){const me=T,a=await assets.upload(v.blob);if(T!==me||!$('#dtb').open){drop(a.id);return}quitaF();T.foto=a.id;T.corte=v.corte;T.nv=n;pintaF()}
+/* recibe cualquier foto, ofrece la tabla recortada y la completa */
+async function usaF(blob){
+ const me=T,m=$('#t-fm');m.textContent='Preparando la foto…';$('#terr').textContent='';
+ try{const V=await Recorte.vistas(blob);if(T!==me)return;sueltaV();T.vis=V.map(v=>({...v,u:URL.createObjectURL(v.blob)}));await ponF(T.vis[0],0);m.textContent=V.length>1?'':'No le pude quitar el fondo, así que queda la foto completa.';$('#t-foto').scrollIntoView({block:'nearest'})}
+ catch(x){console.error(x);if(T===me)m.textContent='No se pudo usar esa foto. Prueba con otra.'}
+}
+async function pegaF(m){
+ if(!navigator.clipboard?.read){m.textContent='Aquí no se puede pegar. Guarda la foto en Fotos y usa Subir foto.';return null}
+ try{for(const it of await navigator.clipboard.read()){const ty=it.types.find(q=>q.startsWith('image/'));if(ty)return await it.getType(ty)}m.textContent='No hay una foto copiada. Mantén presionada la foto, toca Copiar y regresa.'}
+ catch{m.textContent='No se pudo pegar. Guarda la foto en Fotos y usa Subir foto.'}return null;
+}
+/* fotos de modelos ya encontradas; el resto se busca en el catálogo público de estas tiendas */
+const HG='https://heartofglassbyronbay.com.au/cdn/shop/files/Screenshot2024-11-05at11.',FT=[{k:'panda rocket fish',n:'The Board Source',f:['https://cdn.shopify.com/s/files/1/0670/8772/8857/files/panda-rocket-fish_d92d0bfa-b146-487b-b6fc-75a1b9c682d7.jpg?v=1785605961']},{k:'panda rocket fish',n:'Heart of Glass',f:['55.40AM.png?v=1730768190','55.55AM.png?v=1730768193','56.03AM.png?v=1730768196'].map(x=>HG+x)}];
+const TI=[['theboardsource.com','The Board Source'],['www.iconsofsurf.com','Icons of Surf'],['heartofglassbyronbay.com.au','Heart of Glass'],['ridershack.com','Rider Shack'],['mollusksurfshop.com','Mollusk']];
+const QG='query($q:String!){search(query:$q,first:10,types:PRODUCT){nodes{...on Product{title vendor images(first:4){nodes{url}}}}}}';
+async function tienda([h,n],q){
+ const c=new AbortController,x=setTimeout(()=>c.abort(),8000);
+ try{const r=await fetch(`https://${h}/api/2026-10/graphql.json`,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:QG,variables:{q}}),signal:c.signal});if(!r.ok)throw 0;return arr((await r.json())?.data?.search?.nodes).flatMap(p=>arr(p?.images?.nodes).map(i=>({n,t:String(p.title||''),v:String(p.vendor||''),u:String(i?.url||'')}))).filter(i=>i.u.startsWith('https://'))}finally{clearTimeout(x)}
+}
+let fotos=[],fnum=0;
+const palabras=q=>[...new Set(norm(q).split(' '))].filter(w=>w.length>1&&!['surfboard','surfboards','surf','tabla','de','la'].includes(w));
+async function buscaF(){
+ const q=$('#f-q').value.trim(),W=palabras(q),m=$('#f-m'),k=++fnum;$('#f-g').href='https://www.google.com/search?udm=2&q='+encodeURIComponent(q+' surfboard');$('#f-r').innerHTML='';fotos=[];if(!W.length){m.textContent='Escribe la marca y el modelo.';return}
+ const pinta=()=>{$('#f-r').innerHTML=fotos.map((f,i)=>`<button type="button" data-fo="${i}"><img src="${esc(f.u)}" alt="${esc(f.t||q)}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(f.t?f.t+', '+f.n:f.n)}</span></button>`).join('')};
+ fotos=FT.filter(f=>f.k.split(' ').filter(w=>W.includes(w)).length>1).flatMap(f=>f.f.map(u=>({n:f.n,t:'',u})));pinta();m.textContent='Buscando en 5 tiendas…';$('#f-go').disabled=true;let mal=0;
+ const L=(await Promise.all(TI.map(x=>tienda(x,W.join(' ')).catch(()=>{mal++;return[]})))).flat();$('#f-go').disabled=false;if(k!==fnum)return;
+ const ya=new Set(fotos.map(f=>f.u.split('?')[0])),pt=f=>{const n=norm(f.v+' '+f.t).split(' ');return W.filter(w=>n.includes(w)).length};
+ fotos=[...fotos,...L.map(f=>({...f,p:pt(f)})).filter(f=>f.p>=Math.max(1,Math.ceil(W.length*.6))&&!ya.has(f.u.split('?')[0])).sort((a,b)=>b.p-a.p)].slice(0,24);pinta();
+ m.textContent=fotos.length?'Toca la que sea igual a la tuya.':mal===TI.length?'No pude consultar las tiendas. Búscala en Google y pégala aquí.':'No encontré ese modelo en las tiendas. Búscala en Google y pégala aquí.';
+}
+$('#f-r').addEventListener('error',e=>{if(e.target.tagName==='IMG'){e.target.closest('button').remove();if(!$('#f-r button')&&!$('#f-go').disabled)$('#f-m').textContent='Esas fotos ya no están disponibles. Búscala en Google y pégala aquí.'}},true);
+function openF(){$('#f-q').value=[...new Set(($('#t-brand').value+' '+$('#t-name').value).trim().split(/\s+/).map(w=>w.toLowerCase()))].join(' ');$('#f-r').innerHTML='';$('#f-m').textContent='';show($('#dfo'));buscaF()}
+$('#ffo').onsubmit=e=>{e.preventDefault();$('#f-q').blur();buscaF()};
+$('#f-r').onclick=async e=>{const b=e.target.closest('[data-fo]');if(!b)return;const m=$('#f-m'),me=T;$$('#f-r button').forEach(x=>x.disabled=true);m.textContent='Trayendo la foto…';
+ try{const r=await fetch(fotos[b.dataset.fo].u,{credentials:'omit',referrerPolicy:'no-referrer',cache:'reload'});if(!r.ok)throw 0;const f=await r.blob();if(T!==me)return;$('#dfo').close();await usaF(f)}
+ catch{m.textContent='Esa tienda no deja traer la foto directo. Mantenla presionada, toca Copiar y luego Pegar foto, aquí abajo.'}finally{$$('#f-r button').forEach(x=>x.disabled=false)}};
+$('#t-bus').onclick=openF;
+$('#t-peg').onclick=async()=>{const f=await pegaF($('#t-fm'));if(f)usaF(f)};
+$('#f-p').onclick=async()=>{const f=await pegaF($('#f-m'));if(f){$('#dfo').close();usaF(f)}};
 function openT(x,nm=''){
  editT=x;T=x?{...x,have:x.baja?'no':'si'}:{have:'si',...(/fish/i.test(nm)?{bt:'fish'}:/long/i.test(nm)?{bt:'long'}:{})};$('#terr').textContent='';$('#dtt').textContent=x?'Editar tabla':'Nueva tabla';$('#tdel').hidden=!x;conf($('#tdel'),'Borrar tabla');$('#tsave').disabled=false;
- TX.forEach(k=>$('#t-'+k).value=x?.[k]??(k==='name'?nm:''));$('#t-li').value=isN(x?.li)?String(x.li):'';T.ok=false;pintaF();sync($('#dtb'),T);show($('#dtb'));
+ TX.forEach(k=>$('#t-'+k).value=x?.[k]??(k==='name'?nm:''));$('#t-li').value=isN(x?.li)?String(x.li):'';T.ok=false;$('#t-fm').textContent='';pintaF();sync($('#dtb'),T);show($('#dtb'));
 }
-$('#t-foto').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pic)pic(b.dataset.pic);else{if(T.foto!==editT?.foto)drop(T.foto);delete T.foto;pintaF()}};
-$('#t-f').onchange=async e=>{const f=e.target.files[0],me=T;e.target.value='';if(!f)return;$('#t-fl').textContent='Guardando foto…';try{const a=await assets.upload(await shrink(f,1200));if(T!==me){drop(a.id);return}if(T.foto&&T.foto!==editT?.foto)drop(T.foto);T.foto=a.id}catch(x){$('#terr').textContent='No se pudo guardar la foto.'}if(T===me)pintaF()};
-$('#dtb').addEventListener('close',()=>{if(!T.ok&&T.foto&&T.foto!==editT?.foto)drop(T.foto);deSes=false});
+$('#t-foto').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pic){pic(b.dataset.pic);return}if(b.id==='t-fx'){quitaF();sueltaV();pintaF();return}
+ b.disabled=true;try{if(b.dataset.vis)await ponF(T.vis[b.dataset.vis],+b.dataset.vis);else if(b.id==='t-gi'){const f=await Local.foto(T.foto);if(f)await ponF(await Recorte.gira(f,!!T.corte),T.nv)}}catch{$('#t-fm').textContent='No se pudo. Intenta otra vez.'}b.disabled=false};
+$('#t-f').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)usaF(f)};
+$('#dtb').addEventListener('close',()=>{if(!T.ok&&T.foto&&T.foto!==editT?.foto)drop(T.foto);sueltaV();deSes=false});
 $('#ftb').onsubmit=async e=>{
  e.preventDefault();const er=$('#terr'),o={};TX.forEach(k=>{const v=$('#t-'+k).value.trim();if(v)o[k]=v});
  if(!o.name){er.textContent='Falta el nombre.';$('#t-name').focus();return}
  if(qv.some(x=>x.id!==editT?.id&&norm(x.name)===norm(o.name))){er.textContent='Ya tienes una tabla con ese nombre.';$('#t-name').focus();return}
  if(o.ft){const n=parseInt(o.ft);if(!(n>2&&n<13)){er.textContent='Revisa los pies del largo.';$('#t-ft').focus();return}o.ft=n}else delete o.in;
  for(const[k,n]of[['in','las pulgadas del largo'],['an','el ancho'],['gr','el grosor']])if(o[k]){o[k]=o[k].replace(/["”]/g,'').trim();if(!pulg(o[k])&&!/^0+$/.test(o[k])){er.textContent='Revisa '+n+'.';$('#t-'+k).focus();return}}
- const li=parseFloat($('#t-li').value.replace(',','.'));if(isFinite(li)&&li>0)o.li=Math.round(li*10)/10;['bt','fin','foto'].forEach(k=>{if(T[k])o[k]=T[k]});if(T.have==='no')o.baja=true;o.at=editT?.at||Date.now();
+ const li=parseFloat($('#t-li').value.replace(',','.'));if(isFinite(li)&&li>0)o.li=Math.round(li*10)/10;['bt','fin','foto'].forEach(k=>{if(T[k])o[k]=T[k]});if(o.foto&&T.corte)o.corte=true;if(T.have==='no')o.baja=true;o.at=editT?.at||Date.now();
  const id=editT?.id||'tb-'+Math.random().toString(36).slice(2,10),L=editT?deT(editT):ses.filter(s=>!tOf(s)&&s.board&&norm(s.board)===norm(o.name)),ch=[['tablas',id,{...o,mod:Date.now()}]];
  /* las sesiones con esta tabla quedan ligadas y con el nombre al día */
  L.forEach(s=>{const v=Local.M.sessions.get(s.id);if(v&&(v.tabla!==id||v.board!==o.name))ch.push(['sessions',s.id,{...v,tabla:id,board:o.name,mod:Date.now()}])});
@@ -524,6 +601,110 @@ $('#ftb').onsubmit=async e=>{
 };
 $('#tdel').onclick=async e=>{const b=e.currentTarget,n=deT(editT).length;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=n?`${n===1?'Tu sesión con ella se conserva':`Tus ${n} sesiones con ella se conservan`}. Toca otra vez para borrar`:'¿Seguro? Toca otra vez para borrarla';return}
  if(await put($('#tsave'),$('#terr'),()=>db.doc('tablas/'+editT.id).delete())){if(editT.foto)drop(editT.foto);if(T.foto&&T.foto!==editT.foto)drop(T.foto);T.ok=true;$('#dtb').close();render();toast('Tabla borrada')}};
+
+/* coach */
+let plans=[],C=null,cdim='ola',cbusy=false,cmsg='';
+const dmas=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)},dcor=s=>{const d=dt(s);return cap(DIA[d.getDay()].slice(0,3))+' '+d.getDate()+' de '+MES[d.getMonth()]};
+const planDe=(sp,date)=>plans.find(p=>p.date===date&&arr(p.fd?.rows).length&&(p.spot===sp||!p.spot));
+const usual=()=>{const h=ses.map(s=>s.time).filter(Boolean).sort();return h.length?h[h.length>>1]:'08:00'};
+const nuevoC=date=>({date:date||dmas(today(),1),time:usual(),spot:top(ses,'spot')&&spot(top(ses,'spot'))?top(ses,'spot'):spots.length===1?spots[0].id:undefined});
+const ordC=()=>{const T=today(),k=p=>(p.date>=T?'0':'1')+(p.date>=T?p.date:9999-+p.date.slice(0,4)+'-'+String(1231-+p.date.slice(5).replace('-','')).padStart(4,'0'));return plans.slice().sort((a,b)=>k(a)<k(b)?-1:k(a)>k(b)?1:(a.time||'')<(b.time||'')?-1:1)};
+const guardaC=async()=>{if(!C?.id)return;const o={...C};delete o.id;for(const k in o)if(o[k]===undefined)delete o[k];try{await db.doc('planes/'+C.id).set(o)}catch{toast('No se pudo guardar el forecast.')}};
+/* Surfline dice de dónde sopla, no si es offshore: se deduce de lo que ya has marcado en ese spot */
+function tipoV(sp,d,km){
+ if(isN(km)&&km<=5)return'glassy';if(!sp||!d)return;const V=[...ses.filter(s=>s.spot===sp&&s.windD&&s.wind).map(s=>[s.windD,s.wind]),...plans.filter(p=>p.spot===sp&&p.vd&&p.vt).map(p=>[p.vd,p.vt])].filter(v=>v[1]!=='glassy'),df=(a,b)=>{const x=Math.abs(DIR.indexOf(a)-DIR.indexOf(b));return Math.min(x,16-x)};
+ const c=V.filter(v=>df(v[0],d)<=1).map(v=>({w:v[1]}));if(c.length)return top(c,'w');
+ for(const[k,inv]of[['offshore',0],['onshore',8]]){const v=V.find(x=>x[1]===k);if(v){const a=df(v[0],d),x=inv?8-a:a;return x<=2?'offshore':x>=6?'onshore':'lateral'}}
+}
+/* condiciones del plan a la hora de entrada */
+function condC(){
+ if(!C)return null;const m=C.time?mn(C.time):480;let g={},x=null;
+ if(C.fd){x=isN(C.h)?arr(C.fd.rows).find(q=>q.h===C.h):nearRow(C.fd,m);g=gRow(x,C.fd.u,C.fd.tides,isN(C.h)?C.h*60:m)}else g={...C.m};
+ const sp=spot(C.spot),v=g.windD&&C.vd===g.windD&&C.vt||g.wind||tipoV(C.spot,g.windD,g.windH);if(v)g.wind=v;
+ const S=sesC(),b=Coach.sesgo(S,C.spot),d=Coach.dice(g);return{g,x,b,c:{ft:isN(d)?d*b.k:null,di:isN(d)?d:undefined,per:g.swP,wind:g.wind,windH:g.windH,tide:g.tide,spot:C.spot,tipo:sp?.type}};
+}
+const sesC=()=>ses.map(s=>({id:s.id,b:tOf(s)?.id,nota:isN(s.me)?s.me:score(s),ft:Coach.ola(s),di:Coach.dice(s)??undefined,per:s.swP,wind:s.wind,windH:s.windH,tide:s.tide,spot:s.spot,tipo:spot(s.spot)?.type,size:s.size,fLo:s.fLo,fHi:s.fHi})),tabC=()=>qv.filter(x=>!x.baja).map(x=>({id:x.id,name:x.name,bt:x.bt,li:x.li,L:x.ft?largo(x):0}));
+function vCoa(){
+ if(!C)C=ordC().find(p=>p.date>=today())||nuevoC();
+ const L=ordC(),S=(k,l,c)=>`<div class="f"><label for="c-${k}">${l}</label><div class="st" data-cs="${k},${c}"><button type="button" data-cq="-1" aria-label="Menos">−</button><input id="c-${k}" placeholder="–" inputmode="decimal" autocomplete="off" value="${isN(C.m?.[k])?C.m[k]:''}"><button type="button" data-cq="1" aria-label="Más">+</button></div></div>`,H=(k,l)=>`<div class="f"><span class="lb">${l}</span><div class="ch">${G[k].map(([v,n])=>`<button type="button" data-ck="${k}" data-cv="${v}" aria-pressed="${C.m?.[k]===v}">${n}</button>`).join('')}</div></div>`;
+ return`<h2>¿Qué tabla llevo?</h2><p class="mut" style="max-width:62ch;margin-top:8px">Sube el forecast del día que vas a ir y te digo cuál de tus tablas llevar.</p>
+ ${L.length?`<div class="ch" style="margin-top:16px">${L.map(p=>`<button type="button" data-pl="${esc(p.id)}" aria-pressed="${p.id===C.id}">${esc(dcor(p.date)+(spot(p.spot)?', '+spot(p.spot).name:''))}</button>`).join('')}<button type="button" data-pl="" aria-pressed="${!C.id}">+ Otro día</button></div>`:''}
+ <div class="two${C.fd?' fd':''}"><div class="pan" id="cpan">
+ <div class="box"><p>${C.fd?'Forecast del '+esc(long(C.date))+' guardado.':'En Surfline abre Forecast, toca el día y captura la página 1 y la marea. Las otras páginas ayudan, pero no son necesarias.'}</p><label class="pick big"><input type="file" id="cf" accept="image/png,image/jpeg,image/webp" multiple ${cbusy?'disabled':''}><span id="cl">${cbusy?'Leyendo…':C.fd?'Subir otra captura':'Subir capturas de Surfline'}</span></label><p class="mut" id="cm" role="status">${esc(cmsg)}</p></div>
+ <div class="cols"><div class="f"><label for="c-date">Día</label><input type="date" id="c-date" value="${esc(C.date)}"></div><div class="f"><label for="c-time">¿A qué hora entras?</label><input type="time" id="c-time" value="${esc(C.time||'')}"></div></div>
+ <div class="f"><label for="c-spot">Spot</label><select id="c-spot"><option value="">Sin elegir</option>${spots.slice().sort((a,b)=>a.name.localeCompare(b.name,'es')).map(s=>`<option value="${esc(s.id)}" ${C.spot===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></div>
+ ${C.fd?'':`<details id="cman" ${C.m?'open':''}><summary>No tengo captura, lo pongo a mano</summary><div style="display:grid;gap:18px;padding-top:14px"><div class="cols">${S('fLo','Ola, de (ft)','2,0.5,0,50')}${S('fHi','a (ft)','3,0.5,0,50')}${S('swP','Periodo en segundos','12,1,1,30')}${S('windH','Viento en km/h','10,1,0,150')}</div>${H('wind','Viento')}${H('tide','Marea')}</div></details>`}
+ ${C.id?'<button type="button" class="txt" id="cdel" style="justify-self:start;padding-inline:0">Borrar este forecast</button>':''}</div>
+ <section id="cres" aria-live="polite" style="padding-top:16px"></section></div><section class="sec" id="cana"></section>${TQ}`;
+}
+function cres(){
+ const el=$('#cres');if(!el)return;const ab=$$('#cres details[open]').map(d=>d.dataset.k),B=tabC(),S=sesC(),q=condC(),pas=C.date<=today()&&C.id?`<div class="avi"><p>${C.date===today()?'Es hoy. Cuando salgas del agua, registra la sesión.':'Este día ya pasó. Si surfeaste, registra la sesión.'} La tabla de Surfline y tus capturas ya van incluidas.</p><button type="button" class="pri" id="creg" style="margin-top:10px">Registrar la sesión</button></div>`:'';
+ const horas=C.fd&&arr(C.fd.rows).length?`<details data-k="h" ${ab.includes('h')?'open':''} style="margin-top:18px"><summary>Ver el día completo o cambiar de hora</summary>${dayTable(C.fd,q.x?.h,true)}</details>`:'';
+ let h='';
+ if(!B.length)h=`<div class="empty"><p>${state==='load'?'Cargando…':'Primero agrega tus tablas en Quiver, con su tipo y sus medidas.'}</p>${state==='ok'?'<button type="button" class="pri" data-ir="quiver" style="margin-top:12px">Ir a Quiver</button>':''}</div>`;
+ else if(!isN(q.c.ft))h=C.fd?`<div class="empty"><p>Falta el tamaño de la ola. Sube también la página 1 de la tabla, la de ola, swell y viento.</p></div>${horas}`:`<div class="empty"><p>Aquí sale tu recomendación en cuanto subas el forecast.</p></div>`;
+ else{
+  const L=Coach.recomienda(q.c,B,S),a=L[0],z=L[1],x=tb(a.b.id),g=q.g,sp=spot(C.spot),mal=a.n<2.5,mt=Coach.mejorTipo(q.c),av=[];
+  if(q.b.k!==1&&Math.abs(q.b.k-1)>=.1)av.push(`En ${sp.name}, según ${pl(q.b.n,'sesión tuya','sesiones tuyas')}, la ola sale más ${q.b.k<1?'chica':'grande'} de lo que dice Surfline. Ya lo tomé en cuenta: calculo unos ${nf(q.c.ft)} ft.`);
+  const mx=Math.max(0,...S.map(s=>s.ft).filter(isN)),nft=S.filter(s=>isN(s.ft)).length;if(q.c.ft>=6&&(nft<3||q.c.ft>mx*1.25))av.push(nft<3?'Viene grande. Más allá de la tabla, revisa que el spot y tu nivel den para ese tamaño.':`Sería la ola más grande que has registrado. La mayor hasta hoy fue de unos ${nf(mx)} ft.`);
+  if(z&&!mal&&a.n-z.n<.25)av.push(`${z.b.name} queda casi igual.${Math.abs(z.R[2]-a.R[2])>=.5?` Llévala si el mar viene más ${z.R[2]>a.R[2]?'grande':'chico'} de lo que dice.`:''}`);
+  if(mal&&(!a.b.bt||a.b.bt!==mt))av.push(`Para esto funcionaría mejor ${Coach.TIPO[mt]}, por si puedes rentar o pedir uno prestado.`);
+  const pv=!g.wind&&g.windD&&sp?`<div class="avi"><p>¿Cómo pega el viento del ${esc(DIRN[g.windD]||g.windD)} en ${esc(sp.name)}? Lo recuerdo para la próxima.</p><div class="ch" style="margin-top:10px">${G.wind.slice(1).map(([v,l])=>`<button type="button" data-vt="${v}">${l}</button>`).join('')}</div></div>`:'';
+  const pr=ses.map(s=>({s,w:Coach.parecido(S.find(y=>y.id===s.id),q.c)})).filter(y=>y.w>=.35).sort((m,n)=>n.w-m.w).slice(0,3);
+  h=`<div class="rec"><button type="button" data-et="${esc(a.b.id)}" aria-label="Ver ${esc(a.b.name)}">${fig(x,230/Math.max(80,largo(x)),true)}</button><div><p class="mut">${esc([cap(long(C.date)),C.time||'',sp?.name].filter(Boolean).join(', '))}</p><h2>${B.length===1?'':mal?'Ninguna es ideal. La mejor opción: ':'Lleva la '}${esc(a.b.name)}</h2><p class="ver">${Coach.veredicto(a.n)}</p></div></div>
+  <ul class="raz">${Coach.razones(a,q.c).map(y=>`<li>${esc(y)}</li>`).join('')}</ul>${av.map(y=>`<div class="avi"><p>${esc(y)}</p></div>`).join('')}${pv}
+  ${L.length>1?`<div class="otr"><h3 style="padding:16px 0 6px">Tus otras tablas</h3>${L.slice(1).map(y=>`<details data-k="${esc(y.b.id)}" ${ab.includes(y.b.id)?'open':''}><summary><b>${esc(y.b.name)}</b><small>${Coach.veredicto(y.n)}</small></summary><ul class="raz">${Coach.razones(y,q.c).map(k=>`<li>${esc(k)}</li>`).join('')}</ul></details>`).join('')}</div>`:'<p class="mut" style="margin-top:16px">Solo tienes una tabla en tu quiver, así que no hay con cuál compararla.</p>'}
+  <p class="mut" style="margin-top:16px;max-width:62ch">${Coach.confianza(a)}</p>
+  <h3 style="margin-top:24px">Lo que usé del forecast</h3><div class="box" style="margin-top:8px">${listG(g,q.x,true)}</div>${horas}${pas}
+  ${pr.length?`<h3 style="margin:26px 0 12px">Tus sesiones más parecidas</h3>${pr.map(y=>card(y.s)).join('')}`:''}`;
+ }
+ if(!B.length||!isN(q.c.ft))h+=pas;el.innerHTML=h;cana();
+}
+function cana(){
+ const el=$('#cana');if(!el)return;const S=sesC(),B=qv.map(x=>({id:x.id,name:x.name,baja:x.baja})).filter(b=>S.some(s=>s.b===b.id)||!b.baja),n=S.filter(s=>s.b).length,sin=S.length-n;el.hidden=!B.length;if(!B.length)return;
+ const M=Coach.matriz(B,S,cdim),J=Coach.mejores(B,S).slice(0,3);
+ el.innerHTML=`<h2>Tus tablas según las condiciones</h2><div class="ch" style="margin-top:14px">${Object.entries(Coach.DIM).map(([k,d])=>`<button type="button" data-dim="${k}" aria-pressed="${k===cdim}">${d.t}</button>`).join('')}</div>
+ <table class="mz"><thead><tr><th></th>${Coach.DIM[cdim].c.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${M.map(m=>`<tr><th scope="row">${esc(m.b.name)}</th>${m.c.map(c=>c.n?`<td style="background:rgba(10,127,75,${isN(c.v)?(.08+(c.v-1)/4*.52).toFixed(2):.05})">${isN(c.v)?`<b>${nf(c.v)}</b>`:''}<small>${pl(c.n,'sesión','ses.')}</small></td>`:'<td aria-label="Sin sesiones">–</td>').join('')}</tr>`).join('')}</tbody></table>
+ <p class="mut" style="margin-top:10px;max-width:62ch">El número es tu calificación de cómo te fue, en promedio de 5.${sin?` ${sin===1?'Hay 1 sesión sin tabla que no cuenta':`Hay ${sin} sesiones sin tabla que no cuentan`} aquí.`:''}</p>
+ ${J.length?`<ul class="raz">${J.map(j=>`<li>${esc(j.b.name)} con ${j.e}: ${nf(j.x.v)} de 5 en ${j.x.k} sesiones.</li>`).join('')}</ul>`:'<p class="mut" style="margin-top:8px;max-width:62ch">Con unas 3 sesiones calificadas por condición empiezo a sacar conclusiones aquí.</p>'}`;
+}
+const pintaC=()=>{if(tab!=='coach')return;const y=scrollY;$('#view').innerHTML=vCoa();cres();scrollTo(0,y)};
+async function leeC(fs){
+ if(cbusy||!fs.length)return;cbusy=true;cmsg='Leyendo la tabla del día…';pintaC();const di=x=>{cmsg=x;const m=$('#cm');if(m)m.textContent=x},by=new Map;let no=0,fa=0,ult=null;
+ try{
+  for(let i=0;i<fs.length;i++){di(fs.length>1?`Leyendo captura ${i+1} de ${fs.length}…`:'Leyendo la tabla del día…');try{const j=await Lector.leer(fs[i],today(),true),k=j.fecha||'';fa+=j.faltan;(by.get(k)||by.set(k,[]).get(k)).push([j,fs[i]])}catch(e){if(!e?.code)console.error(e);no++}}
+  if(!by.size)throw{code:'no_tabla'};const suel=by.get('');if(suel){by.delete('');const k=[...by.keys()][0]||C.date;by.set(k,[...(by.get(k)||[]),...suel])}
+  for(const[k,L]of[...by].sort((a,b)=>a[0]<b[0]?1:-1)){
+   const R=parse(L.map(x=>x[0]),true);if(!R.fd){no+=L.length;continue}let sp=R.name?match(R.name)||await auto(R.name):null;const s=sp?.id||C.spot;
+   let p=plans.find(x=>x.date===k&&(x.spot===s||!x.spot));p=p?{...p}:C.id||C.fd?{...nuevoC(k)}:{...C,date:k};if(!p.id){p.id='pl-'+Math.random().toString(36).slice(2,10);p.at=Date.now()}p.date=k;p.time||=usual();if(s)p.spot=s;delete p.m;
+   p.fd=comb(p.fd||null,R.fd);p.pics=pics(p);for(const x of L)if(p.pics.length<8)p.pics.push((await assets.upload(await shrink(x[1]))).id);C=p;await guardaC();plans=[...plans.filter(x=>x.id!==p.id),p];ult=p;
+  }
+  if(!ult)throw{code:'no_tabla'};C=ult;const sinM=!arr(C.fd.tides).length,sinP=!arr(C.fd.rows).some(x=>isN(x.lo)||isN(x.hi));
+  cmsg=[by.size>1?`Encontré ${by.size} días y guardé cada uno.`:'',sinP?'':sinM?'Falta la marea. Si la subes, la tomo en cuenta.':'',no?pl(no,'captura no la reconocí','capturas no las reconocí')+'.':'',fa?pl(fa,'dato no se alcanzó a leer','datos no se alcanzaron a leer')+'.':''].filter(Boolean).join(' ');
+ }catch(x){cmsg=x?.code==='no_tabla'?serr(x):'No se pudo leer la captura. Intenta otra vez o pon las condiciones a mano.'}
+ cbusy=false;pintaC();$('#cres')?.scrollIntoView({block:'start',behavior:'smooth'});
+}
+async function borraC(){
+ const p=C;if(!p?.id)return;try{await db.doc('planes/'+p.id).delete()}catch{toast('No se pudo borrar.');return}const u=new Set(ses.flatMap(pics));pics(p).filter(i=>!u.has(i)).forEach(drop);plans=plans.filter(x=>x.id!==p.id);C=null;cmsg='';pintaC();toast('Forecast borrado');
+}
+$('#view').addEventListener('change',e=>{
+ const k=e.target.id;if(k==='cf'){const f=[...e.target.files];e.target.value='';leeC(f.slice(0,16));return}if(!/^c-/.test(k)||tab!=='coach')return;
+ if(k==='c-date'){if(!e.target.value)return;C.date=e.target.value}else if(k==='c-time'){C.time=e.target.value||undefined;delete C.h}else if(k==='c-spot')C.spot=e.target.value||undefined;else return;guardaC();cres()});
+$('#view').addEventListener('input',e=>{const k=e.target.id;if(!/^c-(fLo|fHi|swP|windH)$/.test(k))return;const v=parseFloat(e.target.value.replace(',','.'));C.m={...C.m};if(isFinite(v)&&v>=0)C.m[k.slice(2)]=v;else delete C.m[k.slice(2)];cres()});
+/* devuelve true si el toque era del Coach */
+function tocaC(e){
+ const f=e.target.closest('#cres .dt[data-pk] tr[data-h]');if(f){C.h=+f.dataset.h;C.time=p2(C.h)+':00';$('#c-time').value=C.time;guardaC();cres();return true}const b=e.target.closest('button');if(!b)return false;const x=b.dataset;
+ if('pl'in x){C=x.pl?{...plans.find(p=>p.id===x.pl)}:nuevoC();cmsg='';pintaC()}
+ else if(x.cq){const st=b.closest('[data-cs]'),[k,s0,step,lo,hi]=st.dataset.cs.split(',');C.m={...C.m};C.m[k]=isN(C.m[k])?Math.max(+lo,Math.min(+hi,C.m[k]+step*x.cq)):+s0;$('input',st).value=C.m[k];cres()}
+ else if(x.ck){C.m={...C.m};if(C.m[x.ck]===x.cv)delete C.m[x.ck];else C.m[x.ck]=x.cv;$$(`[data-ck="${x.ck}"]`).forEach(q=>q.setAttribute('aria-pressed',q.dataset.cv===C.m[x.ck]));cres()}
+ else if(x.vt){C.vt=x.vt;C.vd=condC().g.windD;guardaC();cres()}
+ else if(x.dim){cdim=x.dim;cana()}
+ else if(x.ir){tab=x.ir;render();scrollTo(0,0)}
+ else if(b.id==='cdel'){if(!x.sure){x.sure=1;b.textContent='¿Seguro? Toca otra vez para borrarlo'}else borraC()}
+ else if(b.id==='creg')openS(null,C.date);
+ else if(x.coach){C=plans.find(p=>p.date===x.coach)||nuevoC(x.coach);C={...C};cmsg='';tab='coach';render();scrollTo(0,0)}
+ else return false;return true;
+}
 
 /* buscar */
 const near=(a,b)=>{const d=Math.abs(DIR.indexOf(a)-DIR.indexOf(b));return Math.min(d,16-d)<=1};
@@ -584,7 +765,7 @@ function csv(todo){
 
 const ERR={net:'Tus datos están tardando en abrir. Espera un momento.',none:'No se pudieron abrir tus datos en este teléfono.',dead:'No se pudieron abrir tus datos. Cierra la app por completo y vuelve a abrirla.'};
 function render(){
- document.body.dataset.tab=tab;hero();if(tab==='quiver')$('#view').innerHTML=vQui();else if(tab==='buscar'){if(!$('#qpan'))$('#view').innerHTML=vBus();qres()}else $('#view').innerHTML=tab==='ano'?vAno():tab==='spots'?vSpots():vRec();
+ document.body.dataset.tab=tab;hero();if(tab==='quiver')$('#view').innerHTML=vQui();else if(tab==='coach'){if(!$('#cpan')||!C)$('#view').innerHTML=vCoa();cres()}else if(tab==='buscar'){if(!$('#qpan'))$('#view').innerHTML=vBus();qres()}else $('#view').innerHTML=tab==='ano'?vAno():tab==='spots'?vSpots():vRec();
  $$('nav [data-tab]').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  $('#add').disabled=state!=='ok';
 }
@@ -621,7 +802,8 @@ function openS(s,date){
  otra=false;if(s){F={...s};const o=outOf(s);if(o)F.out=o;const q=tOf(s);if(q)F.tabla=q.id;else delete F.tabla}else{
   const dr=LS.get('borrador');
   if(dr&&!date){F=up(dr);pf.innerHTML='Recuperé la sesión que dejaste a medias. <button type="button" class="txt" id="fresh" style="padding:0 6px">Empezar de cero</button>';pf.hidden=false}
-  else{F={date:date||today()};const pr=ses.filter(x=>x.date===F.date).sort(order).pop();
+  else{F={date:date||today()};const pr=ses.filter(x=>x.date===F.date).sort(order).pop(),pc=pr?null:C?.id&&C.date===F.date&&tab==='coach'?C:plans.find(p=>p.date===F.date&&p.fd);
+   if(pc){if(pc.spot&&spot(pc.spot)){F.spot=pc.spot;F.spotName=spot(pc.spot).name}pf.textContent='Ya tengo el forecast que subiste en Coach. Pon tu hora de entrada y se llena solo. Tus capturas se guardan con la sesión.';pf.hidden=false}
    if(pr&&arr(pr.fd?.rows).length){['spot','spotName','board','tabla'].forEach(k=>pr[k]!=null&&(F[k]=pr[k]));pf.textContent='Ya tengo la tabla de Surfline de ese día. Pon tu hora de entrada y se llena sola.';pf.hidden=false}
    else if(pr){['spot','spotName','swH','swP','swD','wind','windH','windD','sw2','board','tabla','fLo','fHi','fRate'].forEach(k=>pr[k]!=null&&(F[k]=pr[k]));pf.textContent='Copié spot, swell, viento y tabla de tu sesión anterior de ese día. Cambia lo que haya cambiado.';pf.hidden=false}}
  }
@@ -726,7 +908,9 @@ $('#fses').onsubmit=async e=>{
  if(isN(F.fLo)&&isN(F.fHi)&&F.fLo>F.fHi)[F.fLo,F.fHi]=[F.fHi,F.fLo];
  const o={...F},id=editS?.id||F.date+'-'+Math.random().toString(36).slice(2,10);delete o.id;if(tb(F.tabla))o.board=tb(F.tabla).name;else delete o.tabla;const sp=spot(F.spot);if(sp){o.spotName=sp.name;if(sp.fc===false)['fLo','fHi','fRate','acc','bias'].forEach(k=>delete o[k])}
  for(const k in o)if(o[k]===undefined)delete o[k];o.at=editS?.at||Date.now();
- if(await put($('#ssave'),er,()=>db.doc('sessions/'+id).set(o))){
+ const pc=editS?null:planDe(o.spot,o.date),pz=pc?pics(pc):[];if(pc){o.pics=[...new Set([...pics(o),...pz])].slice(0,8);if(!o.wind&&pc.vt&&pc.vd===o.windD)o.wind=pc.vt}
+ if(await put($('#ssave'),er,()=>Local.escribe([['sessions',id,{...o,mod:Date.now()}],...(pc?[['planes',pc.id,null]]:[])]))){
+  if(pc){pz.filter(i=>!pics(o).includes(i)).forEach(drop);plans=plans.filter(p=>p.id!==pc.id);if(C?.id===pc.id)C=null;if($('#cpan'))$('#cpan').remove()}
   saved=true;pics(editS).filter(i=>!pics(o).includes(i)).forEach(drop);if(!editS)LS.set('borrador',null);const d=dt(o.date);Y=d.getFullYear();M=d.getMonth();D=o.date;if(!editS)tab='ano';$('#dses').close();render();toast(editS?'Sesión actualizada':'Sesión guardada en '+(sp?.name||o.spotName));
  }
 };
@@ -785,11 +969,11 @@ function comb(a,b){ /* suma b a a sin perder nada; b manda donde trae dato */
  const T=new Map([...a.tides,...b.tides].map(x=>[x.m,x]));
  return{u:a.u||b.u,rows:[...R.values()].sort((x,y)=>x.h-y.h),tides:[...T.values()].sort((x,y)=>x.m-y.m)};
 }
-function parse(js){
+function parse(js,fut){
  let fd=null,date,name='',now=null,nt;const low=v=>typeof v==='string'?v.trim().toLowerCase():'';
  for(const j of js){
   if(!j||typeof j!=='object')continue;const inn=(g,v)=>G[g].find(x=>low(x[0])===low(v))?.[0];
-  if(!date&&/^\d{4}-\d\d-\d\d$/.test(j.fecha)&&iso(dt(j.fecha))===j.fecha&&j.fecha<=today())date=j.fecha;
+  if(!date&&/^\d{4}-\d\d-\d\d$/.test(j.fecha)&&iso(dt(j.fecha))===j.fecha&&(fut||j.fecha<=today()))date=j.fecha;
   if(!name&&typeof j.spot==='string')name=j.spot.trim().slice(0,80);
   const wu=low(j.unidad_viento),u={kph:'kph','km/h':'kph',kmh:'kph',mph:'mph',kts:'kts',kt:'kts',knots:'kts',nudos:'kts','m/s':'m/s'}[wu]||'',ft=low(j.unidad_altura)==='m'?3.28084:1,len=(v,lo=0)=>{v=typeof v==='string'?parseFloat(v):v;return isN(v)?pickN(v*ft,lo,60):undefined},rows=[];
   arr(j.horas).slice(0,30).forEach(x=>{
@@ -865,7 +1049,7 @@ const HOW='En Surfline abre Forecast y toca el día. Captura las 4 páginas de l
 const unfill=()=>{if(af){for(const k in af.v)if(F[k]===af.v[k])delete F[k];af=null}$('#shotr').hidden=true;$$('.got').forEach(e=>e.classList.remove('got'));paint()};
 function autoLec(){
  const m=$('#lecm'),b=$('#lecb'),s=spot(F.spot);b.hidden=true;
- if(!own&&!editS){const o=F.spot&&ses.find(x=>x.spot===F.spot&&x.date===F.date&&arr(x.fd?.rows).length);if(o)F.fd=o.fd;else if(F.fd){unfill();delete F.fd;delete F.fh}}
+ if(!own&&!editS){const o=F.spot&&(ses.find(x=>x.spot===F.spot&&x.date===F.date&&arr(x.fd?.rows).length)||planDe(F.spot,F.date));if(o)F.fd=o.fd;else if(F.fd){unfill();delete F.fd;delete F.fh}}
  if(F.fd){pickDay();return}
  if(editS){m.textContent=HOW;return}
  if(af)unfill();m.textContent=HOW;
@@ -921,7 +1105,7 @@ $('#months').onclick=e=>{const b=e.target.closest('[data-m]');if(b){tab='ano';go
 $('#add').onclick=()=>openS(null);
 $('nav').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;render();scrollTo(0,0)}};
 $('#view').onclick=async e=>{
- const b=e.target.closest('button');if(!b)return;if(b.id==='res0'){abreBk();return}const x=b.dataset;
+ if(tocaC(e))return;const b=e.target.closest('button');if(!b)return;if(b.id==='res0'){abreBk();return}const x=b.dataset;
  if(x.d){D=D===x.d?null:x.d;render();$(`[data-d="${x.d}"]`)?.focus({preventScroll:true})}
  else if(x.step){const m=new Date(Y,M+ +x.step,1);go(m.getFullYear(),m.getMonth())}
  else if(x.pic)pic(x.pic);
@@ -935,6 +1119,7 @@ $('#view').onclick=async e=>{
  else if(b.id==='addtb'){deSes=false;openT(null)}
  else if(x.et){deSes=false;openT(tb(x.et))}
  else if(x.sug){deSes=false;openT(null,x.sug)}
+ else if(x.ff){deSes=false;openT(tb(x.ff));openF()}
  else if(b.id==='addsp')openK('add')
  else if(b.id==='csv'){try{await dl.save({filename:'Surf '+Y+'.csv',data:csv()})}catch(er){if(er?.code!=='declined')toast('No se pudo guardar. Intenta otra vez.')}}
 };
@@ -962,12 +1147,13 @@ render();setTimeout(()=>cat().catch(()=>{}),1500);
   render();if($('#dses').open)opts();if($('#dpk').open&&!$('#dpk').contains(document.activeElement))klist();
  };
  db.collection('tablas').onSnapshot(q=>{qv=q.docs.map(d=>({...d.data(),id:d.id})).filter(x=>typeof x.name==='string');if(state==='ok'){render();if($('#dses').open)tchips()}},()=>{});
+ db.collection('planes').onSnapshot(q=>{plans=q.docs.map(d=>({...d.data(),id:d.id})).filter(p=>/^\d{4}-\d\d-\d\d$/.test(p.date));if(tab==='coach'&&C?.id&&!plans.some(p=>p.id===C.id)&&!cbusy){C=null;pintaC()}},()=>{});
  db.collection('sessions').onSnapshot(on('s'),bad);db.collection('spots').onSnapshot(on('p'),bad);
  try{db.collection('lecturas').orderBy('at','desc').limit(400).onSnapshot(q=>{lec=q.docs.map(d=>d.data()).filter(x=>x&&isN(x.at)&&/^[0-9a-f]{24}$/.test(x.slid));if(tab==='spots')render();if($('#dses').open&&!editS&&!af&&!F.fd){read();autoLec()}},()=>{});}catch{}
 })();
 
 /* respaldo */
-const VERSION='1.2.0',cuando=a=>{const d=iso(new Date(a));return(d===today()?'hoy':'el '+long(d))+' a las '+hm(a)};let listoZip=null,sw='';
+const VERSION='1.3.0',cuando=a=>{const d=iso(new Date(a));return(d===today()?'hoy':'el '+long(d))+' a las '+hm(a)};let listoZip=null,sw='';
 function pintaBk(txt){
  const q=Respaldo.activo(),p=Respaldo.pendiente(),b=Local.K.bk,e=Local.K.err;$('#bk').classList.toggle('pend',(p&&ses.length>0&&!q)||(!!q&&!!e&&e!=='red'));
  $('#bk-est').innerHTML=esc(txt||(!ses.length&&!b?'Todavía no hay nada que respaldar.':!p&&b?'Todo está respaldado. Última copia '+cuando(b.at)+'.':b?'Hay cambios sin respaldar. Última copia '+cuando(b.at)+'.':'Tus sesiones solo están en este teléfono. Si borras la app, se pierden.'));
